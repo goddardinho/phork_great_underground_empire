@@ -1,0 +1,34 @@
+{
+  "start": "WEST-OF-HOUSE",
+  "rooms": [
+    {
+      "id": "WEST-OF-HOUSE",
+      "name": "West of House",
+      "description": "You are standing in an open field west of a white house.",
+      "exits": { "north": "NORTH-OF-HOUSE" }
+    },
+    {
+      "id": "NORTH-OF-HOUSE",
+      "name": "North of House",
+      "description": "You are facing the north side of a white house.",
+      "exits": { "south": "WEST-OF-HOUSE" }
+    }
+  ],
+  "objects": [
+    {
+      "id": "MAILBOX",
+      "name": "mailbox",
+      "description": "It's a small mailbox.",
+      "synonyms": ["box"],
+      "location": "WEST-OF-HOUSE"
+    },
+    {
+      "id": "LEAFLET",
+      "name": "leaflet",
+      "description": "WELCOME TO ZORK!",
+      "synonyms": ["paper"],
+      "flags": ["TAKEABLE"],
+      "location": "WEST-OF-HOUSE"
+    }
+  ]
+}
