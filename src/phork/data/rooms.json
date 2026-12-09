@@ -1,0 +1,6116 @@
+{
+  "source": "zork_mtl_source/dung.mud",
+  "rooms": [
+    {
+      "id": "WHOUS",
+      "name": "West of House",
+      "description": "This is an open field west of a white house, with a boarded front door.",
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "NHOUS"
+        },
+        "south": {
+          "type": "room",
+          "to": "SHOUS"
+        },
+        "west": {
+          "type": "room",
+          "to": "FORE1"
+        },
+        "east": {
+          "type": "blocked",
+          "message": "The door is locked, and there is evidently no key."
+        }
+      },
+      "objects": [
+        "FDOOR",
+        "MAILB",
+        "MAT"
+      ],
+      "action": null,
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT",
+        "RNWALLBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "HOUSEBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "NHOUS",
+      "name": "North of House",
+      "description": "You are facing the north side of a white house.  There is no door here,\nand all the windows are barred.",
+      "exits": {
+        "west": {
+          "type": "room",
+          "to": "WHOUS"
+        },
+        "east": {
+          "type": "room",
+          "to": "EHOUS"
+        },
+        "north": {
+          "type": "room",
+          "to": "FORE3"
+        },
+        "south": {
+          "type": "blocked",
+          "message": "The windows are all barred."
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT",
+        "RNWALLBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "DWINDOW",
+        "HOUSEBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "SHOUS",
+      "name": "South of House",
+      "description": "You are facing the south side of a white house. There is no door here,\nand all the windows are barred.",
+      "exits": {
+        "west": {
+          "type": "room",
+          "to": "WHOUS"
+        },
+        "east": {
+          "type": "room",
+          "to": "EHOUS"
+        },
+        "south": {
+          "type": "room",
+          "to": "FORE2"
+        },
+        "north": {
+          "type": "blocked",
+          "message": "The windows are all barred."
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT",
+        "RNWALLBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "DWINDOW",
+        "HOUSEBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "EHOUS",
+      "name": "Behind House",
+      "description": null,
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "NHOUS"
+        },
+        "south": {
+          "type": "room",
+          "to": "SHOUS"
+        },
+        "east": {
+          "type": "room",
+          "to": "CLEAR"
+        },
+        "west": {
+          "type": "door",
+          "door": "WINDO",
+          "to": "KITCH",
+          "message": null,
+          "action": null
+        },
+        "enter": {
+          "type": "door",
+          "door": "WINDO",
+          "to": "KITCH",
+          "message": null,
+          "action": null
+        }
+      },
+      "objects": [
+        "WINDO"
+      ],
+      "action": "EAST-HOUSE",
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT",
+        "RNWALLBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "HOUSEBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "KITCH",
+      "name": "Kitchen",
+      "description": null,
+      "exits": {
+        "east": {
+          "type": "door",
+          "door": "WINDO",
+          "to": "EHOUS",
+          "message": null,
+          "action": null
+        },
+        "west": {
+          "type": "room",
+          "to": "LROOM"
+        },
+        "exit": {
+          "type": "door",
+          "door": "WINDO",
+          "to": "EHOUS",
+          "message": null,
+          "action": null
+        },
+        "up": {
+          "type": "room",
+          "to": "ATTIC"
+        },
+        "down": {
+          "type": "blocked",
+          "message": "Only Santa Claus climbs down chimneys."
+        }
+      },
+      "objects": [
+        "WINDO",
+        "SBAG",
+        "BOTTL"
+      ],
+      "action": "KITCHEN",
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT",
+        "RHOUSEBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [],
+      "value": 10
+    },
+    {
+      "id": "ATTIC",
+      "name": "Attic",
+      "description": "This is the attic.  The only exit is stairs that lead down.",
+      "exits": {
+        "down": {
+          "type": "room",
+          "to": "KITCH"
+        }
+      },
+      "objects": [
+        "BRICK",
+        "ROPE",
+        "KNIFE"
+      ],
+      "action": null,
+      "flags": [
+        "RLANDBIT",
+        "RHOUSEBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "LROOM",
+      "name": "Living Room",
+      "description": null,
+      "exits": {
+        "east": {
+          "type": "room",
+          "to": "KITCH"
+        },
+        "west": {
+          "type": "conditional",
+          "flag": "MAGIC-FLAG",
+          "to": "BLROO",
+          "message": "The door is nailed shut.",
+          "flag_initial": false,
+          "action": null
+        },
+        "down": {
+          "type": "door",
+          "door": "DOOR",
+          "to": "CELLA",
+          "message": null,
+          "action": null
+        }
+      },
+      "objects": [
+        "WDOOR",
+        "DOOR",
+        "TCASE",
+        "LAMP",
+        "RUG",
+        "PAPER",
+        "SWORD"
+      ],
+      "action": "LIVING-ROOM",
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT",
+        "RHOUSEBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "FORE1",
+      "name": "Forest",
+      "description": "This is a forest, with trees in all directions around you.",
+      "exits": {
+        "up": {
+          "type": "blocked",
+          "message": "There is no tree here suitable for climbing."
+        },
+        "north": {
+          "type": "room",
+          "to": "FORE1"
+        },
+        "east": {
+          "type": "room",
+          "to": "FORE3"
+        },
+        "south": {
+          "type": "room",
+          "to": "FORE2"
+        },
+        "west": {
+          "type": "room",
+          "to": "FORE1"
+        }
+      },
+      "objects": [],
+      "action": "FOREST-ROOM",
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT",
+        "RNWALLBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "TREEBIT",
+        "BIRDBIT",
+        "HOUSEBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "FORE2",
+      "name": "Forest",
+      "description": "This is a dimly lit forest, with large trees all around.  To the\neast, there appears to be sunlight.",
+      "exits": {
+        "up": {
+          "type": "blocked",
+          "message": "There is no tree here suitable for climbing."
+        },
+        "north": {
+          "type": "room",
+          "to": "SHOUS"
+        },
+        "east": {
+          "type": "room",
+          "to": "CLEAR"
+        },
+        "south": {
+          "type": "room",
+          "to": "FORE4"
+        },
+        "west": {
+          "type": "room",
+          "to": "FORE1"
+        }
+      },
+      "objects": [],
+      "action": "FOREST-ROOM",
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT",
+        "RNWALLBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "TREEBIT",
+        "BIRDBIT",
+        "HOUSEBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "FORE3",
+      "name": "Forest",
+      "description": "This is a dimly lit forest, with large trees all around.  One\nparticularly large tree with some low branches stands here.",
+      "exits": {
+        "up": {
+          "type": "room",
+          "to": "TREE"
+        },
+        "north": {
+          "type": "room",
+          "to": "FORE2"
+        },
+        "east": {
+          "type": "room",
+          "to": "CLEAR"
+        },
+        "south": {
+          "type": "room",
+          "to": "CLEAR"
+        },
+        "west": {
+          "type": "room",
+          "to": "NHOUS"
+        }
+      },
+      "objects": [
+        "FTREE"
+      ],
+      "action": "FOREST-ROOM",
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT",
+        "RNWALLBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "BIRDBIT",
+        "HOUSEBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "TREE",
+      "name": "Up a Tree",
+      "description": null,
+      "exits": {
+        "down": {
+          "type": "room",
+          "to": "FORE3"
+        },
+        "up": {
+          "type": "blocked",
+          "message": "You cannot climb any higher."
+        }
+      },
+      "objects": [
+        "NEST",
+        "TTREE"
+      ],
+      "action": "TREE-ROOM",
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT",
+        "RNWALLBIT"
+      ],
+      "global_bits": [
+        "BIRDBIT",
+        "HOUSEBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "FORE4",
+      "name": "Forest",
+      "description": "This is a large forest, with trees obstructing all views except\nto the east, where a small clearing may be seen through the trees.",
+      "exits": {
+        "up": {
+          "type": "blocked",
+          "message": "There is no tree here suitable for climbing."
+        },
+        "east": {
+          "type": "room",
+          "to": "CLTOP"
+        },
+        "north": {
+          "type": "room",
+          "to": "FORE5"
+        },
+        "south": {
+          "type": "room",
+          "to": "FORE4"
+        },
+        "west": {
+          "type": "room",
+          "to": "FORE2"
+        }
+      },
+      "objects": [],
+      "action": "FOREST-ROOM",
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT",
+        "RNWALLBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "TREEBIT",
+        "BIRDBIT",
+        "HOUSEBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "FORE5",
+      "name": "Forest",
+      "description": "This is a forest, with trees in all directions around you.",
+      "exits": {
+        "up": {
+          "type": "blocked",
+          "message": "There is no tree here suitable for climbing."
+        },
+        "north": {
+          "type": "room",
+          "to": "FORE5"
+        },
+        "se": {
+          "type": "room",
+          "to": "CLTOP"
+        },
+        "south": {
+          "type": "room",
+          "to": "FORE4"
+        },
+        "west": {
+          "type": "room",
+          "to": "FORE2"
+        }
+      },
+      "objects": [],
+      "action": "FOREST-ROOM",
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT",
+        "RNWALLBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "TREEBIT",
+        "BIRDBIT",
+        "HOUSEBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "CLEAR",
+      "name": "Clearing",
+      "description": null,
+      "exits": {
+        "sw": {
+          "type": "room",
+          "to": "EHOUS"
+        },
+        "se": {
+          "type": "room",
+          "to": "FORE5"
+        },
+        "north": {
+          "type": "room",
+          "to": "CLEAR"
+        },
+        "east": {
+          "type": "room",
+          "to": "CLEAR"
+        },
+        "west": {
+          "type": "room",
+          "to": "FORE3"
+        },
+        "south": {
+          "type": "room",
+          "to": "FORE2"
+        },
+        "down": {
+          "type": "door",
+          "door": "GRATE",
+          "to": "MGRAT",
+          "message": "You can't go through the closed grating.",
+          "action": null
+        }
+      },
+      "objects": [
+        "GRATE",
+        "LEAVE"
+      ],
+      "action": "CLEARING",
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT",
+        "RNWALLBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "HOUSEBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "CELLA",
+      "name": "Cellar",
+      "description": null,
+      "exits": {
+        "east": {
+          "type": "room",
+          "to": "MTROL"
+        },
+        "south": {
+          "type": "room",
+          "to": "CHAS2"
+        },
+        "up": {
+          "type": "door",
+          "door": "DOOR",
+          "to": "LROOM",
+          "message": null,
+          "action": null
+        },
+        "west": {
+          "type": "blocked",
+          "message": "You try to ascend the ramp, but it is impossible, and you slide back down."
+        }
+      },
+      "objects": [
+        "DOOR"
+      ],
+      "action": "CELLAR",
+      "flags": [
+        "RLANDBIT"
+      ],
+      "global_bits": [],
+      "value": 25
+    },
+    {
+      "id": "MTROL",
+      "name": "The Troll Room",
+      "description": "This is a small room with passages off in all directions. \nBloodstains and deep scratches (perhaps made by an axe) mar the\nwalls.",
+      "exits": {
+        "west": {
+          "type": "room",
+          "to": "CELLA"
+        },
+        "east": {
+          "type": "conditional",
+          "flag": "TROLL-FLAG",
+          "to": "CRAW4",
+          "message": "The troll fends you off with a menacing gesture.",
+          "flag_initial": false,
+          "action": null
+        },
+        "north": {
+          "type": "conditional",
+          "flag": "TROLL-FLAG",
+          "to": "PASS1",
+          "message": "The troll fends you off with a menacing gesture.",
+          "flag_initial": false,
+          "action": null
+        },
+        "south": {
+          "type": "conditional",
+          "flag": "TROLL-FLAG",
+          "to": "MAZE1",
+          "message": "The troll fends you off with a menacing gesture.",
+          "flag_initial": false,
+          "action": null
+        }
+      },
+      "objects": [
+        "TROLL"
+      ],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "STUDI",
+      "name": "Studio",
+      "description": "This is what appears to have been an artist's studio.  The walls\nand floors are splattered with paints of 69 different colors. \nStrangely enough, nothing of value is hanging here.  At the north and\nnorthwest of the room are open doors (also covered with paint).  An\nextremely dark and narrow chimney leads up from a fireplace; although\nyou might be able to get up it, it seems unlikely you could get back\ndown.",
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "CRAW4"
+        },
+        "nw": {
+          "type": "room",
+          "to": "GALLE"
+        },
+        "up": {
+          "type": "conditional",
+          "flag": "LIGHT-LOAD",
+          "to": "KITCH",
+          "message": "The chimney is too narrow for you and all of your baggage.",
+          "flag_initial": false,
+          "action": "CHIMNEY-FUNCTION"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "GALLE",
+      "name": "Gallery",
+      "description": "This is an art gallery.  Most of the paintings which were here\nhave been stolen by vandals with exceptional taste.  The vandals\nleft through either the north, south, or west exits.",
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "CHAS2"
+        },
+        "south": {
+          "type": "room",
+          "to": "STUDI"
+        },
+        "west": {
+          "type": "room",
+          "to": "BKENT"
+        }
+      },
+      "objects": [
+        "PAINT"
+      ],
+      "action": null,
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MAZE1",
+      "name": "Maze",
+      "description": "This is part of a maze of twisty little passages, all alike.",
+      "exits": {
+        "west": {
+          "type": "room",
+          "to": "MTROL"
+        },
+        "north": {
+          "type": "room",
+          "to": "MAZE1"
+        },
+        "south": {
+          "type": "room",
+          "to": "MAZE2"
+        },
+        "east": {
+          "type": "room",
+          "to": "MAZE4"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MAZE2",
+      "name": "Maze",
+      "description": "This is part of a maze of twisty little passages, all alike.",
+      "exits": {
+        "south": {
+          "type": "room",
+          "to": "MAZE1"
+        },
+        "north": {
+          "type": "room",
+          "to": "MAZE4"
+        },
+        "east": {
+          "type": "room",
+          "to": "MAZE3"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MAZE3",
+      "name": "Maze",
+      "description": "This is part of a maze of twisty little passages, all alike.",
+      "exits": {
+        "west": {
+          "type": "room",
+          "to": "MAZE2"
+        },
+        "north": {
+          "type": "room",
+          "to": "MAZE4"
+        },
+        "up": {
+          "type": "room",
+          "to": "MAZE5"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MAZE4",
+      "name": "Maze",
+      "description": "This is part of a maze of twisty little passages, all alike.",
+      "exits": {
+        "west": {
+          "type": "room",
+          "to": "MAZE3"
+        },
+        "north": {
+          "type": "room",
+          "to": "MAZE1"
+        },
+        "east": {
+          "type": "room",
+          "to": "DEAD1"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "DEAD1",
+      "name": "You have come to a dead end in the maze.",
+      "description": "Dead End",
+      "exits": {
+        "south": {
+          "type": "room",
+          "to": "MAZE4"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MAZE5",
+      "name": "Maze",
+      "description": "This is part of a maze of twisty little passages, all alike.",
+      "exits": {
+        "east": {
+          "type": "room",
+          "to": "DEAD2"
+        },
+        "north": {
+          "type": "room",
+          "to": "MAZE3"
+        },
+        "sw": {
+          "type": "room",
+          "to": "MAZE6"
+        }
+      },
+      "objects": [
+        "BONES",
+        "BAGCO",
+        "KEYS",
+        "BLANT",
+        "RKNIF"
+      ],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "DEAD2",
+      "name": "You have come to a dead end in the maze.",
+      "description": "Dead End",
+      "exits": {
+        "west": {
+          "type": "room",
+          "to": "MAZE5"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MAZE6",
+      "name": "Maze",
+      "description": "This is part of a maze of twisty little passages, all alike.",
+      "exits": {
+        "down": {
+          "type": "room",
+          "to": "MAZE5"
+        },
+        "east": {
+          "type": "room",
+          "to": "MAZE7"
+        },
+        "west": {
+          "type": "room",
+          "to": "MAZE6"
+        },
+        "up": {
+          "type": "room",
+          "to": "MAZE9"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MAZE7",
+      "name": "Maze",
+      "description": "This is part of a maze of twisty little passages, all alike.",
+      "exits": {
+        "up": {
+          "type": "room",
+          "to": "MAZ14"
+        },
+        "west": {
+          "type": "room",
+          "to": "MAZE6"
+        },
+        "ne": {
+          "type": "room",
+          "to": "DEAD1"
+        },
+        "east": {
+          "type": "room",
+          "to": "MAZE8"
+        },
+        "south": {
+          "type": "room",
+          "to": "MAZ15"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MAZE8",
+      "name": "Maze",
+      "description": "This is part of a maze of twisty little passages, all alike.",
+      "exits": {
+        "ne": {
+          "type": "room",
+          "to": "MAZE7"
+        },
+        "west": {
+          "type": "room",
+          "to": "MAZE8"
+        },
+        "se": {
+          "type": "room",
+          "to": "DEAD3"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "DEAD3",
+      "name": "Dead End",
+      "description": "Dead End",
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "MAZE8"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MAZE9",
+      "name": "Maze",
+      "description": "This is part of a maze of twisty little passages, all alike.",
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "MAZE6"
+        },
+        "east": {
+          "type": "room",
+          "to": "MAZ11"
+        },
+        "down": {
+          "type": "room",
+          "to": "MAZ10"
+        },
+        "south": {
+          "type": "room",
+          "to": "MAZ13"
+        },
+        "west": {
+          "type": "room",
+          "to": "MAZ12"
+        },
+        "nw": {
+          "type": "room",
+          "to": "MAZE9"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MAZ10",
+      "name": "Maze",
+      "description": "This is part of a maze of twisty little passages, all alike.",
+      "exits": {
+        "east": {
+          "type": "room",
+          "to": "MAZE9"
+        },
+        "west": {
+          "type": "room",
+          "to": "MAZ13"
+        },
+        "up": {
+          "type": "room",
+          "to": "MAZ11"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MAZ11",
+      "name": "Maze",
+      "description": "This is part of a maze of twisty little passages, all alike.",
+      "exits": {
+        "ne": {
+          "type": "room",
+          "to": "MGRAT"
+        },
+        "down": {
+          "type": "room",
+          "to": "MAZ10"
+        },
+        "nw": {
+          "type": "room",
+          "to": "MAZ13"
+        },
+        "sw": {
+          "type": "room",
+          "to": "MAZ12"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MGRAT",
+      "name": "Grating Room",
+      "description": null,
+      "exits": {
+        "sw": {
+          "type": "room",
+          "to": "MAZ11"
+        },
+        "up": {
+          "type": "door",
+          "door": "GRATE",
+          "to": "CLEAR",
+          "message": "The grating is locked.",
+          "action": null
+        }
+      },
+      "objects": [
+        "GRATE"
+      ],
+      "action": "MAZE-11",
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MAZ12",
+      "name": "Maze",
+      "description": "This is part of a maze of twisty little passages, all alike.",
+      "exits": {
+        "west": {
+          "type": "room",
+          "to": "MAZE5"
+        },
+        "sw": {
+          "type": "room",
+          "to": "MAZ11"
+        },
+        "east": {
+          "type": "room",
+          "to": "MAZ13"
+        },
+        "up": {
+          "type": "room",
+          "to": "MAZE9"
+        },
+        "north": {
+          "type": "room",
+          "to": "DEAD4"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "DEAD4",
+      "name": "Dead End",
+      "description": "Dead End",
+      "exits": {
+        "south": {
+          "type": "room",
+          "to": "MAZ12"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MAZ13",
+      "name": "Maze",
+      "description": "This is part of a maze of twisty little passages, all alike.",
+      "exits": {
+        "east": {
+          "type": "room",
+          "to": "MAZE9"
+        },
+        "down": {
+          "type": "room",
+          "to": "MAZ12"
+        },
+        "south": {
+          "type": "room",
+          "to": "MAZ10"
+        },
+        "west": {
+          "type": "room",
+          "to": "MAZ11"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MAZ14",
+      "name": "Maze",
+      "description": "This is part of a maze of twisty little passages, all alike.",
+      "exits": {
+        "west": {
+          "type": "room",
+          "to": "MAZ15"
+        },
+        "nw": {
+          "type": "room",
+          "to": "MAZ14"
+        },
+        "ne": {
+          "type": "room",
+          "to": "MAZE7"
+        },
+        "south": {
+          "type": "room",
+          "to": "MAZE7"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MAZ15",
+      "name": "Maze",
+      "description": "This is part of a maze of twisty little passages, all alike.",
+      "exits": {
+        "west": {
+          "type": "room",
+          "to": "MAZ14"
+        },
+        "south": {
+          "type": "room",
+          "to": "MAZE7"
+        },
+        "ne": {
+          "type": "room",
+          "to": "CYCLO"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "CYCLO",
+      "name": "Cyclops Room",
+      "description": null,
+      "exits": {
+        "west": {
+          "type": "room",
+          "to": "MAZ15"
+        },
+        "north": {
+          "type": "conditional",
+          "flag": "MAGIC-FLAG",
+          "to": "BLROO",
+          "message": "The north wall is solid rock.",
+          "flag_initial": false,
+          "action": null
+        },
+        "up": {
+          "type": "conditional",
+          "flag": "CYCLOPS-FLAG",
+          "to": "TREAS",
+          "message": "The cyclops doesn't look like he'll let you past.",
+          "flag_initial": false,
+          "action": null
+        }
+      },
+      "objects": [
+        "CYCLO"
+      ],
+      "action": "CYCLOPS-ROOM",
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "BLROO",
+      "name": "Strange Passage",
+      "description": "This is a long passage.  To the south is one entrance.  On the\neast there is an old wooden door, with a large hole in it (about\ncyclops sized).",
+      "exits": {
+        "south": {
+          "type": "room",
+          "to": "CYCLO"
+        },
+        "east": {
+          "type": "room",
+          "to": "LROOM"
+        }
+      },
+      "objects": [],
+      "action": "TIME",
+      "flags": [
+        "RLANDBIT"
+      ],
+      "global_bits": [],
+      "value": 10
+    },
+    {
+      "id": "TREAS",
+      "name": "Treasure Room",
+      "description": "This is a large room, whose north wall is solid granite.  A number\nof discarded bags, which crumble at your touch, are scattered about\non the floor.  There is an exit down and what appears to be a newly\ncreated passage to the east.",
+      "exits": {
+        "down": {
+          "type": "room",
+          "to": "CYCLO"
+        },
+        "east": {
+          "type": "room",
+          "to": "CPANT"
+        }
+      },
+      "objects": [
+        "CHALI"
+      ],
+      "action": "TREASURE-ROOM",
+      "flags": [
+        "RLANDBIT"
+      ],
+      "global_bits": [],
+      "value": 25
+    },
+    {
+      "id": "RAVI1",
+      "name": "Deep Ravine",
+      "description": "This is a deep ravine at a crossing with an east-west crawlway. \nSome stone steps are at the south of the ravine and a steep staircase\ndescends.",
+      "exits": {
+        "south": {
+          "type": "room",
+          "to": "PASS1"
+        },
+        "down": {
+          "type": "conditional",
+          "flag": "EGYPT-FLAG",
+          "to": "RESES",
+          "message": "The stairs are to steep for you with your burden.",
+          "flag_initial": true,
+          "action": "COFFIN-CURE"
+        },
+        "east": {
+          "type": "room",
+          "to": "CHAS1"
+        },
+        "west": {
+          "type": "room",
+          "to": "CRAW1"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "CRAW1",
+      "name": "Rocky Crawl",
+      "description": "This is a crawlway with a three-foot high ceiling.  Your footing\nis very unsure here due to the assortment of rocks underfoot. \nPassages can be seen in the east, west, and northwest corners of the\npassage.",
+      "exits": {
+        "west": {
+          "type": "room",
+          "to": "RAVI1"
+        },
+        "east": {
+          "type": "room",
+          "to": "DOME"
+        },
+        "nw": {
+          "type": "conditional",
+          "flag": "EGYPT-FLAG",
+          "to": "EGYPT",
+          "message": "The passage is too narrow to accomodate coffins.",
+          "flag_initial": true,
+          "action": "COFFIN-CURE"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "RESES",
+      "name": "Reservoir South",
+      "description": null,
+      "exits": {
+        "south": {
+          "type": "conditional",
+          "flag": "EGYPT-FLAG",
+          "to": "RAVI1",
+          "message": "The coffin will not fit through this passage.",
+          "flag_initial": true,
+          "action": "COFFIN-CURE"
+        },
+        "west": {
+          "type": "room",
+          "to": "STREA"
+        },
+        "cross": {
+          "type": "conditional",
+          "flag": "LOW-TIDE",
+          "to": "RESER",
+          "message": "You are not equipped for swimming.",
+          "flag_initial": false,
+          "action": null
+        },
+        "north": {
+          "type": "conditional",
+          "flag": "LOW-TIDE",
+          "to": "RESER",
+          "message": "You are not equipped for swimming.",
+          "flag_initial": false,
+          "action": null
+        },
+        "launc": {
+          "type": "room",
+          "to": "RESER"
+        },
+        "up": {
+          "type": "conditional",
+          "flag": "EGYPT-FLAG",
+          "to": "CANY1",
+          "message": "The stairs are too steep for carrying the coffin.",
+          "flag_initial": true,
+          "action": "COFFIN-CURE"
+        }
+      },
+      "objects": [],
+      "action": "RESERVOIR-SOUTH",
+      "flags": [
+        "RLANDBIT"
+      ],
+      "global_bits": [
+        "RGWATER"
+      ],
+      "value": 0
+    },
+    {
+      "id": "RESER",
+      "name": "Reservoir",
+      "description": null,
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "RESEN"
+        },
+        "south": {
+          "type": "room",
+          "to": "RESES"
+        },
+        "up": {
+          "type": "room",
+          "to": "INSTR"
+        },
+        "down": {
+          "type": "blocked",
+          "message": "The dam blocks your way."
+        },
+        "land": {
+          "type": "blocked",
+          "message": "You must specify direction."
+        }
+      },
+      "objects": [
+        "TRUNK"
+      ],
+      "action": "RESERVOIR",
+      "flags": [
+        "RWATERBIT",
+        "RNWALLBIT"
+      ],
+      "global_bits": [
+        "RGWATER"
+      ],
+      "value": 0
+    },
+    {
+      "id": "RESEN",
+      "name": "Reservoir North",
+      "description": null,
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "ATLAN"
+        },
+        "launc": {
+          "type": "room",
+          "to": "RESER"
+        },
+        "cross": {
+          "type": "conditional",
+          "flag": "LOW-TIDE",
+          "to": "RESER",
+          "message": "You are not equipped for swimming.",
+          "flag_initial": false,
+          "action": null
+        },
+        "south": {
+          "type": "conditional",
+          "flag": "LOW-TIDE",
+          "to": "RESER",
+          "message": "You are not equipped for swimming.",
+          "flag_initial": false,
+          "action": null
+        }
+      },
+      "objects": [
+        "PUMP"
+      ],
+      "action": "RESERVOIR-NORTH",
+      "flags": [
+        "RLANDBIT"
+      ],
+      "global_bits": [
+        "RGWATER"
+      ],
+      "value": 0
+    },
+    {
+      "id": "STREA",
+      "name": "Stream View",
+      "description": "You are standing on a path beside a gently flowing stream.  The path\ntravels to the north and the east.",
+      "exits": {
+        "launc": {
+          "type": "room",
+          "to": "INSTR"
+        },
+        "east": {
+          "type": "room",
+          "to": "RESES"
+        },
+        "north": {
+          "type": "room",
+          "to": "ICY"
+        }
+      },
+      "objects": [
+        "FUSE"
+      ],
+      "action": null,
+      "flags": [
+        "RLANDBIT"
+      ],
+      "global_bits": [
+        "RGWATER"
+      ],
+      "value": 0
+    },
+    {
+      "id": "INSTR",
+      "name": "Stream",
+      "description": "You are on the gently flowing stream.  The upstream route is too narrow\nto  navigate and the downstream route is invisible due to twisting\nwalls.  There is a narrow beach to land on.",
+      "exits": {
+        "up": {
+          "type": "blocked",
+          "message": "The way is too narrow."
+        },
+        "land": {
+          "type": "room",
+          "to": "STREA"
+        },
+        "down": {
+          "type": "room",
+          "to": "RESER"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [
+        "RWATERBIT",
+        "RNWALLBIT"
+      ],
+      "global_bits": [
+        "RGWATER"
+      ],
+      "value": 0
+    },
+    {
+      "id": "EGYPT",
+      "name": "Egyptian Room",
+      "description": "This is a room which looks like an Egyptian tomb.  There is an\nascending staircase in the room as well as doors, east and south.",
+      "exits": {
+        "up": {
+          "type": "room",
+          "to": "ICY"
+        },
+        "south": {
+          "type": "room",
+          "to": "LEDG3"
+        },
+        "east": {
+          "type": "conditional",
+          "flag": "EGYPT-FLAG",
+          "to": "CRAW1",
+          "message": "The passage is too narrow to accomodate coffins.",
+          "flag_initial": true,
+          "action": "COFFIN-CURE"
+        }
+      },
+      "objects": [
+        "COFFI"
+      ],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "ICY",
+      "name": "Glacier Room",
+      "description": null,
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "STREA"
+        },
+        "east": {
+          "type": "room",
+          "to": "EGYPT"
+        },
+        "west": {
+          "type": "conditional",
+          "flag": "GLACIER-FLAG",
+          "to": "RUBYR",
+          "message": null,
+          "flag_initial": false,
+          "action": null
+        }
+      },
+      "objects": [
+        "ICE"
+      ],
+      "action": "GLACIER-ROOM",
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "RUBYR",
+      "name": "Ruby Room",
+      "description": "This is a small chamber behind the remains of the Great Glacier.\nTo the south and west are small passageways.",
+      "exits": {
+        "west": {
+          "type": "room",
+          "to": "LAVA"
+        },
+        "south": {
+          "type": "room",
+          "to": "ICY"
+        }
+      },
+      "objects": [
+        "RUBY"
+      ],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "ATLAN",
+      "name": "Atlantis Room",
+      "description": "This is an ancient room, long under water.  There are exits here\nto the southeast and upward.",
+      "exits": {
+        "se": {
+          "type": "room",
+          "to": "RESEN"
+        },
+        "up": {
+          "type": "room",
+          "to": "CAVE1"
+        }
+      },
+      "objects": [
+        "TRIDE"
+      ],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "CANY1",
+      "name": "Deep Canyon",
+      "description": "You are on the south edge of a deep canyon.  Passages lead off\nto the east, south, and northwest.  You can hear the sound of\nflowing water below.",
+      "exits": {
+        "nw": {
+          "type": "conditional",
+          "flag": "EGYPT-FLAG",
+          "to": "RESES",
+          "message": "The passage is too steep for carrying the coffin.",
+          "flag_initial": true,
+          "action": "COFFIN-CURE"
+        },
+        "east": {
+          "type": "room",
+          "to": "DAM"
+        },
+        "south": {
+          "type": "room",
+          "to": "CAROU"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "ECHO",
+      "name": "Loud Room",
+      "description": "This is a large room with a ceiling which cannot be detected from\nthe ground. There is a narrow passage from east to west and a stone\nstairway leading upward.  The room is extremely noisy.  In fact, it is\ndifficult to hear yourself think.",
+      "exits": {
+        "east": {
+          "type": "room",
+          "to": "CHAS3"
+        },
+        "west": {
+          "type": "room",
+          "to": "PASS5"
+        },
+        "up": {
+          "type": "room",
+          "to": "CAVE3"
+        }
+      },
+      "objects": [
+        "BAR"
+      ],
+      "action": "ECHO-ROOM",
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MIRR1",
+      "name": "Mirror Room",
+      "description": null,
+      "exits": {
+        "west": {
+          "type": "room",
+          "to": "PASS3"
+        },
+        "north": {
+          "type": "room",
+          "to": "CRAW2"
+        },
+        "east": {
+          "type": "room",
+          "to": "CAVE1"
+        }
+      },
+      "objects": [
+        "REFL1"
+      ],
+      "action": "MIRROR-ROOM",
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MIRR2",
+      "name": "Mirror Room",
+      "description": null,
+      "exits": {
+        "west": {
+          "type": "room",
+          "to": "PASS4"
+        },
+        "north": {
+          "type": "room",
+          "to": "CRAW3"
+        },
+        "east": {
+          "type": "room",
+          "to": "CAVE2"
+        }
+      },
+      "objects": [
+        "REFL2"
+      ],
+      "action": "MIRROR-ROOM",
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "CAVE1",
+      "name": "Cave",
+      "description": "This is a small cave with an entrance to the north and a stairway\nleading down.",
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "MIRR1"
+        },
+        "down": {
+          "type": "room",
+          "to": "ATLAN"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "CAVE2",
+      "name": "Cave",
+      "description": "This is a tiny cave with entrances west and north, and a dark,\nforbidding staircase leading down.",
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "CRAW3"
+        },
+        "west": {
+          "type": "room",
+          "to": "MIRR2"
+        },
+        "down": {
+          "type": "room",
+          "to": "LLD1"
+        }
+      },
+      "objects": [],
+      "action": "CAVE2-ROOM",
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "CRAW2",
+      "name": "Steep Crawlway",
+      "description": "This is a steep and narrow crawlway.  There are two exits nearby to\nthe south and southwest.",
+      "exits": {
+        "south": {
+          "type": "room",
+          "to": "MIRR1"
+        },
+        "sw": {
+          "type": "room",
+          "to": "PASS3"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "CRAW3",
+      "name": "Narrow Crawlway",
+      "description": "This is a narrow crawlway.  The crawlway leads from north to south.\nHowever the south passage divides to the south and southwest.",
+      "exits": {
+        "south": {
+          "type": "room",
+          "to": "CAVE2"
+        },
+        "sw": {
+          "type": "room",
+          "to": "MIRR2"
+        },
+        "north": {
+          "type": "room",
+          "to": "MGRAI"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "PASS3",
+      "name": "Cold Passage",
+      "description": "This is a cold and damp corridor where a long east-west passageway\nintersects with a northward path.",
+      "exits": {
+        "east": {
+          "type": "room",
+          "to": "MIRR1"
+        },
+        "west": {
+          "type": "room",
+          "to": "SLIDE"
+        },
+        "north": {
+          "type": "room",
+          "to": "CRAW2"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "PASS4",
+      "name": "Winding Passage",
+      "description": "This is a winding passage.  It seems that there is only an exit\non the east end although the whirring from the round room can be\nheard faintly to the north.",
+      "exits": {
+        "east": {
+          "type": "room",
+          "to": "MIRR2"
+        },
+        "north": {
+          "type": "blocked",
+          "message": "You hear the whir from the round room but can find no entrance."
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "ENTRA",
+      "name": "Mine Entrance",
+      "description": "You are standing at the entrance of what might have been a coal\nmine. To the northeast and the northwest are entrances to the mine,\nand there is another exit on the south end of the room.",
+      "exits": {
+        "south": {
+          "type": "room",
+          "to": "SLIDE"
+        },
+        "nw": {
+          "type": "room",
+          "to": "SQUEE"
+        },
+        "ne": {
+          "type": "room",
+          "to": "TSHAF"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "SQUEE",
+      "name": "Squeaky Room",
+      "description": "You are a small room.  Strange squeaky sounds may be heard coming from\nthe passage at the west end.  You may also escape to the south.",
+      "exits": {
+        "west": {
+          "type": "room",
+          "to": "BATS"
+        },
+        "south": {
+          "type": "room",
+          "to": "ENTRA"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "TSHAF",
+      "name": "Shaft Room",
+      "description": "This is a large room, in the middle of which is a small shaft\ndescending through the floor into darkness below.  To the west and\nthe north are exits from this room.  Constructed over the top of the\nshaft is a metal framework to which a heavy iron chain is attached.",
+      "exits": {
+        "down": {
+          "type": "blocked",
+          "message": "You wouldn't fit and would die if you could."
+        },
+        "west": {
+          "type": "room",
+          "to": "ENTRA"
+        },
+        "north": {
+          "type": "room",
+          "to": "TUNNE"
+        }
+      },
+      "objects": [
+        "TBASK"
+      ],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "TUNNE",
+      "name": "Wooden Tunnel",
+      "description": "This is a narrow tunnel with large wooden beams running across\nthe ceiling and around the walls.  A path from the south splits into\npaths running west and northeast.",
+      "exits": {
+        "south": {
+          "type": "room",
+          "to": "TSHAF"
+        },
+        "west": {
+          "type": "room",
+          "to": "SMELL"
+        },
+        "ne": {
+          "type": "room",
+          "to": "MINE1"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "SMELL",
+      "name": "Smelly Room",
+      "description": "This is a small non-descript room.  However, from the direction\nof a small descending staircase a foul odor can be detected.  To the\neast is a narrow path.",
+      "exits": {
+        "down": {
+          "type": "room",
+          "to": "BOOM"
+        },
+        "east": {
+          "type": "room",
+          "to": "TUNNE"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "BOOM",
+      "name": "Gas Room",
+      "description": "This is a small room which smells strongly of coal gas.",
+      "exits": {
+        "up": {
+          "type": "room",
+          "to": "SMELL"
+        }
+      },
+      "objects": [
+        "BRACE"
+      ],
+      "action": "BOOM-ROOM",
+      "flags": [
+        "RLANDBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "TLADD",
+      "name": "Ladder Top",
+      "description": "This is a very small room.  In the corner is a rickety wooden\nladder, leading downward.  It might be safe to descend.  There is\nalso a staircase leading upward.",
+      "exits": {
+        "down": {
+          "type": "room",
+          "to": "BLADD"
+        },
+        "up": {
+          "type": "room",
+          "to": "MINE7"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "BLADD",
+      "name": "Ladder Bottom",
+      "description": "This is a rather wide room.  On one side is the bottom of a\nnarrow wooden ladder.  To the northeast and the south are passages\nleaving the room.",
+      "exits": {
+        "ne": {
+          "type": "room",
+          "to": "DEAD7"
+        },
+        "south": {
+          "type": "room",
+          "to": "TIMBE"
+        },
+        "up": {
+          "type": "room",
+          "to": "TLADD"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "DEAD7",
+      "name": "Dead End",
+      "description": "Dead End",
+      "exits": {
+        "south": {
+          "type": "room",
+          "to": "BLADD"
+        }
+      },
+      "objects": [
+        "COAL"
+      ],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "TIMBE",
+      "name": "Timber Room",
+      "description": "This is a long and narrow passage, which is cluttered with broken\ntimbers.  A wide passage comes from the north and turns at the \nsouthwest corner of the room into a very narrow passageway.",
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "BLADD"
+        },
+        "sw": {
+          "type": "conditional",
+          "flag": "EMPTY-HANDED",
+          "to": "BSHAF",
+          "message": "You cannot fit through this passage with that load.",
+          "flag_initial": false,
+          "action": null
+        }
+      },
+      "objects": [
+        "OTIMB"
+      ],
+      "action": "NO-OBJS",
+      "flags": [
+        "RLANDBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "BSHAF",
+      "name": "Lower Shaft",
+      "description": "This is a small square room which is at the bottom of a long\nshaft. To the east is a passageway and to the northeast a very narrow\npassage. In the shaft can be seen a heavy iron chain.",
+      "exits": {
+        "east": {
+          "type": "room",
+          "to": "MACHI"
+        },
+        "out": {
+          "type": "conditional",
+          "flag": "EMPTY-HANDED",
+          "to": "TIMBE",
+          "message": "You cannot fit through this passage with that load.",
+          "flag_initial": false,
+          "action": null
+        },
+        "ne": {
+          "type": "conditional",
+          "flag": "EMPTY-HANDED",
+          "to": "TIMBE",
+          "message": "You cannot fit through this passage with that load.",
+          "flag_initial": false,
+          "action": null
+        },
+        "up": {
+          "type": "blocked",
+          "message": "The chain is not climbable."
+        }
+      },
+      "objects": [
+        "FBASK"
+      ],
+      "action": "NO-OBJS",
+      "flags": [
+        "RLANDBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MACHI",
+      "name": "Machine Room",
+      "description": null,
+      "exits": {
+        "nw": {
+          "type": "room",
+          "to": "BSHAF"
+        }
+      },
+      "objects": [
+        "MSWIT",
+        "MACHI"
+      ],
+      "action": "MACHINE-ROOM",
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "BATS",
+      "name": "Bat Room",
+      "description": null,
+      "exits": {
+        "east": {
+          "type": "room",
+          "to": "SQUEE"
+        }
+      },
+      "objects": [
+        "JADE",
+        "BAT"
+      ],
+      "action": "BATS-ROOM",
+      "flags": [
+        "RLANDBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MINE1",
+      "name": "Coal mine",
+      "description": "This is a non-descript part of a coal mine.",
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "MINE4"
+        },
+        "sw": {
+          "type": "room",
+          "to": "MINE2"
+        },
+        "east": {
+          "type": "room",
+          "to": "TUNNE"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MINE2",
+      "name": "Coal mine",
+      "description": "This is a non-descript part of a coal mine.",
+      "exits": {
+        "south": {
+          "type": "room",
+          "to": "MINE1"
+        },
+        "west": {
+          "type": "room",
+          "to": "MINE5"
+        },
+        "up": {
+          "type": "room",
+          "to": "MINE3"
+        },
+        "ne": {
+          "type": "room",
+          "to": "MINE4"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MINE3",
+      "name": "Coal mine",
+      "description": "This is a non-descript part of a coal mine.",
+      "exits": {
+        "west": {
+          "type": "room",
+          "to": "MINE2"
+        },
+        "ne": {
+          "type": "room",
+          "to": "MINE5"
+        },
+        "east": {
+          "type": "room",
+          "to": "MINE5"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MINE4",
+      "name": "Coal mine",
+      "description": "This is a non-descript part of a coal mine.",
+      "exits": {
+        "up": {
+          "type": "room",
+          "to": "MINE5"
+        },
+        "ne": {
+          "type": "room",
+          "to": "MINE6"
+        },
+        "south": {
+          "type": "room",
+          "to": "MINE1"
+        },
+        "west": {
+          "type": "room",
+          "to": "MINE2"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MINE5",
+      "name": "Coal mine",
+      "description": "This is a non-descript part of a coal mine.",
+      "exits": {
+        "down": {
+          "type": "room",
+          "to": "MINE6"
+        },
+        "north": {
+          "type": "room",
+          "to": "MINE7"
+        },
+        "west": {
+          "type": "room",
+          "to": "MINE2"
+        },
+        "south": {
+          "type": "room",
+          "to": "MINE3"
+        },
+        "up": {
+          "type": "room",
+          "to": "MINE3"
+        },
+        "east": {
+          "type": "room",
+          "to": "MINE4"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MINE6",
+      "name": "Coal mine",
+      "description": "This is a non-descript part of a coal mine.",
+      "exits": {
+        "se": {
+          "type": "room",
+          "to": "MINE4"
+        },
+        "up": {
+          "type": "room",
+          "to": "MINE5"
+        },
+        "nw": {
+          "type": "room",
+          "to": "MINE7"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MINE7",
+      "name": "Coal mine",
+      "description": "This is a non-descript part of a coal mine.",
+      "exits": {
+        "east": {
+          "type": "room",
+          "to": "MINE1"
+        },
+        "west": {
+          "type": "room",
+          "to": "MINE5"
+        },
+        "down": {
+          "type": "room",
+          "to": "TLADD"
+        },
+        "south": {
+          "type": "room",
+          "to": "MINE6"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "DOME",
+      "name": "Dome Room",
+      "description": null,
+      "exits": {
+        "east": {
+          "type": "room",
+          "to": "CRAW1"
+        },
+        "down": {
+          "type": "conditional",
+          "flag": "DOME-FLAG",
+          "to": "MTORC",
+          "message": "You cannot go down without fracturing many bones.",
+          "flag_initial": false,
+          "action": null
+        }
+      },
+      "objects": [
+        "RAILI"
+      ],
+      "action": "DOME-ROOM",
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MTORC",
+      "name": "Torch Room",
+      "description": null,
+      "exits": {
+        "up": {
+          "type": "blocked",
+          "message": "You cannot reach the rope."
+        },
+        "west": {
+          "type": "room",
+          "to": "PRM"
+        },
+        "down": {
+          "type": "room",
+          "to": "CRAW4"
+        }
+      },
+      "objects": [
+        "TORCH"
+      ],
+      "action": "TORCH-ROOM",
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "CRAW4",
+      "name": "North-South Crawlway",
+      "description": "This is a north-south crawlway; a passage goes to the east also.\nThere is a hole above, but it provides no opportunities for climbing.",
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "CHAS2"
+        },
+        "south": {
+          "type": "room",
+          "to": "STUDI"
+        },
+        "east": {
+          "type": "room",
+          "to": "MTROL"
+        },
+        "up": {
+          "type": "blocked",
+          "message": "Not even a human fly could get up it."
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "CHAS2",
+      "name": "West of Chasm",
+      "description": "You are on the west edge of a chasm, the bottom of which cannot be\nseen. The east side is sheer rock, providing no exits.  A narrow\npassage goes west, and the path you are on continues to the north and\nsouth.",
+      "exits": {
+        "west": {
+          "type": "room",
+          "to": "CELLA"
+        },
+        "north": {
+          "type": "room",
+          "to": "CRAW4"
+        },
+        "south": {
+          "type": "room",
+          "to": "GALLE"
+        },
+        "down": {
+          "type": "blocked",
+          "message": "The chasm probably leads straight to the infernal regions."
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "PASS1",
+      "name": "East-West Passage",
+      "description": "This is a narrow east-west passageway.  There is a narrow stairway\nleading down at the north end of the room.",
+      "exits": {
+        "east": {
+          "type": "room",
+          "to": "CAROU"
+        },
+        "west": {
+          "type": "room",
+          "to": "MTROL"
+        },
+        "down": {
+          "type": "room",
+          "to": "RAVI1"
+        },
+        "north": {
+          "type": "room",
+          "to": "RAVI1"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [
+        "RLANDBIT"
+      ],
+      "global_bits": [],
+      "value": 5
+    },
+    {
+      "id": "CAROU",
+      "name": "Round room",
+      "description": null,
+      "exits": {
+        "north": {
+          "type": "conditional",
+          "flag": "CAROUSEL-FLIP",
+          "to": "CAVE4",
+          "message": "",
+          "flag_initial": false,
+          "action": "CAROUSEL-EXIT"
+        },
+        "south": {
+          "type": "conditional",
+          "flag": "CAROUSEL-FLIP",
+          "to": "CAVE4",
+          "message": "",
+          "flag_initial": false,
+          "action": "CAROUSEL-EXIT"
+        },
+        "east": {
+          "type": "conditional",
+          "flag": "CAROUSEL-FLIP",
+          "to": "MGRAI",
+          "message": "",
+          "flag_initial": false,
+          "action": "CAROUSEL-EXIT"
+        },
+        "west": {
+          "type": "conditional",
+          "flag": "CAROUSEL-FLIP",
+          "to": "PASS1",
+          "message": "",
+          "flag_initial": false,
+          "action": "CAROUSEL-EXIT"
+        },
+        "nw": {
+          "type": "conditional",
+          "flag": "CAROUSEL-FLIP",
+          "to": "CANY1",
+          "message": "",
+          "flag_initial": false,
+          "action": "CAROUSEL-EXIT"
+        },
+        "ne": {
+          "type": "conditional",
+          "flag": "CAROUSEL-FLIP",
+          "to": "PASS5",
+          "message": "",
+          "flag_initial": false,
+          "action": "CAROUSEL-EXIT"
+        },
+        "se": {
+          "type": "conditional",
+          "flag": "CAROUSEL-FLIP",
+          "to": "PASS4",
+          "message": "",
+          "flag_initial": false,
+          "action": "CAROUSEL-EXIT"
+        },
+        "sw": {
+          "type": "conditional",
+          "flag": "CAROUSEL-FLIP",
+          "to": "MAZE1",
+          "message": "",
+          "flag_initial": false,
+          "action": "CAROUSEL-EXIT"
+        },
+        "exit": {
+          "type": "conditional",
+          "flag": "CAROUSEL-FLIP",
+          "to": "PASS3",
+          "message": "",
+          "flag_initial": false,
+          "action": "CAROUSEL-OUT"
+        }
+      },
+      "objects": [
+        "IRBOX"
+      ],
+      "action": "CAROUSEL-ROOM",
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "PASS5",
+      "name": "North-South Passage",
+      "description": "This is a high north-south passage, which forks to the northeast.",
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "CHAS1"
+        },
+        "ne": {
+          "type": "room",
+          "to": "ECHO"
+        },
+        "south": {
+          "type": "room",
+          "to": "CAROU"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "CHAS1",
+      "name": "Chasm",
+      "description": "A chasm runs southwest to northeast.  You are on the south edge; the\npath exits to the south and to the east.",
+      "exits": {
+        "south": {
+          "type": "room",
+          "to": "RAVI1"
+        },
+        "east": {
+          "type": "room",
+          "to": "PASS5"
+        },
+        "down": {
+          "type": "blocked",
+          "message": "Are you out of your mind?"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "CAVE3",
+      "name": "Damp Cave",
+      "description": "This is a cave.  Passages exit to the south and to the east, but\nthe cave narrows to a crack to the west.  The earth is particularly\ndamp here.",
+      "exits": {
+        "south": {
+          "type": "room",
+          "to": "ECHO"
+        },
+        "east": {
+          "type": "room",
+          "to": "DAM"
+        },
+        "west": {
+          "type": "blocked",
+          "message": "It is too narrow for most insects."
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "CHAS3",
+      "name": "Ancient Chasm",
+      "description": "A chasm, evidently produced by an ancient river, runs through the\ncave here.  Passages lead off in all directions.",
+      "exits": {
+        "south": {
+          "type": "room",
+          "to": "ECHO"
+        },
+        "east": {
+          "type": "room",
+          "to": "TCAVE"
+        },
+        "north": {
+          "type": "room",
+          "to": "DEAD5"
+        },
+        "west": {
+          "type": "room",
+          "to": "DEAD6"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "DEAD5",
+      "name": "Dead End",
+      "description": "Dead End",
+      "exits": {
+        "sw": {
+          "type": "room",
+          "to": "CHAS3"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "DEAD6",
+      "name": "Dead End",
+      "description": "Dead End",
+      "exits": {
+        "east": {
+          "type": "room",
+          "to": "CHAS3"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "CAVE4",
+      "name": "Engravings Cave",
+      "description": "You have entered a cave with passages leading north and southeast.",
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "CAROU"
+        },
+        "se": {
+          "type": "room",
+          "to": "RIDDL"
+        }
+      },
+      "objects": [
+        "ENGRA"
+      ],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "RIDDL",
+      "name": "Riddle Room",
+      "description": "This is a room which is bare on all sides.  There is an exit down. \nTo the east is a great door made of stone.  Above the stone, the\nfollowing words are written: 'No man shall enter this room without\nsolving this riddle:\n\n  What is tall as a house,\n\t  round as a cup, \n\t  and all the king's horses can't draw it up?'\n\n(Reply via 'ANSWER \"answer\"')",
+      "exits": {
+        "down": {
+          "type": "room",
+          "to": "CAVE4"
+        },
+        "east": {
+          "type": "conditional",
+          "flag": "RIDDLE-FLAG",
+          "to": "MPEAR",
+          "message": "Your way is blocked by an invisible force.",
+          "flag_initial": false,
+          "action": null
+        }
+      },
+      "objects": [
+        "SDOOR"
+      ],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MPEAR",
+      "name": "Pearl Room",
+      "description": "This is a former broom closet.  The exits are to the east and west.",
+      "exits": {
+        "east": {
+          "type": "room",
+          "to": "BWELL"
+        },
+        "west": {
+          "type": "room",
+          "to": "RIDDL"
+        }
+      },
+      "objects": [
+        "PEARL"
+      ],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "LLD1",
+      "name": "Entrance to Hades",
+      "description": null,
+      "exits": {
+        "east": {
+          "type": "conditional",
+          "flag": "LLD-FLAG",
+          "to": "LLD2",
+          "message": "Some invisible force prevents you from passing through the gate.",
+          "flag_initial": false,
+          "action": null
+        },
+        "up": {
+          "type": "room",
+          "to": "CAVE2"
+        },
+        "enter": {
+          "type": "conditional",
+          "flag": "LLD-FLAG",
+          "to": "LLD2",
+          "message": "Some invisible force prevents you from passing through the gate.",
+          "flag_initial": false,
+          "action": null
+        }
+      },
+      "objects": [
+        "CORPS",
+        "GATES",
+        "GHOST"
+      ],
+      "action": "LLD-ROOM",
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "LLD2",
+      "name": "Land of the Living Dead",
+      "description": null,
+      "exits": {
+        "east": {
+          "type": "room",
+          "to": "TOMB"
+        },
+        "exit": {
+          "type": "room",
+          "to": "LLD1"
+        },
+        "west": {
+          "type": "room",
+          "to": "LLD1"
+        }
+      },
+      "objects": [
+        "BODIE"
+      ],
+      "action": "LLD2-ROOM",
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [],
+      "value": 30
+    },
+    {
+      "id": "MGRAI",
+      "name": "Grail Room",
+      "description": "You are standing in a small circular room with a pedestal.  A set of\nstairs leads up, and passages leave to the east and west.",
+      "exits": {
+        "west": {
+          "type": "room",
+          "to": "CAROU"
+        },
+        "east": {
+          "type": "room",
+          "to": "CRAW3"
+        },
+        "up": {
+          "type": "room",
+          "to": "TEMP1"
+        }
+      },
+      "objects": [
+        "GRAIL"
+      ],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "TEMP1",
+      "name": "Temple",
+      "description": "This is the west end of a large temple.  On the south wall is an \nancient inscription, probably a prayer in a long-forgotten language. \nThe north wall is solid granite.  The entrance at the west end of the\nroom is through huge marble pillars.",
+      "exits": {
+        "west": {
+          "type": "room",
+          "to": "MGRAI"
+        },
+        "east": {
+          "type": "room",
+          "to": "TEMP2"
+        }
+      },
+      "objects": [
+        "PRAYE",
+        "BELL"
+      ],
+      "action": null,
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "TEMP2",
+      "name": "Altar",
+      "description": "This is the east end of a large temple.  In front of you is what\nappears to be an altar.",
+      "exits": {
+        "west": {
+          "type": "room",
+          "to": "TEMP1"
+        }
+      },
+      "objects": [
+        "BOOK",
+        "CANDL"
+      ],
+      "action": null,
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "DAM",
+      "name": "Dam",
+      "description": null,
+      "exits": {
+        "south": {
+          "type": "room",
+          "to": "CANY1"
+        },
+        "down": {
+          "type": "room",
+          "to": "DOCK"
+        },
+        "east": {
+          "type": "room",
+          "to": "CAVE3"
+        },
+        "north": {
+          "type": "room",
+          "to": "LOBBY"
+        }
+      },
+      "objects": [
+        "BOLT",
+        "DAM",
+        "BUBBL",
+        "CPANL"
+      ],
+      "action": "DAM-ROOM",
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [
+        "RGWATER"
+      ],
+      "value": 0
+    },
+    {
+      "id": "LOBBY",
+      "name": "Dam Lobby",
+      "description": "This room appears to have been the waiting room for groups touring\nthe dam.  There are exits here to the north and east marked\n'Private', though the doors are open, and an exit to the south.",
+      "exits": {
+        "south": {
+          "type": "room",
+          "to": "DAM"
+        },
+        "north": {
+          "type": "room",
+          "to": "MAINT"
+        },
+        "east": {
+          "type": "room",
+          "to": "MAINT"
+        }
+      },
+      "objects": [
+        "MATCH",
+        "GUIDE"
+      ],
+      "action": null,
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MAINT",
+      "name": "Maintenance Room",
+      "description": "This is what appears to have been the maintenance room for Flood\nControl Dam #3, judging by the assortment of tool chests around the\nroom.  Apparently, this room has been ransacked recently, for most of\nthe valuable equipment is gone. On the wall in front of you is a\ngroup of buttons, which are labelled in EBCDIC. However, they are of\ndifferent colors:  Blue, Yellow, Brown, and Red. The doors to this\nroom are in the west and south ends.",
+      "exits": {
+        "south": {
+          "type": "room",
+          "to": "LOBBY"
+        },
+        "west": {
+          "type": "room",
+          "to": "LOBBY"
+        }
+      },
+      "objects": [
+        "LEAK",
+        "TUBE",
+        "WRENC",
+        "BLBUT",
+        "RBUTT",
+        "BRBUT",
+        "YBUTT",
+        "SCREW",
+        "TCHST"
+      ],
+      "action": "MAINT-ROOM",
+      "flags": [
+        "RLANDBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "DOCK",
+      "name": "Dam Base",
+      "description": "You are at the base of Flood Control Dam #3, which looms above you\nand to the north.  The river Frigid is flowing by here.  Across the\nriver are the White Cliffs which seem to form a giant wall stretching\nfrom north to south along the east shore of the river as it winds its\nway downstream.",
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "DAM"
+        },
+        "up": {
+          "type": "room",
+          "to": "DAM"
+        },
+        "launc": {
+          "type": "room",
+          "to": "RIVR1"
+        }
+      },
+      "objects": [
+        "IBOAT",
+        "STICK"
+      ],
+      "action": null,
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT",
+        "RNWALLBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "RGWATER"
+      ],
+      "value": 0
+    },
+    {
+      "id": "RIVR1",
+      "name": "Frigid River",
+      "description": "You are on the River Frigid in the vicinity of the Dam.  The river\nflows quietly here.  There is a landing on the west shore.",
+      "exits": {
+        "up": {
+          "type": "blocked",
+          "message": "You cannot go upstream due to strong currents."
+        },
+        "west": {
+          "type": "room",
+          "to": "DOCK"
+        },
+        "land": {
+          "type": "room",
+          "to": "DOCK"
+        },
+        "down": {
+          "type": "room",
+          "to": "RIVR2"
+        },
+        "east": {
+          "type": "blocked",
+          "message": "The White Cliffs prevent your landing here."
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [
+        "RWATERBIT",
+        "RNWALLBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "RGWATER"
+      ],
+      "value": 0
+    },
+    {
+      "id": "RIVR2",
+      "name": "Frigid River",
+      "description": "The River turns a corner here making it impossible to see the\nDam.  The White Cliffs loom on the east bank and large rocks prevent\nlanding on the west.",
+      "exits": {
+        "up": {
+          "type": "blocked",
+          "message": "You cannot go upstream due to strong currents."
+        },
+        "down": {
+          "type": "room",
+          "to": "RIVR3"
+        },
+        "east": {
+          "type": "blocked",
+          "message": "The White Cliffs prevent your landing here."
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [
+        "RWATERBIT",
+        "RNWALLBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "RGWATER"
+      ],
+      "value": 0
+    },
+    {
+      "id": "RIVR3",
+      "name": "Frigid River",
+      "description": "The river descends here into a valley.  There is a narrow beach on\nthe east below the cliffs and there is some shore on the west which\nmay be suitable.  In the distance a faint rumbling can be heard.",
+      "exits": {
+        "up": {
+          "type": "blocked",
+          "message": "You cannot go upstream due to strong currents."
+        },
+        "down": {
+          "type": "room",
+          "to": "RIVR4"
+        },
+        "east": {
+          "type": "room",
+          "to": "WCLF1"
+        },
+        "west": {
+          "type": "room",
+          "to": "RCAVE"
+        },
+        "land": {
+          "type": "blocked",
+          "message": "You must specify which direction here."
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [
+        "RWATERBIT",
+        "RNWALLBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "RGWATER"
+      ],
+      "value": 0
+    },
+    {
+      "id": "WCLF1",
+      "name": "White Cliffs Beach",
+      "description": "You are on a narrow strip of beach which runs along the base of the\nWhite Cliffs. The only path here is a narrow one, heading south\nalong the Cliffs.",
+      "exits": {
+        "south": {
+          "type": "conditional",
+          "flag": "DEFLATE",
+          "to": "WCLF2",
+          "message": "The path is too narrow.",
+          "flag_initial": false,
+          "action": null
+        },
+        "launc": {
+          "type": "room",
+          "to": "RIVR3"
+        }
+      },
+      "objects": [
+        "WCLIF"
+      ],
+      "action": "CLIFF-FUNCTION",
+      "flags": [
+        "RLANDBIT",
+        "RSACREDBIT",
+        "RNWALLBIT"
+      ],
+      "global_bits": [
+        "RGWATER"
+      ],
+      "value": 0
+    },
+    {
+      "id": "WCLF2",
+      "name": "White Cliffs Beach",
+      "description": "You are on a rocky, narrow strip of beach beside the Cliffs.  A\nnarrow path leads north along the shore.",
+      "exits": {
+        "north": {
+          "type": "conditional",
+          "flag": "DEFLATE",
+          "to": "WCLF1",
+          "message": "The path is too narrow.",
+          "flag_initial": false,
+          "action": null
+        },
+        "launc": {
+          "type": "room",
+          "to": "RIVR4"
+        }
+      },
+      "objects": [
+        "WCLIF"
+      ],
+      "action": "CLIFF-FUNCTION",
+      "flags": [
+        "RNWALLBIT",
+        "RLANDBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "RGWATER"
+      ],
+      "value": 0
+    },
+    {
+      "id": "RIVR4",
+      "name": "Frigid River",
+      "description": "The river is running faster here and the sound ahead appears to be\nthat of rushing water.  On the west shore is a sandy beach.  A small\narea of beach can also be seen below the Cliffs.",
+      "exits": {
+        "up": {
+          "type": "blocked",
+          "message": "You cannot go upstream due to strong currents."
+        },
+        "down": {
+          "type": "room",
+          "to": "RIVR5"
+        },
+        "east": {
+          "type": "room",
+          "to": "WCLF2"
+        },
+        "west": {
+          "type": "room",
+          "to": "BEACH"
+        },
+        "land": {
+          "type": "blocked",
+          "message": "Specify the direction to land."
+        }
+      },
+      "objects": [
+        "BUOY"
+      ],
+      "action": "RIVR4-ROOM",
+      "flags": [
+        "RWATERBIT",
+        "RNWALLBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "RGWATER"
+      ],
+      "value": 0
+    },
+    {
+      "id": "RIVR5",
+      "name": "Frigid River",
+      "description": "The sound of rushing water is nearly unbearable here.  On the west\nshore is a large landing area.",
+      "exits": {
+        "up": {
+          "type": "blocked",
+          "message": "You cannot go upstream due to strong currents."
+        },
+        "down": {
+          "type": "room",
+          "to": "FCHMP"
+        },
+        "land": {
+          "type": "room",
+          "to": "FANTE"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [
+        "RWATERBIT",
+        "RNWALLBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "RGWATER"
+      ],
+      "value": 0
+    },
+    {
+      "id": "FCHMP",
+      "name": "Moby lossage",
+      "description": null,
+      "exits": {
+        "north": {
+          "type": "blocked",
+          "message": ""
+        }
+      },
+      "objects": [],
+      "action": "OVER-FALLS",
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "FANTE",
+      "name": "Shore",
+      "description": "You are on the shore of the River.  The river here seems somewhat\ntreacherous.  A path travels from north to south here, the south end\nquickly turning around a sharp corner.",
+      "exits": {
+        "launc": {
+          "type": "room",
+          "to": "RIVR5"
+        },
+        "north": {
+          "type": "room",
+          "to": "BEACH"
+        },
+        "south": {
+          "type": "room",
+          "to": "FALLS"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [
+        "RNWALLBIT",
+        "RLANDBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "RGWATER"
+      ],
+      "value": 0
+    },
+    {
+      "id": "BEACH",
+      "name": "Sandy Beach",
+      "description": "You are on a large sandy beach at the shore of the river, which is\nflowing quickly by.  A path runs beside the river to the south here.",
+      "exits": {
+        "launc": {
+          "type": "room",
+          "to": "RIVR4"
+        },
+        "south": {
+          "type": "room",
+          "to": "FANTE"
+        }
+      },
+      "objects": [
+        "STATU",
+        "SAND"
+      ],
+      "action": null,
+      "flags": [
+        "RNWALLBIT",
+        "RLANDBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "RGWATER"
+      ],
+      "value": 0
+    },
+    {
+      "id": "RCAVE",
+      "name": "Rocky Shore",
+      "description": "You are on the west shore of the river.  An entrance to a cave is\nto the northwest.  The shore is very rocky here.",
+      "exits": {
+        "launc": {
+          "type": "room",
+          "to": "RIVR3"
+        },
+        "nw": {
+          "type": "room",
+          "to": "TCAVE"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [
+        "RNWALLBIT",
+        "RLANDBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "RGWATER"
+      ],
+      "value": 0
+    },
+    {
+      "id": "TCAVE",
+      "name": "Small Cave",
+      "description": "This is a small cave whose exits are on the south and northwest.",
+      "exits": {
+        "south": {
+          "type": "room",
+          "to": "RCAVE"
+        },
+        "nw": {
+          "type": "room",
+          "to": "CHAS3"
+        }
+      },
+      "objects": [
+        "GUANO",
+        "SHOVE"
+      ],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "FALLS",
+      "name": "Aragain Falls",
+      "description": null,
+      "exits": {
+        "east": {
+          "type": "conditional",
+          "flag": "RAINBOW",
+          "to": "RAINB",
+          "message": null,
+          "flag_initial": false,
+          "action": null
+        },
+        "down": {
+          "type": "blocked",
+          "message": "It's a long way..."
+        },
+        "north": {
+          "type": "room",
+          "to": "FANTE"
+        },
+        "up": {
+          "type": "conditional",
+          "flag": "RAINBOW",
+          "to": "RAINB",
+          "message": null,
+          "flag_initial": false,
+          "action": null
+        }
+      },
+      "objects": [
+        "RAINB",
+        "BARRE"
+      ],
+      "action": "FALLS-ROOM",
+      "flags": [
+        "RNWALLBIT",
+        "RLANDBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "RGWATER"
+      ],
+      "value": 0
+    },
+    {
+      "id": "RAINB",
+      "name": "Rainbow Room",
+      "description": "You are on top of a rainbow (I bet you never thought you would walk\non a rainbow), with a magnificent view of the Falls.  The rainbow\ntravels east-west here.  There is an NBC Commissary here.",
+      "exits": {
+        "east": {
+          "type": "room",
+          "to": "POG"
+        },
+        "west": {
+          "type": "room",
+          "to": "FALLS"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT",
+        "RNWALLBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "POG",
+      "name": "End of Rainbow",
+      "description": "You are on a small, rocky beach on the continuation of the Frigid\nRiver past the Falls.  The beach is narrow due to the presence of the\nWhite Cliffs.  The river canyon opens here and sunlight shines in\nfrom above. A rainbow crosses over the falls to the west and a narrow\npath continues to the southeast.",
+      "exits": {
+        "up": {
+          "type": "conditional",
+          "flag": "RAINBOW",
+          "to": "RAINB",
+          "message": null,
+          "flag_initial": false,
+          "action": null
+        },
+        "nw": {
+          "type": "conditional",
+          "flag": "RAINBOW",
+          "to": "RAINB",
+          "message": null,
+          "flag_initial": false,
+          "action": null
+        },
+        "west": {
+          "type": "conditional",
+          "flag": "RAINBOW",
+          "to": "RAINB",
+          "message": null,
+          "flag_initial": false,
+          "action": null
+        },
+        "se": {
+          "type": "room",
+          "to": "CLBOT"
+        },
+        "launc": {
+          "type": "blocked",
+          "message": "The sharp rocks endanger your boat."
+        }
+      },
+      "objects": [
+        "RAINB",
+        "POT"
+      ],
+      "action": null,
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT",
+        "RNWALLBIT"
+      ],
+      "global_bits": [
+        "RGWATER"
+      ],
+      "value": 0
+    },
+    {
+      "id": "CLBOT",
+      "name": "Canyon Bottom",
+      "description": "You are beneath the walls of the river canyon which may be climbable\nhere.  There is a small stream here, which is the lesser part of the\nrunoff of Aragain Falls. To the north is a narrow path.",
+      "exits": {
+        "up": {
+          "type": "room",
+          "to": "CLMID"
+        },
+        "north": {
+          "type": "room",
+          "to": "POG"
+        }
+      },
+      "objects": [
+        "CCLIF"
+      ],
+      "action": null,
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT",
+        "RNWALLBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "RGWATER"
+      ],
+      "value": 0
+    },
+    {
+      "id": "CLMID",
+      "name": "Rocky Ledge",
+      "description": "You are on a ledge about halfway up the wall of the river canyon.\nYou can see from here that the main flow from Aragain Falls twists\nalong a passage which it is impossible to enter.  Below you is the\ncanyon bottom.  Above you is more cliff, which still appears\nclimbable.",
+      "exits": {
+        "up": {
+          "type": "room",
+          "to": "CLTOP"
+        },
+        "down": {
+          "type": "room",
+          "to": "CLBOT"
+        }
+      },
+      "objects": [
+        "CCLIF"
+      ],
+      "action": null,
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT",
+        "RNWALLBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "CLTOP",
+      "name": "Canyon View",
+      "description": "You are at the top of the Great Canyon on its south wall.  From here\nthere is a marvelous view of the Canyon and parts of the Frigid River\nupstream.  Across the canyon, the walls of the White Cliffs still\nappear to loom far above.  Following the Canyon upstream (north and\nnorthwest), Aragain Falls may be seen, complete with rainbow. \nFortunately, my vision is better than average and I can discern the\ntop of the Flood Control Dam #3 far to the distant north.  To the\nwest and south can be seen an immense forest, stretching for miles\naround.  It is possible to climb down into the canyon from here.",
+      "exits": {
+        "down": {
+          "type": "room",
+          "to": "CLMID"
+        },
+        "south": {
+          "type": "room",
+          "to": "FORE4"
+        },
+        "west": {
+          "type": "room",
+          "to": "FORE5"
+        }
+      },
+      "objects": [
+        "CCLIF"
+      ],
+      "action": null,
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT",
+        "RNWALLBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "VLBOT",
+      "name": "Volcano Bottom",
+      "description": "You are at the bottom of a large dormant volcano.  High above you\nlight may be seen entering from the cone of the volcano.  The only\nexit here is to the north.",
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "LAVA"
+        }
+      },
+      "objects": [
+        "BALLO"
+      ],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "VAIR1",
+      "name": "Volcano Core",
+      "description": "You are about one hundred feet above the bottom of the volcano.  The\ntop of the volcano is clearly visible here.",
+      "exits": {},
+      "objects": [],
+      "action": null,
+      "flags": [
+        "RAIRBIT",
+        "RNWALLBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "VAIR2",
+      "name": "Volcano near small ledge",
+      "description": "You are about two hundred feet above the volcano floor.  Looming\nabove is the rim of the volcano.  There is a small ledge on the west\nside.",
+      "exits": {
+        "west": {
+          "type": "room",
+          "to": "LEDG2"
+        },
+        "land": {
+          "type": "room",
+          "to": "LEDG2"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [
+        "RAIRBIT",
+        "RNWALLBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "VAIR3",
+      "name": "Volcano near viewing ledge",
+      "description": "You are high above the floor of the volcano.  From here the rim of\nthe volcano looks very narrow and you are very near it.  To the \neast is what appears to be a viewing ledge, too thin to land on.",
+      "exits": {},
+      "objects": [],
+      "action": null,
+      "flags": [
+        "RAIRBIT",
+        "RNWALLBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "VAIR4",
+      "name": "Volcano near wide ledge",
+      "description": "You are near the rim of the volcano which is only about 15 feet\nacross.  To the west, there is a place to land on a wide ledge.",
+      "exits": {
+        "land": {
+          "type": "room",
+          "to": "LEDG4"
+        },
+        "east": {
+          "type": "room",
+          "to": "LEDG4"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [
+        "RAIRBIT",
+        "RNWALLBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "LEDG2",
+      "name": "Narrow Ledge",
+      "description": "You are on a narrow ledge overlooking the inside of an old dormant\nvolcano.  This ledge appears to be about in the middle between the\nfloor below and the rim above. There is an exit here to the south.",
+      "exits": {
+        "down": {
+          "type": "blocked",
+          "message": "I wouldn't jump from here."
+        },
+        "launc": {
+          "type": "room",
+          "to": "VAIR2"
+        },
+        "west": {
+          "type": "conditional",
+          "flag": "GNOME-DOOR",
+          "to": "VLBOT",
+          "message": null,
+          "flag_initial": false,
+          "action": null
+        },
+        "south": {
+          "type": "room",
+          "to": "LIBRA"
+        }
+      },
+      "objects": [
+        "HOOK1",
+        "COIN"
+      ],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "LIBRA",
+      "name": "Library",
+      "description": "This is a room which must have been a large library, probably\nfor the royal family.  All of the shelves appear to have been gnawed\nto pieces by unfriendly gnomes.  To the north is an exit.",
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "LEDG2"
+        },
+        "out": {
+          "type": "room",
+          "to": "LEDG2"
+        }
+      },
+      "objects": [
+        "BLBK",
+        "GRBK",
+        "PUBK",
+        "WHBK"
+      ],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "LEDG3",
+      "name": "Volcano View",
+      "description": "You are on a ledge in the middle of a large volcano.  Below you\nthe volcano bottom can be seen and above is the rim of the volcano.\nA couple of ledges can be seen on the other side of the volcano;\nit appears that this ledge is intermediate in elevation between\nthose on the other side.  The exit from this room is to the east.",
+      "exits": {
+        "down": {
+          "type": "blocked",
+          "message": "I wouldn't try that."
+        },
+        "cross": {
+          "type": "blocked",
+          "message": "It is impossible to cross this distance."
+        },
+        "east": {
+          "type": "room",
+          "to": "EGYPT"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "LEDG4",
+      "name": "Wide Ledge",
+      "description": null,
+      "exits": {
+        "down": {
+          "type": "blocked",
+          "message": "It's a long way down."
+        },
+        "launc": {
+          "type": "room",
+          "to": "VAIR4"
+        },
+        "west": {
+          "type": "conditional",
+          "flag": "GNOME-DOOR",
+          "to": "VLBOT",
+          "message": null,
+          "flag_initial": false,
+          "action": null
+        },
+        "south": {
+          "type": "room",
+          "to": "SAFE"
+        }
+      },
+      "objects": [
+        "HOOK2"
+      ],
+      "action": "LEDGE-FUNCTION",
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "SAFE",
+      "name": "Dusty Room",
+      "description": null,
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "LEDG4"
+        }
+      },
+      "objects": [
+        "SSLOT",
+        "SAFE"
+      ],
+      "action": "SAFE-ROOM",
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "LAVA",
+      "name": "Lava Room",
+      "description": "This is a small room, whose walls are formed by an old lava flow.\nThere are exits here to the west and the south.",
+      "exits": {
+        "south": {
+          "type": "room",
+          "to": "VLBOT"
+        },
+        "west": {
+          "type": "room",
+          "to": "RUBYR"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MAGNE",
+      "name": "Low Room",
+      "description": null,
+      "exits": {
+        "north": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "CMACH",
+          "message": "",
+          "flag_initial": false,
+          "action": "MAGNET-ROOM-EXIT"
+        },
+        "south": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "CMACH",
+          "message": "",
+          "flag_initial": false,
+          "action": "MAGNET-ROOM-EXIT"
+        },
+        "west": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "CMACH",
+          "message": "",
+          "flag_initial": false,
+          "action": "MAGNET-ROOM-EXIT"
+        },
+        "ne": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "CMACH",
+          "message": "",
+          "flag_initial": false,
+          "action": "MAGNET-ROOM-EXIT"
+        },
+        "nw": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "ALICE",
+          "message": "",
+          "flag_initial": false,
+          "action": "MAGNET-ROOM-EXIT"
+        },
+        "sw": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "ALICE",
+          "message": "",
+          "flag_initial": false,
+          "action": "MAGNET-ROOM-EXIT"
+        },
+        "se": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "ALICE",
+          "message": "",
+          "flag_initial": false,
+          "action": "MAGNET-ROOM-EXIT"
+        },
+        "east": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "CMACH",
+          "message": "",
+          "flag_initial": false,
+          "action": "MAGNET-ROOM-EXIT"
+        },
+        "out": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "ALICE",
+          "message": "",
+          "flag_initial": false,
+          "action": "MAGNET-ROOM-EXIT"
+        }
+      },
+      "objects": [
+        "RBTLB",
+        "ROBOT"
+      ],
+      "action": "MAGNET-ROOM",
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "CMACH",
+      "name": "Machine Room",
+      "description": null,
+      "exits": {
+        "west": {
+          "type": "room",
+          "to": "MAGNE"
+        },
+        "south": {
+          "type": "room",
+          "to": "CAGER"
+        }
+      },
+      "objects": [
+        "SQBUT",
+        "RNBUT",
+        "TRBUT"
+      ],
+      "action": "CMACH-ROOM",
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "CAGER",
+      "name": "Dingy Closet",
+      "description": "This is a dingy closet adjacent to the machine room.  On one wall\nis a small sticker which says\n\t\tProtected by\n\t\t  FROBOZZ\n\t     Magic Alarm Company\n\t      (Hello, footpad!)\n",
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "CMACH"
+        }
+      },
+      "objects": [
+        "SPHER"
+      ],
+      "action": null,
+      "flags": [
+        "RLIGHTBIT",
+        "RLANDBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "CAGED",
+      "name": "Cage",
+      "description": "You are trapped inside a steel cage.",
+      "exits": {
+        "north": {
+          "type": "blocked",
+          "message": ""
+        }
+      },
+      "objects": [
+        "CAGE"
+      ],
+      "action": "CAGED-ROOM",
+      "flags": [
+        "RLANDBIT",
+        "RNWALLBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "TWELL",
+      "name": "Top of Well",
+      "description": "You are at the top of the well.  Well done.  There are etchings on\nthe side of the well. There is a small crack across the floor at the\nentrance to a room on the east, but it can be crossed easily.",
+      "exits": {
+        "east": {
+          "type": "room",
+          "to": "ALICE"
+        },
+        "down": {
+          "type": "blocked",
+          "message": "It's a long way down!"
+        }
+      },
+      "objects": [
+        "ETCH2"
+      ],
+      "action": null,
+      "flags": [
+        "RLANDBIT",
+        "RBUCKBIT"
+      ],
+      "global_bits": [
+        "WELLBIT"
+      ],
+      "value": 10
+    },
+    {
+      "id": "BWELL",
+      "name": "Circular Room",
+      "description": "This is a damp circular room, whose walls are made of brick and\nmortar.  The roof of this room is not visible, but there appear to be\nsome etchings on the walls.  There is a passageway to the west.",
+      "exits": {
+        "west": {
+          "type": "room",
+          "to": "MPEAR"
+        },
+        "up": {
+          "type": "blocked",
+          "message": "The walls cannot be climbed."
+        }
+      },
+      "objects": [
+        "BUCKE",
+        "ETCH1"
+      ],
+      "action": null,
+      "flags": [
+        "RLANDBIT",
+        "RBUCKBIT"
+      ],
+      "global_bits": [
+        "WELLBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "ALICE",
+      "name": "Tea Room",
+      "description": "This is a small square room, in the center of which is a large\noblong table, no doubt set for afternoon tea.  It is clear from the\nobjects on the table that the users were indeed mad.  In the eastern\ncorner of the room is a small hole (no more than four inches high). \nThere are passageways leading away to the west and the northwest.",
+      "exits": {
+        "east": {
+          "type": "blocked",
+          "message": "Only a mouse could get in there."
+        },
+        "west": {
+          "type": "room",
+          "to": "TWELL"
+        },
+        "nw": {
+          "type": "room",
+          "to": "MAGNE"
+        }
+      },
+      "objects": [
+        "ATABL",
+        "ECAKE",
+        "ORICE",
+        "RDICE",
+        "BLICE"
+      ],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "ALISM",
+      "name": "Posts Room",
+      "description": "This is an enormous room, in the center of which are four wooden\nposts delineating a rectangular area, above which is what appears to\nbe a wooden roof.  In fact, all objects in this room appear to be\nabnormally large. To the east is a passageway.  There is a large\nchasm on the west and the northwest.",
+      "exits": {
+        "nw": {
+          "type": "blocked",
+          "message": "There is a chasm too large to jump across."
+        },
+        "east": {
+          "type": "room",
+          "to": "ALITR"
+        },
+        "west": {
+          "type": "blocked",
+          "message": "There is a chasm too large to jump across."
+        },
+        "down": {
+          "type": "blocked",
+          "message": "There is a chasm too large to jump across."
+        }
+      },
+      "objects": [
+        "POSTS"
+      ],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "ALITR",
+      "name": "Pool Room",
+      "description": "This is a large room, one half of which is depressed.  There is a\nlarge leak in the ceiling through which brown colored goop is\nfalling.  The only exit to this room is to the west.",
+      "exits": {
+        "exit": {
+          "type": "room",
+          "to": "ALISM"
+        },
+        "west": {
+          "type": "room",
+          "to": "ALISM"
+        }
+      },
+      "objects": [
+        "FLASK",
+        "POOL",
+        "PLEAK",
+        "SAFFR"
+      ],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "BKENT",
+      "name": "Bank Entrance",
+      "description": "This is the large entrance hall of the Bank of Zork, the largest\nbanking institution of the Great Underground Empire. A partial\naccount of its history is in 'The Lives of the Twelve Flatheads' with\nthe chapter on J. Pierpont Flathead.  A more detailed history (albeit\nless objective) may be found in Flathead's outrageous autobiography\n'I'm Rich and You Aren't - So There!'.\nMost of the furniture has been ravaged by passing scavengers.  All\nthat remains are two signs at the Northwest and Northeast corners of\nthe room, which say\n  \n      <--  WEST VIEWING ROOM        EAST VIEWING ROOM  -->  \n",
+      "exits": {
+        "nw": {
+          "type": "room",
+          "to": "BKTW"
+        },
+        "ne": {
+          "type": "room",
+          "to": "BKTE"
+        },
+        "south": {
+          "type": "room",
+          "to": "GALLE"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "BKTW",
+      "name": "West Teller's Room",
+      "description": null,
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "BKVW"
+        },
+        "south": {
+          "type": "room",
+          "to": "BKENT"
+        },
+        "west": {
+          "type": "room",
+          "to": "BKBOX"
+        }
+      },
+      "objects": [],
+      "action": "TELLER-ROOM",
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "BKTE",
+      "name": "East Teller's Room",
+      "description": null,
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "BKVE"
+        },
+        "south": {
+          "type": "room",
+          "to": "BKENT"
+        },
+        "east": {
+          "type": "room",
+          "to": "BKBOX"
+        }
+      },
+      "objects": [],
+      "action": "TELLER-ROOM",
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "BKVW",
+      "name": "Viewing Room",
+      "description": "This is a room used by holders of safety deposit boxes to view\ntheir contents.  On the north side of the room is a sign which says \n\t\n   REMAIN HERE WHILE THE BANK OFFICER RETRIEVES YOUR DEPOSIT BOX\n    WHEN YOU ARE FINISHED, LEAVE THE BOX, AND EXIT TO THE SOUTH  \n     AN ADVANCED PROTECTIVE DEVICE PREVENTS ALL CUSTOMERS FROM\n      REMOVING ANY SAFETY DEPOSIT BOX FROM THIS VIEWING AREA!\n               Thank You for banking at the Zork!\n",
+      "exits": {
+        "south": {
+          "type": "room",
+          "to": "BKENT"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [
+        "RLANDBIT"
+      ],
+      "global_bits": [
+        "WALL-ESWBIT",
+        "WALL-NBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "BKVE",
+      "name": "Viewing Room",
+      "description": "This is a room used by holders of safety deposit boxes to view\ntheir contents.  On the north side of the room is a sign which says \n\t\n   REMAIN HERE WHILE THE BANK OFFICER RETRIEVES YOUR DEPOSIT BOX\n    WHEN YOU ARE FINISHED, LEAVE THE BOX, AND EXIT TO THE SOUTH  \n     AN ADVANCED PROTECTIVE DEVICE PREVENTS ALL CUSTOMERS FROM\n      REMOVING ANY SAFETY DEPOSIT BOX FROM THIS VIEWING AREA!\n               Thank You for banking at the Zork!\n",
+      "exits": {
+        "south": {
+          "type": "room",
+          "to": "BKENT"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [
+        "RLANDBIT"
+      ],
+      "global_bits": [
+        "WALL-ESWBIT",
+        "WALL-NBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "BKTWI",
+      "name": "Small Room",
+      "description": "This is a small, bare room with no distinguishing features. There\nare no exits from this room.",
+      "exits": {},
+      "objects": [],
+      "action": null,
+      "flags": [
+        "RLANDBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "WALL-ESWBIT",
+        "WALL-NBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "BKVAU",
+      "name": "Vault",
+      "description": "This is the Vault of the Bank of Zork, in which there are no doors.",
+      "exits": {},
+      "objects": [
+        "BILLS"
+      ],
+      "action": null,
+      "flags": [
+        "RSACREDBIT",
+        "RLANDBIT"
+      ],
+      "global_bits": [
+        "WALL-ESWBIT",
+        "WALL-NBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "BKBOX",
+      "name": "Safety Depository",
+      "description": "This is a large rectangular room.  The east and west walls here\nwere used for storing safety deposit boxes.  As might be expected,\nall have been carefully removed by evil persons.  To the east, west,\nand south of the room are large doorways. The northern 'wall'\nof the room is a shimmering curtain of light.  In the center of the\nroom is a large stone cube, about 10 feet on a side.  Engraved on \nthe side of the cube is some lettering.",
+      "exits": {
+        "north": {
+          "type": "blocked",
+          "message": "There is a curtain of light there."
+        },
+        "west": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "BKTW",
+          "message": "An alarm rings briefly and an invisible force prevents your leaving.",
+          "flag_initial": false,
+          "action": "BKLEAVEW"
+        },
+        "east": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "BKTE",
+          "message": "An alarm rings briefly and an invisible force prevents your leaving.",
+          "flag_initial": false,
+          "action": "BKLEAVEE"
+        },
+        "south": {
+          "type": "room",
+          "to": "BKEXE"
+        }
+      },
+      "objects": [
+        "VAULT",
+        "SCOL"
+      ],
+      "action": "BKBOX-ROOM",
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [
+        "WALL-NBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "BKEXE",
+      "name": "Chairman's Office",
+      "description": "This room was the office of the Chairman of the Bank of Zork.\nLike the other rooms here, it has been extensively vandalized.\nThe lone exit is to the north.",
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "BKBOX"
+        }
+      },
+      "objects": [
+        "PORTR"
+      ],
+      "action": null,
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "CPANT",
+      "name": "Small Square Room",
+      "description": "This is a small square room, in the middle of which is a recently \ncreated hole through which you can barely discern the floor some ten\nfeet below.  It doesn't seem likely you could climb back up.  There\nare exits to the west and south.",
+      "exits": {
+        "south": {
+          "type": "room",
+          "to": "CPOUT"
+        },
+        "west": {
+          "type": "room",
+          "to": "TREAS"
+        },
+        "down": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "FCHMP",
+          "message": "",
+          "flag_initial": false,
+          "action": "CPENTER"
+        }
+      },
+      "objects": [
+        "WARNI"
+      ],
+      "action": null,
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "CPOUT",
+      "name": "Side Room",
+      "description": null,
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "CPANT"
+        },
+        "east": {
+          "type": "conditional",
+          "flag": "CPOUT",
+          "to": "CP",
+          "message": "The steel door bars the way.",
+          "flag_initial": false,
+          "action": null
+        }
+      },
+      "objects": [
+        "CPDR2"
+      ],
+      "action": "CPOUT-ROOM",
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "CP",
+      "name": "Room in a Puzzle",
+      "description": null,
+      "exits": {
+        "north": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "FCHMP",
+          "message": "",
+          "flag_initial": false,
+          "action": "CPEXIT"
+        },
+        "south": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "FCHMP",
+          "message": "",
+          "flag_initial": false,
+          "action": "CPEXIT"
+        },
+        "east": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "FCHMP",
+          "message": "",
+          "flag_initial": false,
+          "action": "CPEXIT"
+        },
+        "west": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "FCHMP",
+          "message": "",
+          "flag_initial": false,
+          "action": "CPEXIT"
+        },
+        "ne": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "FCHMP",
+          "message": "",
+          "flag_initial": false,
+          "action": "CPEXIT"
+        },
+        "nw": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "FCHMP",
+          "message": "",
+          "flag_initial": false,
+          "action": "CPEXIT"
+        },
+        "se": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "FCHMP",
+          "message": "",
+          "flag_initial": false,
+          "action": "CPEXIT"
+        },
+        "up": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "FCHMP",
+          "message": "",
+          "flag_initial": false,
+          "action": "CPEXIT"
+        },
+        "sw": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "FCHMP",
+          "message": "",
+          "flag_initial": false,
+          "action": "CPEXIT"
+        }
+      },
+      "objects": [],
+      "action": "CP-ROOM",
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [
+        "CPLADDER",
+        "CPWALL"
+      ],
+      "value": 0
+    },
+    {
+      "id": "PALAN",
+      "name": "Dreary Room",
+      "description": null,
+      "exits": {
+        "south": {
+          "type": "door",
+          "door": "PDOOR",
+          "to": "PRM",
+          "message": null,
+          "action": null
+        },
+        "exit": {
+          "type": "door",
+          "door": "PDOOR",
+          "to": "PRM",
+          "message": null,
+          "action": null
+        },
+        "#!#!#": {
+          "type": "door",
+          "door": "PWIND",
+          "to": "PRM",
+          "message": null,
+          "action": null
+        }
+      },
+      "objects": [
+        "PDOOR",
+        "PWIND",
+        "PLID2",
+        "PKH2",
+        "PALAN",
+        "PTABL",
+        "PCRAK"
+      ],
+      "action": "PALANTIR-ROOM",
+      "flags": [
+        "RLANDBIT",
+        "RLIGHTBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "PRM",
+      "name": "Tiny Room",
+      "description": null,
+      "exits": {
+        "north": {
+          "type": "door",
+          "door": "PDOOR",
+          "to": "PALAN",
+          "message": null,
+          "action": null
+        },
+        "enter": {
+          "type": "door",
+          "door": "PDOOR",
+          "to": "PALAN",
+          "message": null,
+          "action": null
+        },
+        "#!#!#": {
+          "type": "door",
+          "door": "PWIND",
+          "to": "PALAN",
+          "message": null,
+          "action": null
+        },
+        "east": {
+          "type": "room",
+          "to": "MTORC"
+        }
+      },
+      "objects": [
+        "PDOOR",
+        "PWIND",
+        "PLID1",
+        "PKH1"
+      ],
+      "action": "PRM-ROOM",
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "SLIDE",
+      "name": "Slide Room",
+      "description": null,
+      "exits": {
+        "east": {
+          "type": "room",
+          "to": "PASS3"
+        },
+        "north": {
+          "type": "room",
+          "to": "ENTRA"
+        },
+        "down": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "CAVE4",
+          "message": "",
+          "flag_initial": false,
+          "action": "SLIDE-EXIT"
+        }
+      },
+      "objects": [],
+      "action": "SLIDE-ROOM",
+      "flags": [
+        "RLANDBIT"
+      ],
+      "global_bits": [
+        "SLIDEBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "SLID1",
+      "name": "Slide",
+      "description": "This is an uncomfortable spot within the coal chute.  The rope to\nwhich you are clinging can be seen rising into the darkness above.\nThere is more rope dangling below you.",
+      "exits": {
+        "down": {
+          "type": "room",
+          "to": "SLID2"
+        },
+        "up": {
+          "type": "room",
+          "to": "SLIDE"
+        }
+      },
+      "objects": [],
+      "action": "INSLIDE",
+      "flags": [
+        "RLANDBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "ROPEBIT",
+        "SLIDEBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "SLID2",
+      "name": "Slide",
+      "description": "This is another spot within the coal chute.  Above you the rope\nclimbs into darkness and the end of the rope is dangling five feet\nbeneath you.",
+      "exits": {
+        "down": {
+          "type": "room",
+          "to": "SLID3"
+        },
+        "up": {
+          "type": "room",
+          "to": "SLID1"
+        }
+      },
+      "objects": [],
+      "action": "INSLIDE",
+      "flags": [
+        "RLANDBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "ROPEBIT",
+        "SLIDEBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "SLID3",
+      "name": "Slide",
+      "description": "You have reached the end of your rope.  Below you is darkness as\nthe chute makes a sharp turn.  On the east here is a small ledge\nwhich you might be able to stand on.",
+      "exits": {
+        "down": {
+          "type": "room",
+          "to": "CELLA"
+        },
+        "up": {
+          "type": "room",
+          "to": "SLID2"
+        },
+        "east": {
+          "type": "room",
+          "to": "SLEDG"
+        }
+      },
+      "objects": [],
+      "action": "INSLIDE",
+      "flags": [
+        "RLANDBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "ROPEBIT",
+        "SLIDEBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "SLEDG",
+      "name": "Slide Ledge",
+      "description": "This is a narrow ledge abutting the coal chute, in which a rope can\nbe seen passing downward.  Behind you, to the south, is a small room.",
+      "exits": {
+        "down": {
+          "type": "room",
+          "to": "CELLA"
+        },
+        "up": {
+          "type": "room",
+          "to": "SLID2"
+        },
+        "south": {
+          "type": "room",
+          "to": "SPAL"
+        }
+      },
+      "objects": [],
+      "action": "SLEDG-ROOM",
+      "flags": [
+        "RLANDBIT",
+        "RSACREDBIT"
+      ],
+      "global_bits": [
+        "ROPEBIT",
+        "SLIDEBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "SPAL",
+      "name": "Sooty Room",
+      "description": "This is a small room with rough walls, and a ceiling which is steeply\nsloping from north to south. There is coal dust covering almost\neverything, and little bits of coal are scattered around the only exit\n(which is a narrow passage to the north). In one corner of the room is\nan old coal stove which lights the room with a cheery red glow.  There\nis a very narrow crack in the north wall.",
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "SLEDG"
+        }
+      },
+      "objects": [
+        "PAL3",
+        "STOVE"
+      ],
+      "action": null,
+      "flags": [
+        "RLANDBIT",
+        "RSACREDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MRD",
+      "name": "Hallway",
+      "description": null,
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "FDOOR"
+        },
+        "ne": {
+          "type": "room",
+          "to": "FDOOR"
+        },
+        "nw": {
+          "type": "room",
+          "to": "FDOOR"
+        },
+        "south": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRG",
+          "message": "",
+          "flag_initial": false,
+          "action": "MRGO"
+        },
+        "se": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRG",
+          "message": "",
+          "flag_initial": false,
+          "action": "MRGO"
+        },
+        "sw": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRG",
+          "message": "",
+          "flag_initial": false,
+          "action": "MRGO"
+        }
+      },
+      "objects": [],
+      "action": "MRDF",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [
+        "ROSEBIT",
+        "CHANBIT",
+        "GUARDBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "MRG",
+      "name": "Hallway",
+      "description": null,
+      "exits": {
+        "north": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRD",
+          "message": "",
+          "flag_initial": false,
+          "action": "MRGO"
+        },
+        "south": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRC",
+          "message": "",
+          "flag_initial": false,
+          "action": "MRGO"
+        }
+      },
+      "objects": [],
+      "action": "GUARDIANS",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [
+        "GUARDBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "MRC",
+      "name": "Hallway",
+      "description": null,
+      "exits": {
+        "north": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRG",
+          "message": "",
+          "flag_initial": false,
+          "action": "MRGO"
+        },
+        "nw": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRG",
+          "message": "",
+          "flag_initial": false,
+          "action": "MRGO"
+        },
+        "ne": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRG",
+          "message": "",
+          "flag_initial": false,
+          "action": "MRGO"
+        },
+        "enter": {
+          "type": "conditional",
+          "flag": "MIRROR-OPEN",
+          "to": "INMIR",
+          "message": "",
+          "flag_initial": false,
+          "action": "MIRIN"
+        },
+        "south": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRB",
+          "message": "",
+          "flag_initial": false,
+          "action": "MRGO"
+        },
+        "sw": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRB",
+          "message": "",
+          "flag_initial": false,
+          "action": "MRGO"
+        },
+        "se": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRB",
+          "message": "",
+          "flag_initial": false,
+          "action": "MRGO"
+        }
+      },
+      "objects": [],
+      "action": "MRCF",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [
+        "MIRRORBIT",
+        "PANELBIT",
+        "ROSEBIT",
+        "CHANBIT",
+        "GUARDBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "MRB",
+      "name": "Hallway",
+      "description": null,
+      "exits": {
+        "north": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRC",
+          "message": "",
+          "flag_initial": false,
+          "action": "MRGO"
+        },
+        "nw": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRC",
+          "message": "",
+          "flag_initial": false,
+          "action": "MRGO"
+        },
+        "ne": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRC",
+          "message": "",
+          "flag_initial": false,
+          "action": "MRGO"
+        },
+        "enter": {
+          "type": "conditional",
+          "flag": "MIRROR-OPEN",
+          "to": "INMIR",
+          "message": "",
+          "flag_initial": false,
+          "action": "MIRIN"
+        },
+        "south": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRA",
+          "message": "",
+          "flag_initial": false,
+          "action": "MRGO"
+        },
+        "sw": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRA",
+          "message": "",
+          "flag_initial": false,
+          "action": "MRGO"
+        },
+        "se": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRA",
+          "message": "",
+          "flag_initial": false,
+          "action": "MRGO"
+        }
+      },
+      "objects": [],
+      "action": "MRBF",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [
+        "MIRRORBIT",
+        "PANELBIT",
+        "ROSEBIT",
+        "CHANBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "MRA",
+      "name": "Hallway",
+      "description": null,
+      "exits": {
+        "north": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRB",
+          "message": "",
+          "flag_initial": false,
+          "action": "MRGO"
+        },
+        "nw": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRB",
+          "message": "",
+          "flag_initial": false,
+          "action": "MRGO"
+        },
+        "ne": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRB",
+          "message": "",
+          "flag_initial": false,
+          "action": "MRGO"
+        },
+        "enter": {
+          "type": "conditional",
+          "flag": "MIRROR-OPEN",
+          "to": "INMIR",
+          "message": "",
+          "flag_initial": false,
+          "action": "MIRIN"
+        },
+        "south": {
+          "type": "room",
+          "to": "MREYE"
+        }
+      },
+      "objects": [],
+      "action": "MRAF",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [
+        "MIRRORBIT",
+        "PANELBIT",
+        "ROSEBIT",
+        "CHANBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "MRDE",
+      "name": "Narrow Room",
+      "description": null,
+      "exits": {},
+      "objects": [],
+      "action": "GUARDIANS",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [
+        "MIRRORBIT",
+        "PANELBIT",
+        "GUARDBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "MRDW",
+      "name": "Narrow Room",
+      "description": null,
+      "exits": {},
+      "objects": [],
+      "action": "GUARDIANS",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [
+        "MIRRORBIT",
+        "PANELBIT",
+        "GUARDBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "MRGE",
+      "name": "Narrow Room",
+      "description": null,
+      "exits": {},
+      "objects": [],
+      "action": "GUARDIANS",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [
+        "MIRRORBIT",
+        "PANELBIT",
+        "GUARDBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "MRGW",
+      "name": "Narrow Room",
+      "description": null,
+      "exits": {},
+      "objects": [],
+      "action": "GUARDIANS",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [
+        "MIRRORBIT",
+        "PANELBIT",
+        "GUARDBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "MRCE",
+      "name": "Narrow Room",
+      "description": null,
+      "exits": {
+        "enter": {
+          "type": "conditional",
+          "flag": "MIRROR-OPEN",
+          "to": "INMIR",
+          "message": "",
+          "flag_initial": false,
+          "action": "MIRIN"
+        },
+        "west": {
+          "type": "conditional",
+          "flag": "MIRROR-OPEN",
+          "to": "INMIR",
+          "message": "",
+          "flag_initial": false,
+          "action": "MIRIN"
+        },
+        "north": {
+          "type": "room",
+          "to": "MRG"
+        },
+        "south": {
+          "type": "room",
+          "to": "MRB"
+        }
+      },
+      "objects": [],
+      "action": "MRCEW",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [
+        "MIRRORBIT",
+        "PANELBIT",
+        "GUARDBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "MRCW",
+      "name": "Narrow Room",
+      "description": null,
+      "exits": {
+        "enter": {
+          "type": "conditional",
+          "flag": "MIRROR-OPEN",
+          "to": "INMIR",
+          "message": "",
+          "flag_initial": false,
+          "action": "MIRIN"
+        },
+        "east": {
+          "type": "conditional",
+          "flag": "MIRROR-OPEN",
+          "to": "INMIR",
+          "message": "",
+          "flag_initial": false,
+          "action": "MIRIN"
+        },
+        "north": {
+          "type": "room",
+          "to": "MRG"
+        },
+        "south": {
+          "type": "room",
+          "to": "MRB"
+        }
+      },
+      "objects": [],
+      "action": "MRCEW",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [
+        "MIRRORBIT",
+        "PANELBIT",
+        "GUARDBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "MRBE",
+      "name": "Narrow Room",
+      "description": null,
+      "exits": {
+        "enter": {
+          "type": "conditional",
+          "flag": "MIRROR-OPEN",
+          "to": "INMIR",
+          "message": "",
+          "flag_initial": false,
+          "action": "MIRIN"
+        },
+        "west": {
+          "type": "conditional",
+          "flag": "MIRROR-OPEN",
+          "to": "INMIR",
+          "message": "",
+          "flag_initial": false,
+          "action": "MIRIN"
+        },
+        "north": {
+          "type": "room",
+          "to": "MRC"
+        },
+        "south": {
+          "type": "room",
+          "to": "MRA"
+        }
+      },
+      "objects": [],
+      "action": "MRBEW",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [
+        "MIRRORBIT",
+        "PANELBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "MRBW",
+      "name": "Narrow Room",
+      "description": null,
+      "exits": {
+        "enter": {
+          "type": "conditional",
+          "flag": "MIRROR-OPEN",
+          "to": "INMIR",
+          "message": "",
+          "flag_initial": false,
+          "action": "MIRIN"
+        },
+        "east": {
+          "type": "conditional",
+          "flag": "MIRROR-OPEN",
+          "to": "INMIR",
+          "message": "",
+          "flag_initial": false,
+          "action": "MIRIN"
+        },
+        "north": {
+          "type": "room",
+          "to": "MRC"
+        },
+        "south": {
+          "type": "room",
+          "to": "MRA"
+        }
+      },
+      "objects": [],
+      "action": "MRBEW",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [
+        "MIRRORBIT",
+        "PANELBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "MRAE",
+      "name": "Narrow Room",
+      "description": null,
+      "exits": {
+        "enter": {
+          "type": "conditional",
+          "flag": "MIRROR-OPEN",
+          "to": "INMIR",
+          "message": "",
+          "flag_initial": false,
+          "action": "MIRIN"
+        },
+        "west": {
+          "type": "conditional",
+          "flag": "MIRROR-OPEN",
+          "to": "INMIR",
+          "message": "",
+          "flag_initial": false,
+          "action": "MIRIN"
+        },
+        "north": {
+          "type": "room",
+          "to": "MRB"
+        },
+        "south": {
+          "type": "room",
+          "to": "MREYE"
+        }
+      },
+      "objects": [],
+      "action": "MRAEW",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [
+        "MIRRORBIT",
+        "PANELBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "MRAW",
+      "name": "Narrow Room",
+      "description": null,
+      "exits": {
+        "enter": {
+          "type": "conditional",
+          "flag": "MIRROR-OPEN",
+          "to": "INMIR",
+          "message": "",
+          "flag_initial": false,
+          "action": "MIRIN"
+        },
+        "east": {
+          "type": "conditional",
+          "flag": "MIRROR-OPEN",
+          "to": "INMIR",
+          "message": "",
+          "flag_initial": false,
+          "action": "MIRIN"
+        },
+        "north": {
+          "type": "room",
+          "to": "MRB"
+        },
+        "south": {
+          "type": "room",
+          "to": "MREYE"
+        }
+      },
+      "objects": [],
+      "action": "MRAEW",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [
+        "MIRRORBIT",
+        "PANELBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "INMIR",
+      "name": "Inside Mirror",
+      "description": null,
+      "exits": {
+        "north": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRA",
+          "message": "",
+          "flag_initial": false,
+          "action": "MIROUT"
+        },
+        "south": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRA",
+          "message": "",
+          "flag_initial": false,
+          "action": "MIROUT"
+        },
+        "east": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRA",
+          "message": "",
+          "flag_initial": false,
+          "action": "MIROUT"
+        },
+        "west": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRA",
+          "message": "",
+          "flag_initial": false,
+          "action": "MIROUT"
+        },
+        "ne": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRA",
+          "message": "",
+          "flag_initial": false,
+          "action": "MIROUT"
+        },
+        "nw": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRA",
+          "message": "",
+          "flag_initial": false,
+          "action": "MIROUT"
+        },
+        "se": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRA",
+          "message": "",
+          "flag_initial": false,
+          "action": "MIROUT"
+        },
+        "sw": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRA",
+          "message": "",
+          "flag_initial": false,
+          "action": "MIROUT"
+        },
+        "exit": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRA",
+          "message": "",
+          "flag_initial": false,
+          "action": "MIROUT"
+        }
+      },
+      "objects": [
+        "YLWAL",
+        "WHWAL",
+        "RDWAL",
+        "BLWAL",
+        "OAKND",
+        "PINND",
+        "WDBAR",
+        "LPOLE",
+        "SPOLE",
+        "TBAR",
+        "ARROW"
+      ],
+      "action": "MAGIC-MIRROR",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [
+        "ROSEBIT",
+        "CHANBIT",
+        "GUARDBIT"
+      ],
+      "value": 15
+    },
+    {
+      "id": "MRANT",
+      "name": "Stone Room",
+      "description": "You are standing near one end of a long, dimly lit hall.  At the\nsouth stone stairs ascend.  To the north the corridor is illuminated\nby torches set high in the walls, out of reach.  On one wall is a red\nbutton.",
+      "exits": {
+        "south": {
+          "type": "room",
+          "to": "TSTRS"
+        },
+        "up": {
+          "type": "room",
+          "to": "TSTRS"
+        },
+        "north": {
+          "type": "room",
+          "to": "MREYE"
+        }
+      },
+      "objects": [
+        "RSWIT"
+      ],
+      "action": null,
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "MREYE",
+      "name": "Small Room",
+      "description": null,
+      "exits": {
+        "north": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRA",
+          "message": "",
+          "flag_initial": false,
+          "action": "MRGO"
+        },
+        "nw": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRA",
+          "message": "",
+          "flag_initial": false,
+          "action": "MRGO"
+        },
+        "ne": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRA",
+          "message": "",
+          "flag_initial": false,
+          "action": "MRGO"
+        },
+        "south": {
+          "type": "room",
+          "to": "MRANT"
+        }
+      },
+      "objects": [
+        "RBEAM"
+      ],
+      "action": "MREYE-ROOM",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "TOMB",
+      "name": "Tomb of the Unknown Implementer",
+      "description": null,
+      "exits": {
+        "west": {
+          "type": "room",
+          "to": "LLD2"
+        },
+        "north": {
+          "type": "door",
+          "door": "TOMB",
+          "to": "CRYPT",
+          "message": null,
+          "action": null
+        },
+        "enter": {
+          "type": "door",
+          "door": "TOMB",
+          "to": "CRYPT",
+          "message": null,
+          "action": null
+        }
+      },
+      "objects": [
+        "TOMB",
+        "HEADS",
+        "COKES",
+        "LISTS"
+      ],
+      "action": "TOMB-FUNCTION",
+      "flags": [],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "CRYPT",
+      "name": "Crypt",
+      "description": null,
+      "exits": {
+        "south": {
+          "type": "door",
+          "door": "TOMB",
+          "to": "TOMB",
+          "message": null,
+          "action": null
+        },
+        "leave": {
+          "type": "door",
+          "door": "TOMB",
+          "to": "TOMB",
+          "message": null,
+          "action": null
+        }
+      },
+      "objects": [
+        "TOMB"
+      ],
+      "action": "CRYPT-FUNCTION",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT"
+      ],
+      "global_bits": [],
+      "value": 5
+    },
+    {
+      "id": "TSTRS",
+      "name": "Top of Stairs",
+      "description": "You are standing at the top of a flight of stairs that lead down to\na passage below.  Dim light, as from torches, can be seen in the\npassage.  Behind you the stairs lead into untouched rock.",
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "MRANT"
+        },
+        "down": {
+          "type": "room",
+          "to": "MRANT"
+        },
+        "south": {
+          "type": "blocked",
+          "message": "The wall is solid rock."
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [],
+      "value": 10
+    },
+    {
+      "id": "ECORR",
+      "name": "East Corridor",
+      "description": "This is a corridor with polished marble walls.  The corridor\nwidens into larger areas as it turns west at its northern and\nsouthern ends.",
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "NCORR"
+        },
+        "south": {
+          "type": "room",
+          "to": "SCORR"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "WCORR",
+      "name": "West Corridor",
+      "description": "This is a corridor with polished marble walls.  The corridor\nwidens into larger areas as it turns east at its northern and\nsouthern ends.",
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "NCORR"
+        },
+        "south": {
+          "type": "room",
+          "to": "SCORR"
+        }
+      },
+      "objects": [],
+      "action": null,
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "SCORR",
+      "name": "South Corridor",
+      "description": null,
+      "exits": {
+        "west": {
+          "type": "room",
+          "to": "WCORR"
+        },
+        "east": {
+          "type": "room",
+          "to": "ECORR"
+        },
+        "north": {
+          "type": "door",
+          "door": "ODOOR",
+          "to": "CELL",
+          "message": "",
+          "action": "MAYBE-DOOR"
+        },
+        "south": {
+          "type": "room",
+          "to": "BDOOR"
+        }
+      },
+      "objects": [
+        "ODOOR"
+      ],
+      "action": "SCORR-ROOM",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [],
+      "value": 0
+    },
+    {
+      "id": "BDOOR",
+      "name": "Narrow Corridor",
+      "description": null,
+      "exits": {
+        "north": {
+          "type": "room",
+          "to": "SCORR"
+        },
+        "south": {
+          "type": "door",
+          "door": "QDOOR",
+          "to": "FDOOR",
+          "message": null,
+          "action": null
+        }
+      },
+      "objects": [
+        "MASTE",
+        "QDOOR"
+      ],
+      "action": "BDOOR-FUNCTION",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [],
+      "value": 20
+    },
+    {
+      "id": "FDOOR",
+      "name": "Dungeon Entrance",
+      "description": null,
+      "exits": {
+        "north": {
+          "type": "door",
+          "door": "QDOOR",
+          "to": "BDOOR",
+          "message": null,
+          "action": null
+        },
+        "enter": {
+          "type": "door",
+          "door": "QDOOR",
+          "to": "BDOOR",
+          "message": null,
+          "action": null
+        },
+        "south": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRD",
+          "message": "",
+          "flag_initial": false,
+          "action": "MRGO"
+        },
+        "se": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRD",
+          "message": "",
+          "flag_initial": false,
+          "action": "MRGO"
+        },
+        "sw": {
+          "type": "conditional",
+          "flag": "FROBOZZ",
+          "to": "MRD",
+          "message": "",
+          "flag_initial": false,
+          "action": "MRGO"
+        }
+      },
+      "objects": [
+        "QDOOR"
+      ],
+      "action": "FDOOR-FUNCTION",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [
+        "MASTERBIT"
+      ],
+      "value": 15
+    },
+    {
+      "id": "NCORR",
+      "name": "North Corridor",
+      "description": null,
+      "exits": {
+        "east": {
+          "type": "room",
+          "to": "ECORR"
+        },
+        "west": {
+          "type": "room",
+          "to": "WCORR"
+        },
+        "north": {
+          "type": "room",
+          "to": "PARAP"
+        },
+        "south": {
+          "type": "door",
+          "door": "CDOOR",
+          "to": "CELL",
+          "message": null,
+          "action": null
+        },
+        "enter": {
+          "type": "door",
+          "door": "CDOOR",
+          "to": "CELL",
+          "message": null,
+          "action": null
+        }
+      },
+      "objects": [
+        "CDOOR"
+      ],
+      "action": "NCORR-ROOM",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [
+        "MASTERBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "PARAP",
+      "name": "Parapet",
+      "description": null,
+      "exits": {
+        "south": {
+          "type": "room",
+          "to": "NCORR"
+        },
+        "north": {
+          "type": "blocked",
+          "message": "You would be burned to a crisp in no time."
+        }
+      },
+      "objects": [
+        "DBUTT",
+        "DIAL",
+        "ONE",
+        "TWO",
+        "THREE",
+        "FOUR",
+        "FIVE",
+        "SIX",
+        "SEVEN",
+        "EIGHT"
+      ],
+      "action": "PARAPET",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [
+        "MASTERBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "CELL",
+      "name": "Prison Cell",
+      "description": null,
+      "exits": {
+        "exit": {
+          "type": "door",
+          "door": "CDOOR",
+          "to": "NCORR",
+          "message": null,
+          "action": null
+        },
+        "north": {
+          "type": "door",
+          "door": "CDOOR",
+          "to": "NCORR",
+          "message": null,
+          "action": null
+        },
+        "south": {
+          "type": "door",
+          "door": "ODOOR",
+          "to": "SCORR",
+          "message": "",
+          "action": "MAYBE-DOOR"
+        }
+      },
+      "objects": [
+        "CDOOR",
+        "ODOOR"
+      ],
+      "action": "CELL-ROOM",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [
+        "MASTERBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "PCELL",
+      "name": "Prison Cell",
+      "description": null,
+      "exits": {
+        "exit": {
+          "type": "blocked",
+          "message": "The door is securely fastened."
+        }
+      },
+      "objects": [
+        "LDOOR"
+      ],
+      "action": "PCELL-ROOM",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [
+        "MASTERBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "NCELL",
+      "name": "Prison Cell",
+      "description": null,
+      "exits": {
+        "south": {
+          "type": "blocked",
+          "message": "The door is securely fastened."
+        },
+        "exit": {
+          "type": "door",
+          "door": "ODOOR",
+          "to": "NIRVA",
+          "message": null,
+          "action": null
+        },
+        "north": {
+          "type": "door",
+          "door": "ODOOR",
+          "to": "NIRVA",
+          "message": null,
+          "action": null
+        }
+      },
+      "objects": [
+        "ODOOR",
+        "MDOOR"
+      ],
+      "action": "NCELL-ROOM",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [
+        "MASTERBIT"
+      ],
+      "value": 0
+    },
+    {
+      "id": "NIRVA",
+      "name": "Treasury of Zork",
+      "description": "     This is a room of large size, richly appointed and decorated\nin a style that bespeaks exquisite taste.  To judge from its\ncontents, it is the ultimate storehouse of the treasures of Zork.\n     There are chests here containing precious jewels, mountains of\nzorkmids, rare paintings, ancient statuary, and beguiling curios.\n     In one corner of the room is a bookcase boasting such volumes as\n'The History of the Great Underground Empire,' 'The Lives of the\nTwelve Flatheads,' 'The Wisdom of the Implementors,' and other\ninformative and inspiring works.\n     On one wall is a completely annotated map of the Great Underground\nEmpire, showing points of interest, various troves of treasure, and\nindicating the locations of several superior scenic views.\n     On a desk at the far end of the room may be found stock\ncertificates representing a controlling interest in FrobozzCo\nInternational, the multinational conglomerate and parent company of\nthe Frobozz Magic Boat Co., etc.",
+      "exits": {},
+      "objects": [
+        "ODOOR"
+      ],
+      "action": "NIRVANA",
+      "flags": [
+        "RENDGAME",
+        "RLANDBIT",
+        "RLIGHTBIT"
+      ],
+      "global_bits": [],
+      "value": 35
+    }
+  ]
+}

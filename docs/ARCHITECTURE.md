@@ -18,7 +18,7 @@ zork_mtl_source/ --(phork.ingest, build time)--> src/phork/data/*.json
 
 ## Next steps
 
-1. Parse ROOM definitions from the MDL source and generate `data/world.json`.
-2. Parse OBJECT definitions (flags, synonyms, initial locations).
-3. Write the first real walkthrough transcript (above ground → cellar) and make it pass.
+1. ~~Parse ROOM definitions~~ — done: `python -m phork.ingest.rooms` writes `src/phork/data/rooms.json` (196 rooms; exit kinds `room`, `blocked`, `conditional`, `door`). The engine does not consume it yet.
+2. Parse OBJECT definitions (flags, synonyms, initial locations) and resolve the `objects` ids that rooms reference.
+3. Assemble `data/world.json`, extend `model.Room` to carry the richer exits, and write the first real walkthrough transcript (above ground → cellar).
 4. Parse the syntax table, then add room/object action hooks and the daemon-driven actors (thief, troll, cyclops).
