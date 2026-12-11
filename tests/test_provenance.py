@@ -19,7 +19,9 @@ PORTED = sorted(Path(__file__).parent.parent.glob("src/phork/actions/*.py")) + s
     Path(__file__).parent.parent.glob("src/phork/engine/*.py")
 )
 
-pytestmark = pytest.mark.skipif(not MDL_DIR.exists(), reason="zork_mtl_source not checked out")
+pytestmark = pytest.mark.skipif(
+    not any(MDL_DIR.glob("*.mud")), reason="zork_mtl_source not checked out"
+)
 
 
 def squash(text: str) -> str:
