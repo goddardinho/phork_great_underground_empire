@@ -8,79 +8,26 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
-from typing import Any
 
-from phork.ingest.mdl import Atom, Form, Gref, Seq, Tagged, Value, read_all
+from phork.ingest.common import (
+    DATA_DIR,
+    DEFAULT_SOURCE,
+    IngestError,
+    Json,
+    atom_name,
+    bit_names,
+    constant_definition,
+    optional_text,
+    resolve,
+    text,
+)
+from phork.ingest.mdl import Atom, Form, Seq, Tagged, Value, read_all
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_SOURCE = REPO_ROOT / "zork_mtl_source" / "dung.mud"
-DEFAULT_OUTPUT = REPO_ROOT / "src" / "phork" / "data" / "rooms.json"
-
-Json = dict[str, Any]
-
-
-class IngestError(ValueError):
-    pass
-
-
-def _constant_definition(form: Value) -> tuple[str, Value] | None:
-    """<PSETG NAME value> / <SETG NAME value> -> (NAME, value)."""
-    if (
-        isinstance(form, Form)
-        and form.head in {"PSETG", "SETG", "MSETG"}
-        and len(form.items) == 3
-        and isinstance(form.items[1], Atom)
-    ):
-        return form.items[1].name, form.items[2]
-    return None
-
-
-def _resolve(value: Value, consts: dict[str, Value]) -> Value:
-    seen: set[str] = set()
-    while isinstance(value, Gref) and value.name in consts:
-        if value.name in seen:
-            raise IngestError(f"cyclic constant {value.name}")
-        seen.add(value.name)
-        value = consts[value.name]
-    return value
-
-
-def _text(value: Value, consts: dict[str, Value], what: str) -> str:
-    value = _resolve(value, consts)
-    if not isinstance(value, str):
-        raise IngestError(f"{what}: expected a string, got {value!r}")
-    return value
-
-
-def _is_empty_form(value: Value) -> bool:
-    return isinstance(value, Form) and not value.items
-
-
-def _bit_names(value: Value, consts: dict[str, Value]) -> list[str]:
-    """`,BIT`, `<+ ,BIT1 ,BIT2>` or `<>` -> list of bit names."""
-    value = _resolve(value, consts)
-    if isinstance(value, Gref):
-        return [value.name]
-    if _is_empty_form(value):
-        return []
-    if isinstance(value, Form) and value.head == "+":
-        names: list[str] = []
-        for item in value.items[1:]:
-            names.extend(_bit_names(item, consts))
-        return names
-    raise IngestError(f"unrecognised bit expression {value!r}")
-
-
-def _optional_text(value: Value | None) -> str | None:
-    return value if isinstance(value, str) else None
-
-
-def _atom_name(value: Value | None) -> str | None:
-    return value.name if isinstance(value, Atom) else None
+DEFAULT_OUTPUT = DATA_DIR / "rooms.json"
 
 
 def _convert_exit(value: Value, room_id: str, consts: dict[str, Value]) -> Json:
-    value = _resolve(value, consts)
+    value = resolve(value, consts)
     if isinstance(value, Form) and value.head == "SETG" and len(value.items) == 3:
         return _convert_exit(value.items[2], room_id, consts)  # <SETG NAME exit> evaluates to exit
     if isinstance(value, str):
@@ -95,14 +42,14 @@ def _convert_exit(value: Value, room_id: str, consts: dict[str, Value]) -> Json:
         args = value.items[1:]
         if len(args) < 2 or not isinstance(args[0], str) or not isinstance(args[1], str):
             raise IngestError(f"malformed CEXIT in {room_id}: {value!r}")
-        message = _optional_text(_resolve(args[2], consts)) if len(args) > 2 else None
+        message = optional_text(resolve(args[2], consts)) if len(args) > 2 else None
         return {
             "type": "conditional",
             "flag": args[0],
             "to": args[1],
             "message": message,
             "flag_initial": len(args) > 3 and args[3] == Atom("T"),
-            "action": _atom_name(args[4]) if len(args) > 4 else None,
+            "action": atom_name(args[4]) if len(args) > 4 else None,
         }
     if isinstance(value, Form) and value.head == "DOOR":
         args = value.items[1:]
@@ -111,19 +58,19 @@ def _convert_exit(value: Value, room_id: str, consts: dict[str, Value]) -> Json:
         door, room1, room2 = (str(a) for a in args[:3])
         if room_id not in (room1, room2):
             raise IngestError(f"DOOR {door} does not touch {room_id}")
-        message = _optional_text(_resolve(args[3], consts)) if len(args) > 3 else None
+        message = optional_text(resolve(args[3], consts)) if len(args) > 3 else None
         return {
             "type": "door",
             "door": door,
             "to": room2 if room_id == room1 else room1,
             "message": message,
-            "action": _atom_name(args[4]) if len(args) > 4 else None,
+            "action": atom_name(args[4]) if len(args) > 4 else None,
         }
     raise IngestError(f"unrecognised exit in {room_id}: {value!r}")
 
 
 def _convert_exits(value: Value, room_id: str, consts: dict[str, Value]) -> dict[str, Json]:
-    value = _resolve(value, consts)
+    value = resolve(value, consts)
     if not (isinstance(value, Form) and value.head == "EXIT"):
         raise IngestError(f"{room_id}: expected an <EXIT ...> form, got {value!r}")
     items = list(value.items[1:])
@@ -160,7 +107,7 @@ def _convert_props(value: Value, room_id: str, consts: dict[str, Value]) -> Json
         if not isinstance(key, Atom):
             raise IngestError(f"{room_id}: bad property key {key!r}")
         if key.name == "RGLOBAL":
-            props["global_bits"] = _bit_names(val, consts)
+            props["global_bits"] = bit_names(val, consts)
         elif key.name == "RVAL":
             if not isinstance(val, int):
                 raise IngestError(f"{room_id}: RVAL must be a number")
@@ -175,16 +122,16 @@ def convert_room(form: Form, consts: dict[str, Value]) -> Json:
     if len(args) < 4 or not isinstance(args[0], str):
         raise IngestError(f"malformed ROOM: {form!r}")
     room_id = args[0]
-    description = _text(args[1], consts, f"{room_id} description")
-    flags = _bit_names(args[6], consts) if len(args) > 6 else []
+    description = text(args[1], consts, f"{room_id} description")
+    flags = bit_names(args[6], consts) if len(args) > 6 else []
     props = _convert_props(args[7], room_id, consts) if len(args) > 7 else {}
     return {
         "id": room_id,
-        "name": _text(args[2], consts, f"{room_id} name"),
+        "name": text(args[2], consts, f"{room_id} name"),
         "description": description or None,
         "exits": _convert_exits(args[3], room_id, consts),
         "objects": _object_ids(args[4], room_id) if len(args) > 4 else [],
-        "action": _atom_name(args[5]) if len(args) > 5 else None,
+        "action": atom_name(args[5]) if len(args) > 5 else None,
         "flags": flags,
         "global_bits": props.get("global_bits", []),
         "value": props.get("value", 0),
@@ -206,7 +153,7 @@ def extract_rooms(text: str) -> list[Json]:
     consts: dict[str, Value] = {}
     rooms: list[Json] = []
     for form in read_all(text):
-        if (definition := _constant_definition(form)) is not None:
+        if (definition := constant_definition(form)) is not None:
             consts[definition[0]] = definition[1]
         elif isinstance(form, Form) and form.head == "ROOM":
             rooms.append(convert_room(form, consts))

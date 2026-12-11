@@ -5,8 +5,9 @@ from pathlib import Path
 
 import pytest
 
+from phork.ingest.common import DEFAULT_SOURCE, IngestError
 from phork.ingest.mdl import Atom, Form, Gref, MdlSyntaxError, Seq, Tagged, read_all
-from phork.ingest.rooms import DEFAULT_OUTPUT, DEFAULT_SOURCE, IngestError, extract_rooms
+from phork.ingest.rooms import DEFAULT_OUTPUT, extract_rooms
 
 SNIPPET = """
 <PSETG NOTREE #NEXIT "No tree here.">

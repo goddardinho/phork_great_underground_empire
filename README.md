@@ -18,8 +18,8 @@ make run      # play (needs src/phork/data/world.json, not yet generated)
 | --- | --- |
 | `src/phork/model.py` | Immutable `World` data and serialisable `State` |
 | `src/phork/engine/` | Parser, verb/daemon registries, game loop, built-in verbs |
-| `src/phork/ingest/` | Build-time MDL → JSON ingestion (`mdl.py` reader, `rooms.py` rooms) |
-| `src/phork/data/` | Generated, committed data (`rooms.json`); regenerate with `python -m phork.ingest.rooms` |
+| `src/phork/ingest/` | Build-time MDL → JSON ingestion (`mdl.py` reader, `rooms.py`, `objects.py`) |
+| `src/phork/data/` | Generated, committed data (`rooms.json`, `objects.json`); regenerate with `python -m phork.ingest.rooms` / `python -m phork.ingest.objects` |
 | `tests/transcripts/` | Golden transcripts: the oracle for canonical behaviour |
 | `docs/` | Architecture, ADRs, lessons learned |
 
