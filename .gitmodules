@@ -1,0 +1,3 @@
+[submodule "zork_mtl_source"]
+	path = zork_mtl_source
+	url = https://github.com/historicalsource/zork.git

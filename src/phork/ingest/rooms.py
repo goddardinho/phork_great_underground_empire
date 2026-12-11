@@ -1,17 +1,8 @@
-"""Extract ROOM definitions from dung.mud into `data/rooms.json`.
-
-Run with: python -m phork.ingest.rooms
-"""
+"""Extract ROOM definitions from dung.mud. `python -m phork.ingest.world` writes the result."""
 
 from __future__ import annotations
 
-import argparse
-import json
-from pathlib import Path
-
 from phork.ingest.common import (
-    DATA_DIR,
-    DEFAULT_SOURCE,
     IngestError,
     Json,
     atom_name,
@@ -22,8 +13,6 @@ from phork.ingest.common import (
     text,
 )
 from phork.ingest.mdl import Atom, Form, Seq, Tagged, Value, read_all
-
-DEFAULT_OUTPUT = DATA_DIR / "rooms.json"
 
 
 def _convert_exit(value: Value, room_id: str, consts: dict[str, Value]) -> Json:
@@ -159,23 +148,3 @@ def extract_rooms(text: str) -> list[Json]:
             rooms.append(convert_room(form, consts))
     check_references(rooms)
     return rooms
-
-
-def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
-    ap.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
-    args = ap.parse_args(argv)
-
-    rooms = extract_rooms(args.source.read_text(encoding="utf-8"))
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    payload = {"source": f"{args.source.parent.name}/{args.source.name}", "rooms": rooms}
-    args.output.write_text(
-        json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
-    print(f"wrote {len(rooms)} rooms to {args.output}")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

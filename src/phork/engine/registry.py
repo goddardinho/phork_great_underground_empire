@@ -1,4 +1,13 @@
-"""Registries for verb handlers and per-turn daemons."""
+"""Registries for verb handlers, object/room actions and per-turn daemons.
+
+The names are the original MDL names, so a routine in the source maps to one function here:
+
+* `@verb("TAKE")`      verb routines (TAKE, OPENER, ...). Return True when the command "won".
+* `@object_action(..)` object actions (<OBJECT ... ACTION-FN>), called with the current verb.
+* `@room_action(..)`   room actions (RACTION), called with the verb as the source names it
+                       ("LOOK" when the room is described, "GO-IN" after entering, or the
+                       verb that just succeeded).
+"""
 
 from __future__ import annotations
 
@@ -9,22 +18,47 @@ if TYPE_CHECKING:
     from phork.engine.game import Game
     from phork.engine.parser import Command
 
-VerbHandler = Callable[["Game", "Command"], str]
-Daemon = Callable[["Game"], str | None]
+VerbHandler = Callable[["Game", "Command"], bool]
+ObjectAction = Callable[["Game", "Command"], bool]
+RoomAction = Callable[["Game", str], bool]
+Daemon = Callable[["Game"], None]
 
 VERBS: dict[str, VerbHandler] = {}
+OBJECT_ACTIONS: dict[str, ObjectAction] = {}
+ROOM_ACTIONS: dict[str, RoomAction] = {}
 DAEMONS: list[Daemon] = []
 
 
-def verb(name: str) -> Callable[[VerbHandler], VerbHandler]:
+class MissingAction(NotImplementedError):
+    """The source routine for this behaviour has not been ported yet."""
+
+
+def verb(*names: str) -> Callable[[VerbHandler], VerbHandler]:
     def register(fn: VerbHandler) -> VerbHandler:
-        VERBS[name] = fn
+        for name in names:
+            VERBS[name] = fn
+        return fn
+
+    return register
+
+
+def object_action(name: str) -> Callable[[ObjectAction], ObjectAction]:
+    def register(fn: ObjectAction) -> ObjectAction:
+        OBJECT_ACTIONS[name] = fn
+        return fn
+
+    return register
+
+
+def room_action(name: str) -> Callable[[RoomAction], RoomAction]:
+    def register(fn: RoomAction) -> RoomAction:
+        ROOM_ACTIONS[name] = fn
         return fn
 
     return register
 
 
 def daemon(fn: Daemon) -> Daemon:
-    """Register a function run after every turn; a returned string is appended to the output."""
+    """Register a function run after every turn."""
     DAEMONS.append(fn)
     return fn

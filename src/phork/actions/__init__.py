@@ -1,0 +1,8 @@
+"""Hand-ported action routines (object actions and room actions).
+
+Everything the engine can derive from data lives in the data; what is here is the code
+the original wrote by hand, ported one routine at a time. Message text is copied from the
+source, and tests/test_provenance.py checks that every message here occurs there verbatim.
+"""
+
+from phork.actions import house as _house  # noqa: F401
