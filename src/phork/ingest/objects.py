@@ -1,22 +1,16 @@
-"""Extract OBJECT and GOBJECT definitions from dung.mud into `data/objects.json`.
+"""Extract OBJECT and GOBJECT definitions from dung.mud.
 
-Run with: python -m phork.ingest.objects
+`python -m phork.ingest.world` writes the result.
 
 Objects are keyed by their first name (the 5-letter id used by <GET-OBJ "ID">). As in the
 original, a later definition of the same id replaces the earlier one. Where objects start
-(in a room or inside another object) is not stored here: rooms list their objects
-(`rooms.json`) and containers list their contents (`contents`).
+(in a room or inside another object) is not stored here: rooms list their objects and
+containers list their contents (`contents`), and the world assembler merges both.
 """
 
 from __future__ import annotations
 
-import argparse
-import json
-from pathlib import Path
-
 from phork.ingest.common import (
-    DATA_DIR,
-    DEFAULT_SOURCE,
     IngestError,
     Json,
     atom_name,
@@ -27,8 +21,6 @@ from phork.ingest.common import (
 )
 from phork.ingest.mdl import Atom, Form, Gref, Seq, Tagged, Value, read_all
 from phork.ingest.rooms import extract_rooms
-
-DEFAULT_OUTPUT = DATA_DIR / "objects.json"
 
 # Containers of object definitions that are not plain top-level OBJECT/GOBJECT forms.
 WRAPPERS = {"SETG", "PUT"}
@@ -148,23 +140,3 @@ def extract_objects(source: str, rooms: list[Json] | None = None) -> list[Json]:
     result = list(objects.values())
     check_references(result, rooms if rooms is not None else extract_rooms(source))
     return result
-
-
-def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
-    ap.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
-    args = ap.parse_args(argv)
-
-    objects = extract_objects(args.source.read_text(encoding="utf-8"))
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    payload = {"source": f"{args.source.parent.name}/{args.source.name}", "objects": objects}
-    args.output.write_text(
-        json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
-    print(f"wrote {len(objects)} objects to {args.output}")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

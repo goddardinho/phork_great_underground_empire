@@ -1,5 +1,6 @@
-"""Engine core. Importing this package registers the built-in verbs."""
+"""Engine core. Importing this package registers the verbs and the ported actions."""
 
+from phork import actions as _actions  # noqa: F401
 from phork.engine import verbs as _verbs  # noqa: F401
 from phork.engine.game import Game
 

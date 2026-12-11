@@ -1,0 +1,96 @@
+# West of House to the open trap door in the living room.
+# Expected text is derived from the MDL source (dung.mud, act1.mud, rooms.mud), not from the engine.
+West of House
+This is an open field west of a white house, with a boarded front door.
+There is a small mailbox here.
+A rubber mat saying 'Welcome to Zork!' lies by the door.
+
+# Refusals first: no exit, a blocked exit, an object that is not here, an unknown word.
+> up
+You can't go that way.
+> east
+The door is locked, and there is evidently no key.
+> take lamp
+I can't see any lamp here.
+> foobarbaz
+I don't know the word 'foobarbaz'.
+> examine mailbox
+I see nothing special about the mailbox.
+
+# The mailbox: opening it reveals the leaflet, and a full look lists what is inside.
+> open mailbox
+Opening the mailbox reveals a leaflet.
+> look
+West of House
+This is an open field west of a white house, with a boarded front door.
+There is a small mailbox here.
+The mailbox contains:
+ A leaflet
+A rubber mat saying 'Welcome to Zork!' lies by the door.
+> take leaflet
+Taken.
+> inventory
+You are carrying:
+A leaflet
+
+# Around the house and in through the window.
+> north
+North of House
+You are facing the north side of a white house.  There is no door here,
+and all the windows are barred.
+> east
+Behind House
+You are behind the white house.  In one corner of the house there
+is a small window which is slightly ajar.
+> west
+You can't go that way.
+> open window
+With great effort, you open the window far enough to allow entry.
+> west
+Kitchen
+You are in the kitchen of the white house.  A table seems to have
+been used recently for the preparation of food.  A passage leads to
+the west and a dark staircase can be seen leading upward.  To the
+east is a small window which is open.
+On the table is an elongated brown sack, smelling of hot peppers.
+A bottle is sitting on the table.
+The glass bottle contains:
+ A quantity of water
+
+# The living room: the lamp, the rug, and the trap door beneath it.
+> west
+Living Room
+You are in the living room.  There is a door to the east, a wooden
+door with strange gothic lettering to the west, which appears to be
+nailed shut, and a large oriental rug in the center of the room.
+There is a trophy case here.
+A battery-powered brass lantern is on the trophy case.
+There is an issue of US NEWS & DUNGEON REPORT dated 7/22/81 here.
+On hooks above the mantelpiece hangs an elvish sword of great
+antiquity.
+> take lamp
+Taken.
+> move rug
+With a great effort, the rug is moved to one side of the room.
+With the rug moved, the dusty cover of a closed trap-door appears.
+> look
+Living Room
+You are in the living room.  There is a door to the east, a wooden
+door with strange gothic lettering to the west, which appears to be
+nailed shut, and a closed trap-door at your feet.
+There is a trophy case here.
+There is an issue of US NEWS & DUNGEON REPORT dated 7/22/81 here.
+On hooks above the mantelpiece hangs an elvish sword of great
+antiquity.
+> open trap door
+The door reluctantly opens to reveal a rickety staircase descending
+into darkness.
+> look
+Living Room
+You are in the living room.  There is a door to the east, a wooden
+door with strange gothic lettering to the west, which appears to be
+nailed shut, and a rug lying beside an open trap-door.
+There is a trophy case here.
+There is an issue of US NEWS & DUNGEON REPORT dated 7/22/81 here.
+On hooks above the mantelpiece hangs an elvish sword of great
+antiquity.

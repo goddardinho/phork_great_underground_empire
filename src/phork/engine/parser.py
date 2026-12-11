@@ -1,56 +1,93 @@
-"""Table-driven command parser: raw text -> Command(verb, direct, prep, indirect)."""
+"""Command parser: raw text -> Command(verb, direct, prep, indirect).
+
+Vocabulary (verbs, directions, prepositions, buzz words) comes from the source. The
+syntax of each verb (which objects it accepts and where to look for them) is not
+ingested yet, so only the common shape `VERB [PREP] [NOUN PHRASE] [PREP NOUN PHRASE]`
+is understood, plus the small rewrite table below. Words are compared on their first
+five letters, as the original parser did.
+"""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 
-DIRECTIONS = {
-    "n": "north", "north": "north", "s": "south", "south": "south",
-    "e": "east", "east": "east", "w": "west", "west": "west",
-    "u": "up", "up": "up", "d": "down", "down": "down",
-}  # fmt: skip
+from phork.model import Vocabulary
 
-VERB_SYNONYMS = {
-    "l": "look", "look": "look",
-    "x": "examine", "examine": "examine", "inspect": "examine",
-    "i": "inventory", "inventory": "inventory",
-    "take": "take", "get": "take", "grab": "take",
-    "drop": "drop",
-    "go": "go", "walk": "go",
-    "quit": "quit", "q": "quit",
-}  # fmt: skip
+WORD_LENGTH = 5
 
-PREPOSITIONS = {"in", "on", "with", "to", "from", "at", "into", "under"}
-ARTICLES = {"a", "an", "the"}
+# (verb, preposition) -> verb, for syntaxes where a preposition selects another verb
+# routine. Taken from the ADD-ACTION syntax tables in dung.mud; superseded once those
+# tables are ingested.
+PREPOSITION_VERBS = {
+    ("LOOK", "AT"): "LKAT",
+    ("LOOK", "IN"): "LKIN",
+    ("LOOK", "WITH"): "LKIN",  # "through" is a synonym of WITH in the vocabulary
+    ("LOOK", "UNDER"): "LKUND",
+}
+# TURN ON/OFF: ON and OFF are particles that the vocabulary does not list as prepositions.
+PARTICLE_VERBS = {("TURN", "ON"): "TRNON", ("TURN", "OFF"): "TRNOF"}
 
 
-@dataclass(frozen=True)
+@dataclass
 class Command:
-    verb: str | None
-    direct: str | None = None
+    verb: str | None = None
+    direct: tuple[str, ...] = ()
     prep: str | None = None
-    indirect: str | None = None
-    raw: str = ""
+    indirect: tuple[str, ...] = ()
+    direction: str | None = None
+    unknown: str | None = None
+    direct_text: str = ""
+    indirect_text: str = ""
+    # Object ids, filled in by the game once the noun phrases are resolved
+    # (PRSO and PRSI in the original).
+    prso: str | None = None
+    prsi: str | None = None
 
 
-def parse(line: str) -> Command:
-    words = [w for w in line.lower().split() if w not in ARTICLES]
-    if not words:
-        return Command(verb=None, raw=line)
+def _normalise(word: str) -> str:
+    return word.strip(".,;:!?\"'").upper()[:WORD_LENGTH]
 
-    head, rest = words[0], words[1:]
-    if head in DIRECTIONS and not rest:
-        return Command(verb="go", direct=DIRECTIONS[head], raw=line)
-    verb = VERB_SYNONYMS.get(head)
+
+def parse(line: str, vocab: Vocabulary) -> Command:
+    typed = [w for w in line.split() if w.strip(".,;:!?\"'")]
+    tokens = [(w.lower(), _normalise(w)) for w in typed]
+    tokens = [(raw, tok) for raw, tok in tokens if tok not in vocab.buzz]
+    if not tokens:
+        return Command()
+
+    first_raw, first = tokens[0]
+    rest = tokens[1:]
+    if first in vocab.directions and not rest:
+        return Command(verb="WALK", direction=vocab.directions[first])
+
+    verb = vocab.verbs.get(first)
     if verb is None:
-        return Command(verb=None, direct=head, raw=line)
+        return Command(unknown=first_raw)
 
-    if verb == "go" and rest and rest[0] in DIRECTIONS:
-        return Command(verb="go", direct=DIRECTIONS[rest[0]], raw=line)
+    if verb == "WALK" and len(rest) == 1 and rest[0][1] in vocab.directions:
+        return Command(verb="WALK", direction=vocab.directions[rest[0][1]])
 
-    for i, word in enumerate(rest):
-        if word in PREPOSITIONS:
-            direct = " ".join(rest[:i]) or None
-            indirect = " ".join(rest[i + 1 :]) or None
-            return Command(verb=verb, direct=direct, prep=word, indirect=indirect, raw=line)
-    return Command(verb=verb, direct=" ".join(rest) or None, raw=line)
+    prep: str | None = None
+    split = len(rest)
+    for i, (_, tok) in enumerate(rest):
+        if tok in vocab.prepositions or (verb, tok) in PARTICLE_VERBS:
+            prep, split = tok, i
+            break
+
+    direct, indirect = rest[:split], rest[split + 1 :]
+    if prep is not None:
+        canonical = vocab.prepositions.get(prep, prep)
+        rewritten = PREPOSITION_VERBS.get((verb, canonical)) or PARTICLE_VERBS.get((verb, prep))
+        if rewritten is not None and not direct:
+            verb, prep, direct, indirect = rewritten, None, indirect, []
+        else:
+            prep = canonical
+
+    return Command(
+        verb=verb,
+        direct=tuple(tok for _, tok in direct),
+        prep=prep,
+        indirect=tuple(tok for _, tok in indirect),
+        direct_text=" ".join(raw for raw, _ in direct),
+        indirect_text=" ".join(raw for raw, _ in indirect),
+    )

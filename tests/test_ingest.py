@@ -1,13 +1,10 @@
 from __future__ import annotations
 
-import json
-from pathlib import Path
-
 import pytest
 
 from phork.ingest.common import DEFAULT_SOURCE, IngestError
 from phork.ingest.mdl import Atom, Form, Gref, MdlSyntaxError, Seq, Tagged, read_all
-from phork.ingest.rooms import DEFAULT_OUTPUT, extract_rooms
+from phork.ingest.rooms import extract_rooms
 
 SNIPPET = """
 <PSETG NOTREE #NEXIT "No tree here.">
@@ -73,9 +70,7 @@ def test_exit_to_unknown_room_is_rejected() -> None:
 
 
 @pytest.mark.skipif(not DEFAULT_SOURCE.exists(), reason="zork_mtl_source not checked out")
-def test_real_source_yields_196_consistent_rooms_and_matches_committed_data() -> None:
+def test_real_source_yields_196_consistent_rooms() -> None:
     rooms = extract_rooms(DEFAULT_SOURCE.read_text(encoding="utf-8"))
     assert len(rooms) == 196
     assert rooms[0]["id"] == "WHOUS"
-    committed = json.loads(Path(DEFAULT_OUTPUT).read_text(encoding="utf-8"))
-    assert committed["rooms"] == rooms, "rooms.json is stale: run python -m phork.ingest.rooms"

@@ -1,11 +1,9 @@
 from __future__ import annotations
 
-import json
-
 import pytest
 
 from phork.ingest.common import DEFAULT_SOURCE, IngestError, Json
-from phork.ingest.objects import DEFAULT_OUTPUT, extract_objects
+from phork.ingest.objects import extract_objects
 
 SNIPPET = """
 <PSETG GREEK "It is all Greek to me.">
@@ -58,10 +56,8 @@ def test_undefined_reference_is_rejected() -> None:
 
 
 @pytest.mark.skipif(not DEFAULT_SOURCE.exists(), reason="zork_mtl_source not checked out")
-def test_real_source_matches_committed_data() -> None:
+def test_real_source_yields_253_objects() -> None:
     objects = extract_objects(DEFAULT_SOURCE.read_text(encoding="utf-8"))
     assert len(objects) == 253
     mailbox = by_id(objects)["MAILB"]
     assert mailbox["contents"] == ["ADVER"] and "CONTBIT" in mailbox["flags"]
-    committed = json.loads(DEFAULT_OUTPUT.read_text(encoding="utf-8"))
-    assert committed["objects"] == objects, "stale: run python -m phork.ingest.objects"
