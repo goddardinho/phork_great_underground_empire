@@ -46,3 +46,10 @@ Thumbs.db
 *.pkl
 saves/
 dummy_save.pkl
+# Tooling caches
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+saves/
