@@ -4,6 +4,7 @@ import pytest
 
 from phork.ingest.common import DEFAULT_SOURCE, IngestError, Json
 from phork.ingest.objects import extract_objects
+from tests.helpers import needs_source
 
 SNIPPET = """
 <PSETG GREEK "It is all Greek to me.">
@@ -55,7 +56,7 @@ def test_undefined_reference_is_rejected() -> None:
         extract_objects(SNIPPET.replace('(<GET-OBJ "BOX">)', '(<GET-OBJ "NOPE">)'))
 
 
-@pytest.mark.skipif(not DEFAULT_SOURCE.exists(), reason="zork_mtl_source not checked out")
+@needs_source
 def test_real_source_yields_253_objects() -> None:
     objects = extract_objects(DEFAULT_SOURCE.read_text(encoding="utf-8"))
     assert len(objects) == 253

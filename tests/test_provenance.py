@@ -13,15 +13,13 @@ from pathlib import Path
 
 import pytest
 
-from tests.helpers import MDL_DIR
+from tests.helpers import MDL_DIR, needs_source
 
 PORTED = sorted(Path(__file__).parent.parent.glob("src/phork/actions/*.py")) + sorted(
     Path(__file__).parent.parent.glob("src/phork/engine/*.py")
 )
 
-pytestmark = pytest.mark.skipif(
-    not any(MDL_DIR.glob("*.mud")), reason="zork_mtl_source not checked out"
-)
+pytestmark = needs_source
 
 
 def squash(text: str) -> str:

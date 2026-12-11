@@ -5,6 +5,7 @@ import pytest
 from phork.ingest.common import DEFAULT_SOURCE, IngestError
 from phork.ingest.mdl import Atom, Form, Gref, MdlSyntaxError, Seq, Tagged, read_all
 from phork.ingest.rooms import extract_rooms
+from tests.helpers import needs_source
 
 SNIPPET = """
 <PSETG NOTREE #NEXIT "No tree here.">
@@ -69,7 +70,7 @@ def test_exit_to_unknown_room_is_rejected() -> None:
         extract_rooms('<ROOM "A" "d" "n" <EXIT "NORTH" "ZZZZZ">>')
 
 
-@pytest.mark.skipif(not DEFAULT_SOURCE.exists(), reason="zork_mtl_source not checked out")
+@needs_source
 def test_real_source_yields_196_consistent_rooms() -> None:
     rooms = extract_rooms(DEFAULT_SOURCE.read_text(encoding="utf-8"))
     assert len(rooms) == 196

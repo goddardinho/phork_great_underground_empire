@@ -14,10 +14,9 @@ from phork.ingest.world import (
     initial_contents,
     initial_globals,
 )
+from tests.helpers import needs_source
 
-real_source = pytest.mark.skipif(
-    not DEFAULT_SOURCE.exists(), reason="zork_mtl_source not checked out"
-)
+real_source = needs_source
 
 SNIPPET = """
 <PSETG MSG "Hello.">
