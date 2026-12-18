@@ -437,3 +437,19 @@ def test_the_time_played() -> None:
         game.execute("time") == "You have been playing ZORK for 2 hours, 1 minute, and 0 seconds."
     )
     assert State.from_dict(game.state.to_dict()).played == game.state.played
+
+
+def test_the_riddle_is_answered_in_quotes() -> None:
+    game = make_game()
+    assert game.execute('answer "well"') == "No one seems to be listening."
+    game.state.location = "RIDDL"
+    game.set_flag("ALWAYS-LIT", True)
+    assert game.execute('answer "a table"') == "Nothing happens."
+    assert game.execute("answer well") == "I can't see any well here."
+    assert not game.flag("RIDDLE-FLAG")
+    assert game.execute('answer "the well"') == (
+        "There is a clap of thunder and the east door opens."
+    )
+    assert game.flag("RIDDLE-FLAG")
+    assert game.execute('answer "well"') == "No one seems to be listening."
+    assert game.execute("east").startswith("Pearl Room")

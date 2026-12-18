@@ -115,6 +115,17 @@ def lex(line: str) -> tuple[list[Token], str | None]:
     return tokens, (f"Input ignored: '{ignored}'." if ignored is not None else None)
 
 
+def quoted_parts(line: str) -> tuple[list[Token], list[Token]]:
+    """What LEX keeps beyond the first quote, where the parse stops: the words between the first
+    and the second quote (the argument of ANSWER), and the words after the second."""
+    marks = [i for i, char in enumerate(line) if char in "'\""]
+    if not marks:
+        return [], []
+    end = marks[1] if len(marks) > 1 else len(line)
+    after = line[end + 1 :] if len(marks) > 1 else ""
+    return lex(line[marks[0] + 1 : end])[0], lex(after)[0]
+
+
 class Parser:
     """One parse of one input. The state that outlives it (orphans, "it", the rest of a THEN
     command) lives in `game.state`."""

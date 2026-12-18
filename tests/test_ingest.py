@@ -54,7 +54,8 @@ def test_extract_rooms_resolves_constants_and_exit_kinds() -> None:
     assert exits["east"] == {"type": "room", "to": "BBBBB"}
     assert exits["down"]["type"] == "door" and exits["down"]["to"] == "BBBBB"
     assert exits["west"]["flag_initial"] is True and exits["west"]["action"] == "SOME-FN"
-    assert b["description"] is None and b["action"] is None and b["flags"] == []
+    assert b["description"] is None and b["action"] is None
+    assert b["flags"] == ["RLANDBIT"]  # the default of ROOM when no bits are named
 
 
 def test_door_seen_from_either_side() -> None:

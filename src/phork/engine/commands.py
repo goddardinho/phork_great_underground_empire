@@ -9,6 +9,7 @@ chance, so an object whose routine is not ported still stops the verb with Missi
 
 from __future__ import annotations
 
+from phork.actions.vehicles import balloon_burn
 from phork.engine.death import jigs_up
 from phork.engine.describe import room_info
 from phork.engine.game import Game
@@ -461,7 +462,7 @@ def burner(game: Game, cmd: Command) -> bool:
         if game.object_action(cmd):
             pass
         elif game.holder_of(prso) == "O:RECEP":
-            raise MissingAction("BALLOON-BURN")
+            balloon_burn(game, cmd)
         elif game.bit(prso, "BURNBIT"):
             if prso in game.contents_of(PLAYER):
                 game.tell(f"The {_name(game, prso)} catches fire.")
@@ -535,33 +536,80 @@ def room_obj(game: Game, cmd: Command) -> bool:
 # ---- time -------------------------------------------------------------------------------
 
 
+def played_for(game: Game, intro: str) -> str:
+    """PLAY-TIME: the time played in hours, minutes and seconds, after `intro`."""
+    seconds = int(game.state.played)
+    text = intro
+    hours = seconds // 3600
+    if hours > 0:
+        text += f"{hours} hour{'' if hours == 1 else 's'}, "
+    minutes = (seconds // 60) % 60
+    if minutes > 0:
+        text += f"{minutes} minute{'' if minutes == 1 else 's'}, and "
+    secs = seconds % 60
+    return text + f"{secs} second{'' if secs == 1 else 's'}."
+
+
 @verb("TIME")
 def play_time(game: Game, cmd: Command) -> bool:
     """PLAY-TIME: how long the game has been played, in hours, minutes and seconds."""
-    seconds = int(game.state.played)
-    game.tell("You have been playing ZORK for ", end="")
-    hours = seconds // 3600
-    if hours > 0:
-        game.tell(f"{hours}", end="")
-        game.tell(" hour", end="")
-        game.tell("" if hours == 1 else "s", end="")
-        game.tell(", ", end="")
-    minutes = (seconds // 60) % 60
-    if minutes > 0:
-        game.tell(f"{minutes}", end="")
-        game.tell(" minute", end="")
-        if minutes != 1:
-            game.tell("s", end="")
-        game.tell(", and ", end="")
-    secs = seconds % 60
-    game.tell(f"{secs}", end="")
-    game.tell(" second", end="")
-    game.tell("" if secs == 1 else "s", end="")
-    game.tell(".")
+    game.tell(played_for(game, "You have been playing ZORK for "))
     return True
 
 
 # ---- verbs that need a particular object or place ---------------------------------------
+
+
+@verb("PTUND")
+def put_under(game: Game, cmd: Command) -> bool:
+    """PUT-UNDER"""
+    if game.object_action(cmd):
+        return True
+    if cmd.prsi is not None and "DOOR" in game.obj(cmd.prsi).names:
+        game.tell("There's not enough room under this door.")
+    else:
+        game.tell("You can't do that.")
+    return True
+
+
+@verb("WIND")
+def wind(game: Game, cmd: Command) -> bool:
+    """WIND"""
+    if not game.object_action(cmd):
+        game.tell(f"You cannot wind up a {_name(game, _object(cmd))}.")
+    return True
+
+
+RIDDLE_ROOM = "RIDDL"
+END_GAME_DOOR = "FDOOR"
+
+
+def correct(game: Game, words: list[tuple[str, str]], answers: tuple[str, ...]) -> bool:
+    """CORRECT? for a list of strings: leave out the buzz words (a, the, is, ...) and compare
+    the first word that is left."""
+    vocabulary = game.world.vocabulary
+    rest = list(words)
+    while rest and (entry := vocabulary.words.get(rest[0][0])) is not None and entry.type == "buzz":
+        rest.pop(0)
+    return bool(rest) and rest[0][0] in answers
+
+
+@verb("ANSWE")
+def answer(game: Game, cmd: Command) -> bool:
+    """ANSWER: only the riddle (and the end game's questions) listens. The answer is what was
+    typed in quotes, which the parser leaves alone."""
+    if game.state.location == RIDDLE_ROOM and not game.flag("RIDDLE-FLAG"):
+        quoted, after = game.quoted
+        if after:
+            game.state.parse_cont = after
+        if correct(game, quoted, ("WELL",)):
+            game.set_flag("RIDDLE-FLAG", True)
+            game.tell("There is a clap of thunder and the east door opens.")
+    elif game.state.location == END_GAME_DOOR:
+        raise MissingAction("the Inquisitor's questions (INQUISITOR)")
+    else:
+        game.tell("No one seems to be listening.")
+    return True
 
 
 @verb("PLAY")

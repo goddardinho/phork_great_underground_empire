@@ -73,10 +73,11 @@ def test_carried_lit_lamp_lights_a_dark_room() -> None:
 
 def test_unported_behaviour_fails_loudly() -> None:
     game = make_game()
-    with pytest.raises(MissingAction, match="MAT-FUNCTION"):
-        game.execute("take mat")
-    with pytest.raises(MissingAction, match="verb HELP"):
-        game.execute("help")
+    game.insert("ROPE", "R:WHOUS")
+    with pytest.raises(MissingAction, match="ROPE-FUNCTION"):
+        game.execute("take rope")
+    with pytest.raises(MissingAction, match="verb INCAN"):
+        game.execute("incant")
 
 
 def test_committed_world_loads() -> None:
