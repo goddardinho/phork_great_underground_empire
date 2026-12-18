@@ -70,7 +70,9 @@ def _props(value: Value, object_id: str, consts: dict[str, Value]) -> Json:
     for key, val in zip(value.items[::2], value.items[1::2], strict=True):
         if not isinstance(key, Atom):
             raise IngestError(f"{object_id}: bad property key {key!r}")
-        if key.name != "OGLOBAL":  # the global bit is recorded as `global_bit` instead
+        if key.name == "OFMSGS" and isinstance(val, Gref):
+            props[key.name] = {"ref": val.name}  # the table is in `melee`; keep its name
+        elif key.name != "OGLOBAL":  # the global bit is recorded as `global_bit` instead
             props[key.name] = _to_json(val, consts)
     return props
 

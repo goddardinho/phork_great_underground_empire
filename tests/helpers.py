@@ -34,3 +34,18 @@ class FixedRandom(random.Random):
 
     def randrange(self, start: int, stop: int | None = None, step: int = 1) -> int:
         return self.value
+
+
+class ScriptedRandom(random.Random):
+    """A generator that returns the given rolls in order, to decide a fight blow by blow. Each
+    roll must fit the range asked for, so a test cannot silently ask for something else."""
+
+    def __init__(self, rolls: list[int]) -> None:
+        super().__init__()
+        self.rolls = list(rolls)
+
+    def randrange(self, start: int, stop: int | None = None, step: int = 1) -> int:
+        bound = start if stop is None else stop
+        roll = self.rolls.pop(0)
+        assert 0 <= roll < bound, f"roll {roll} does not fit randrange({bound})"
+        return roll

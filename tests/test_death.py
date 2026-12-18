@@ -34,6 +34,7 @@ def test_first_death_text_and_afterlife() -> None:
     state = game.state
     assert (state.location, state.deaths, state.score) == ("LLD1", 1, 20)
     assert state.player_action == "DEAD-FUNCTION" and game.lit()
+    assert game.gwim_disabled  # the dead are not given things they did not name
 
 
 def test_belongings_are_scattered_and_treasures_taken_away() -> None:
@@ -73,7 +74,7 @@ def test_the_dead_are_limited() -> None:
     game.execute("north")
     assert game.execute("inventory") == "You have no possessions."
     assert game.execute("score") == "How can you think of your score in your condition?"
-    assert game.execute("turn on ghost") == "You need no light to guide you."
+    assert game.execute("open ghost") == "Even such a simple action is beyond your capabilities."
     assert game.execute("take ghost") == "Your hand passes through its object."
     assert game.execute("pray") == "Your prayers are not heard."
     assert game.execute("look").splitlines()[:2] == [
@@ -98,7 +99,7 @@ def test_praying_at_the_altar_brings_you_back() -> None:
     assert out.startswith("From the distance the sound of a lone trumpet is heard.")
     state = game.state
     assert (state.location, state.player_action, game.flag("ALWAYS-LIT")) == ("FORE1", None, False)
-    assert state.deaths == 1 and game.bit("LAMP", "OVISON")
+    assert state.deaths == 1 and game.bit("LAMP", "OVISON") and not game.gwim_disabled
 
 
 def test_the_third_death_ends_the_game_with_a_score() -> None:

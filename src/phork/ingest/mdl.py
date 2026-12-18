@@ -8,6 +8,7 @@ It turns text into nested Python values and attaches no meaning to them:
     ,NAME      -> Gref("NAME")      (global value reference)
     <A B C>    -> Form([Atom A, Atom B, Atom C])
     (A B C)    -> Seq([...])        (MDL list)
+    ![A B C!]  -> Seq([...])        (uvector; `[A B C]` is a vector, also a Seq)
     #TYPE val  -> Tagged("TYPE", val)
 
 `;` comments (which discard the following form) are skipped.
@@ -137,6 +138,11 @@ class _Reader:
         if ch == "[":
             self.pos += 1
             return Seq(self._read_until("]"))
+        if ch == "!" and self.text[self.pos + 1 : self.pos + 2] == "[":
+            # a uvector, ![ ... !]: the closing marker is read as a lone `!` atom
+            self.pos += 2
+            items = self._read_until("]")
+            return Seq(items[:-1] if items and items[-1] == Atom("!") else items)
         if ch in ">)]":
             raise MdlSyntaxError(f"unexpected {ch!r} at offset {self.pos}")
         if ch == ",":

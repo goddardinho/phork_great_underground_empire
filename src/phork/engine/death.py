@@ -62,6 +62,14 @@ def score(game: Game, ask: bool = True) -> int:
     return points
 
 
+def score_bless(game: Game) -> None:
+    """SCORE-BLESS: at full score (or within ten points of it after one death) the end game
+    begins, announced by a clock event that is not ingested yet."""
+    top = game.score_max
+    if game.state.score >= top or (game.state.deaths == 1 and game.state.score >= top - 10):
+        raise MissingAction("SCORE-BLESS: end game herald (EGHER)")
+
+
 def finish(game: Game) -> None:
     """FINISH without asking: show the score and leave the game."""
     score(game, ask=False)
@@ -76,6 +84,7 @@ def jigs_up(game: Game, desc: str) -> bool:
         raise MissingAction("JIGS-UP: the lamp is in the puzzle room (CPOBJS)")
     game.tell(desc)
     game.score_upd(DEATH_PENALTY)
+    state.vehicle = None
     game.remove(PLAYER_OBJECT)
     if state.deaths >= 2:
         game.tell(_string(game, "SUICIDAL"))
@@ -86,6 +95,7 @@ def jigs_up(game: Game, desc: str) -> bool:
     game.tell("")
     game.tell(_string(game, "DEATH"))
     game.set_flag("DEAD", True)
+    game.set_flag("GWIM-DISABLE", True)
     game.set_flag("ALWAYS-LIT", True)
     state.player_action = "DEAD-FUNCTION"
     for object_id in game.contents_of(room_holder(state.location)):
@@ -107,7 +117,7 @@ def jigs_up(game: Game, desc: str) -> bool:
     # ROB-ADV: treasures are taken from the player and scattered last
     treasures: list[str] = []
     for object_id in list(inventory):
-        if game.int_prop(object_id, "OTVAL") > 0 and not game.bit(object_id, "SACREDBIT"):
+        if game.otval(object_id) > 0 and not game.bit(object_id, "SACREDBIT"):
             inventory.remove(object_id)
             treasures.insert(0, object_id)
     if "COFFI" in inventory:
@@ -119,8 +129,7 @@ def jigs_up(game: Game, desc: str) -> bool:
     for object_id, room_id in zip(carried, RANDOM_LIST, strict=False):
         game.insert(object_id, room_holder(room_id))
     leftovers = treasures + carried[len(RANDOM_LIST) :]
-    rooms = game.world.rooms
-    scatter = [r for r in game.world.room_order if not rooms[r].flags & NO_SCATTER]
+    scatter = [r for r in game.world.room_order if not game.state.room_flags[r] & NO_SCATTER]
     for object_id, room_id in zip(leftovers, scatter, strict=False):
         game.insert(object_id, room_holder(room_id))
 

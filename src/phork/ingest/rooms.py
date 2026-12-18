@@ -139,15 +139,29 @@ def check_references(rooms: list[Json]) -> None:
                 raise IngestError(f"{room['id']} {direction}: unknown room {ex['to']}")
 
 
+def share_doors(room: Json, doors: dict[tuple[str, frozenset[str]], Json]) -> None:
+    """A door between two rooms is one DOOR structure: when the second room names it again, the
+    constructor finds the first (FIND-DOOR) and its message and routine win."""
+    for exit_ in room["exits"].values():
+        if exit_["type"] != "door":
+            continue
+        key = (exit_["door"], frozenset({room["id"], exit_["to"]}))
+        first = doors.setdefault(key, {"message": exit_["message"], "action": exit_["action"]})
+        exit_["message"], exit_["action"] = first["message"], first["action"]
+
+
 def extract_rooms(text: str) -> list[Json]:
     """Walk the file in order: a constant may be redefined, so each room sees the latest value."""
     consts: dict[str, Value] = {}
     rooms: list[Json] = []
+    doors: dict[tuple[str, frozenset[str]], Json] = {}
     for form in read_all(text):
         if (definition := constant_definition(form)) is not None:
             consts[definition[0]] = definition[1]
         elif isinstance(form, Form) and form.head == "ROOM":
-            rooms.append(convert_room(form, consts))
+            room = convert_room(form, consts)
+            share_doors(room, doors)
+            rooms.append(room)
     check_references(rooms)
     return rooms
 

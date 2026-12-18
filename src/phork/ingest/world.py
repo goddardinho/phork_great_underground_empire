@@ -18,6 +18,7 @@ from pathlib import Path
 from phork.ingest.clocks import extract_clocks
 from phork.ingest.common import DATA_DIR, DEFAULT_SOURCE, IngestError, Json, constant_definition
 from phork.ingest.mdl import Seq, read_all
+from phork.ingest.melee import extract_melee
 from phork.ingest.objects import extract_objects
 from phork.ingest.rooms import extract_room_order, extract_rooms
 from phork.ingest.vocabulary import extract_vocabulary
@@ -118,6 +119,7 @@ def assemble(source: str) -> Json:
         "contents": initial_contents(rooms, objects),
         "room_order": room_order,
         "clocks": extract_clocks(source, objects),
+        "melee": extract_melee(source),
         "vocabulary": vocabulary,
     }
 

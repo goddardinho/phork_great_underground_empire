@@ -6,8 +6,9 @@ command "won", which lets the room action run afterwards.
 
 from __future__ import annotations
 
+from phork.engine import registry
 from phork.engine.death import jigs_up, score
-from phork.engine.describe import inventory, print_contents, room_info
+from phork.engine.describe import PLAYER_OBJECT, inventory, print_contents, room_info
 from phork.engine.game import Game
 from phork.engine.parser import Command
 from phork.engine.registry import MissingAction, verb
@@ -17,7 +18,8 @@ LOAD_MAX = 100  # <SETG LOAD-MAX 100>; the strength bonus is under one point and
 
 
 def need_object(cmd: Command) -> str:
-    """Verbs that need an object ask "What do you want to ...?"; that prompt is not ported."""
+    """The syntax tables make the parser ask for a missing object ("Take what?"), so a verb that
+    needs one only gets here without it when the parser is told not to guess (the dead)."""
     if cmd.prso is None:
         raise MissingAction(f"orphaned command: {cmd.verb} without an object")
     return cmd.prso
@@ -35,8 +37,9 @@ def _name(game: Game, object_id: str) -> str:
 # ---- movement ---------------------------------------------------------------------------
 
 
-def nogo(game: Game, message: str | None, direction: str) -> None:
+def nogo(game: Game, message: str | None, direction: str | None) -> None:
     """NOGO"""
+    game.state.parse_cont = None
     if message:
         game.tell(message)
     elif not game.room_bit(game.state.location, "RNWALLBIT"):
@@ -52,30 +55,37 @@ def nogo(game: Game, message: str | None, direction: str) -> None:
 
 @verb("WALK")
 def walk(game: Game, cmd: Command) -> bool:
-    """WALK: leave by an exit. Exit action routines are not ported."""
-    if cmd.direction is None:
-        raise MissingAction("WALK to an object")
-    here = game.room
-    exit_ = here.exits.get(cmd.direction)
+    """WALK: leave by an exit. An exit action returns a room (go there), another true value
+    (it handled the move itself) or false (fall back on the exit's flag or door)."""
+    here = game.room  # "walk mailbox" names no direction, so there is no exit to take
+    exit_ = here.exits.get(cmd.direction or "")
     destination: str | None = None
     message: str | None = None
+    handled = False
 
     if exit_ is not None:
-        if exit_.action is not None:
-            raise MissingAction(f"exit action {exit_.action} ({here.id} {cmd.direction})")
-        if exit_.kind == "room":
+        if exit_.kind in ("conditional", "door"):
+            result: str | bool = False
+            if exit_.action is not None:
+                result = run_exit_action(game, exit_.action, here.id, cmd.direction)
+            if isinstance(result, str):
+                destination = result
+            elif result:
+                handled = True
+            elif exit_.kind == "conditional":
+                destination = exit_.to if game.flag(exit_.flag or "") else None
+            else:
+                assert exit_.door is not None
+                destination = exit_.to if game.bit(exit_.door, "OPENBIT") else None
+            if destination is None:
+                if exit_.kind == "door":
+                    assert exit_.door is not None
+                    key = game.door_key(exit_.door, here.id, exit_.to or "")
+                    message = game.state.door_strings.get(key, exit_.message)
+                else:
+                    message = exit_.message
+        elif exit_.kind == "room":
             destination = exit_.to
-        elif exit_.kind == "conditional":
-            if game.flag(exit_.flag or ""):
-                destination = exit_.to
-            else:
-                message = exit_.message
-        elif exit_.kind == "door":
-            assert exit_.door is not None
-            if game.bit(exit_.door, "OPENBIT"):
-                destination = exit_.to
-            else:
-                message = exit_.message
         else:
             message = exit_.message
 
@@ -83,17 +93,33 @@ def walk(game: Game, cmd: Command) -> bool:
         return game.goto(destination) and room_info(game)
     dark = not game.lit()
     if dark and game.prob(25, 50):
-        if exit_ is not None:
-            nogo(game, message, cmd.direction)
-        else:
-            game.tell("You can't go that way.")
-    elif dark and exit_ is None:
-        return jigs_up(game, "Oh, no!  You walked into the slavering fangs of a lurking grue.")
+        told_where = handled or (
+            destination is not None and exit_ is not None and exit_.kind != "room"
+        )
+        if not told_where:
+            if exit_ is not None:
+                nogo(game, message, cmd.direction)
+            else:
+                game.state.parse_cont = None
+                game.tell("You can't go that way.")
+    elif exit_ is None:
+        if dark:
+            return jigs_up(game, "Oh, no!  You walked into the slavering fangs of a lurking grue.")
+        nogo(game, None, cmd.direction)
     elif dark:
         return jigs_up(game, "Oh, no!  A fearsome grue slithered into the room and devoured you.")
+    elif handled:
+        game.state.parse_cont = None
     else:
         nogo(game, message, cmd.direction)
     return True
+
+
+def run_exit_action(game: Game, name: str, room_id: str, direction: str | None) -> str | bool:
+    action = registry.EXIT_ACTIONS.get(name)
+    if action is None:
+        raise MissingAction(f"exit action {name} ({room_id} {direction})")
+    return action(game)
 
 
 # ---- looking ----------------------------------------------------------------------------
@@ -146,9 +172,8 @@ def reader(game: Game, cmd: Command) -> bool:
 # ---- taking and dropping ----------------------------------------------------------------
 
 
-@verb("TAKE")
-def take(game: Game, cmd: Command) -> bool:
-    """TAKE"""
+def take_routine(game: Game, cmd: Command, announce: bool = True) -> bool:
+    """TAKE, with its TAKE? argument: PUTTER takes without saying "Taken."."""
     prso = need_object(cmd)
     if game.bit(prso, "NO-CHECK-BIT") or game.obj(prso).scope == "global":
         return game.object_action(cmd)
@@ -161,36 +186,51 @@ def take(game: Game, cmd: Command) -> bool:
     if cmd.prsi is not None and cmd.prsi != container:
         game.tell("It's not in that!")
         return True
+    if prso == game.state.vehicle:
+        game.tell("You are in it, loser!")
+        return False
     if not game.bit(prso, "TAKEBIT"):
         if not game.apply_object(prso, cmd):
             game.tell(game.pick_one("YUKS"))
         return False
     if getter or prso in room_ids:
+        # the strength term is <FIX <* </ 1.0 .LOAD-MAX> <ASTRENGTH .WIN>>>: a wound lowers it
+        load_max = LOAD_MAX + int(1.0 / LOAD_MAX * game.state.strength)
         carrying_container = container is not None and container in inventory_ids
         if not carrying_container:
             load = game.weight(inventory_ids)
             load += game.weight(game.contents_of(object_holder(prso))) + game.int_prop(
                 prso, "OSIZE"
             )
-            if load > LOAD_MAX:
+            if load > load_max:
                 game.tell("Your load is too heavy.  You will have to leave something behind.")
+                game.state.parse_cont = None
                 return False
         if not game.apply_object(prso, cmd):
             game.remove(prso)
             game.take_object(prso)
             game.score_obj(prso)
-            game.tell("Taken.")
+            if announce:
+                game.tell("Taken.")
         return True
     if prso in inventory_ids:
         game.tell("You already have it.")
         return True
-    return True
+    return False
 
 
-@verb("DROP")
+@verb("TAKE")
+def take(game: Game, cmd: Command) -> bool:
+    return take_routine(game, cmd)
+
+
+@verb("DROP", "GIVE", "POUR", "THROW")
 def dropper(game: Game, cmd: Command) -> bool:
-    """DROPPER"""
+    """DROPPER: also the routine behind give, pour and throw."""
     prso = need_object(cmd)
+    vehicle = game.state.vehicle
+    if prso == vehicle:
+        return game.perform_verb("DISEM", prso)
     if game.bit(prso, "NO-CHECK-BIT"):
         return game.object_action(cmd)
     inventory_ids = game.contents_of(PLAYER)
@@ -198,6 +238,14 @@ def dropper(game: Game, cmd: Command) -> bool:
     getter = container is not None and container in inventory_ids
     if not (getter or prso in inventory_ids):
         game.tell("You are not carrying that.")
+        return True
+    if vehicle is not None:
+        # inside a vehicle things are put into it rather than dropped
+        verb_id = cmd.verb
+        cmd.prso, cmd.prsi = prso, vehicle
+        put_routine(game, cmd, objact=False)
+        cmd.prsi, cmd.verb = None, verb_id
+        game.object_action(cmd)
         return True
     if getter:
         assert container is not None
@@ -207,7 +255,141 @@ def dropper(game: Game, cmd: Command) -> bool:
     game.remove(prso)
     game.insert(prso, room_holder(game.state.location))
     if not game.object_action(cmd):
-        game.tell("Dropped.")
+        if cmd.verb == "DROP":
+            game.tell("Dropped.")
+        elif cmd.verb == "THROW":
+            game.tell("Thrown.")
+    return True
+
+
+def _in_room_directly(game: Game, object_id: str) -> bool:
+    """Lying in the room, or in a container (or a container in one) that does."""
+    here = room_holder(game.state.location)
+    holder = game.holder_of(object_id)
+    for _ in range(3):
+        if holder == here:
+            return True
+        if holder is None or not holder.startswith("O:"):
+            return False
+        holder = game.holder_of(holder[2:])
+    return False
+
+
+@verb("PUT")
+def putter(game: Game, cmd: Command) -> bool:
+    return put_routine(game, cmd)
+
+
+def put_routine(game: Game, cmd: Command, objact: bool = True) -> bool:
+    """PUTTER: `objact` is false when DROPPER calls it, which runs the object's action itself.
+    Like the source it works on the current command, changing its verb and objects as it goes."""
+    prso = need_object(cmd)
+    prsi = cmd.prsi
+    if game.bit(prso, "NO-CHECK-BIT"):
+        return game.object_action(cmd)
+    if prsi is None:
+        raise MissingAction("PUT without an indirect object")
+    if game.obj(prso).scope == "global" or game.obj(prsi).scope == "global":
+        if game.object_action(cmd):
+            return True
+        game.tell("Nice try.")
+        return True
+    if (
+        game.bit(prsi, "OPENBIT")
+        or game.bit(prsi, "DOORBIT")
+        or game.bit(prsi, "CONTBIT")
+        or game.bit(prsi, "VEHBIT")
+    ):
+        can, crock = prsi, prso
+    else:
+        game.tell("I can't do that.")
+        return False
+    if not game.bit(can, "OPENBIT"):
+        game.tell("I can't reach inside.")
+        return False
+    if can == crock:
+        game.tell("How can you do that?")
+        return False
+    if _container_of(game, crock) == can:
+        game.tell(f"The {_name(game, crock)} is already in the ", end="")
+        game.tell(_name(game, can))
+        return True
+    if _container_of(game, can) == crock:
+        # the container is inside the thing being put into it: take the container out first
+        if not game.perform_verb("TAKE", can):
+            return False
+    if game.weight(game.contents_of(object_holder(can))) + game.weight(
+        game.contents_of(object_holder(crock))
+    ) + game.int_prop(crock, "OSIZE") > game.int_prop(can, "OCAPAC"):
+        if can == game.state.vehicle:
+            game.tell(f"There isn't enough room in the {_name(game, can)}.")
+        else:
+            game.tell("It won't fit.")
+        return False
+    holder = _container_of(game, crock)
+    if _in_room_directly(game, crock):
+        saved, game.cmd = game.cmd, Command(verb="TAKE", prso=crock)
+        try:
+            took = take_routine(game, game.cmd, announce=False)
+        finally:
+            game.cmd = saved
+        if not took:
+            cmd.verb, cmd.prso, cmd.prsi = "PUT", crock, can
+            return False
+    elif holder is not None:
+        game.score_obj(crock)
+        game.remove(crock)
+        game.take_object(crock)
+    cmd.verb, cmd.prso, cmd.prsi = "PUT", crock, can
+    if objact and game.object_action(cmd):
+        return True
+    game.remove(crock)
+    game.insert(crock, object_holder(can))
+    game.tell("Done.")
+    return True
+
+
+# ---- boarding vehicles ------------------------------------------------------------------
+
+
+@verb("BOARD")
+def board(game: Game, cmd: Command) -> bool:
+    """BOARD"""
+    prso = need_object(cmd)
+    name = _name(game, prso)
+    if game.bit(prso, "VEHBIT"):
+        if prso not in game.contents_of(room_holder(game.state.location)):
+            game.tell(f"The {name} must be on the ground to be boarded.")
+        elif game.state.vehicle is not None:
+            game.tell(f"You are already in the {name}, cretin!")
+        elif not game.object_action(cmd):
+            game.tell(f"You are now in the {name}.")
+            game.state.vehicle = prso
+            game.insert(PLAYER_OBJECT, object_holder(prso))
+            return True
+    else:
+        game.tell(f"I suppose you have a theory on boarding a {name}.")
+    game.state.parse_cont = None
+    return True
+
+
+@verb("DISEM")
+def unboard(game: Game, cmd: Command) -> bool:
+    """UNBOARD"""
+    prso = need_object(cmd)
+    if game.state.vehicle == prso:
+        if game.object_action(cmd):
+            pass
+        elif game.room_bit(game.state.location, "RLANDBIT"):
+            game.tell("You are on your own feet again.")
+            game.state.vehicle = None
+            game.remove(PLAYER_OBJECT)
+        else:
+            game.tell("You realize, just in time, that disembarking here would probably be\nfatal.")
+            game.state.parse_cont = None
+    else:
+        game.tell("You aren't in that!")
+        game.state.parse_cont = None
     return True
 
 

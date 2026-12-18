@@ -1263,7 +1263,7 @@
           "type": "door",
           "door": "GRATE",
           "to": "CLEAR",
-          "message": "The grating is locked.",
+          "message": "You can't go through the closed grating.",
           "action": null
         }
       },
@@ -12572,6 +12572,909 @@
       "LNTIN"
     ]
   },
+  "melee": {
+    "villains": [
+      "TROLL",
+      "THIEF",
+      "CYCLO"
+    ],
+    "best_weapons": [
+      [
+        "TROLL",
+        "SWORD",
+        1
+      ],
+      [
+        "THIEF",
+        "KNIFE",
+        1
+      ]
+    ],
+    "results": {
+      "DEF1-RES": [
+        [
+          "MISSED",
+          "MISSED",
+          "MISSED",
+          "MISSED",
+          "STAGGER",
+          "STAGGER",
+          "UNCONSCIOUS",
+          "UNCONSCIOUS",
+          "KILLED",
+          "KILLED",
+          "KILLED",
+          "KILLED",
+          "KILLED"
+        ],
+        [
+          "MISSED",
+          "MISSED",
+          "MISSED",
+          "STAGGER",
+          "STAGGER",
+          "UNCONSCIOUS",
+          "UNCONSCIOUS",
+          "KILLED",
+          "KILLED",
+          "KILLED",
+          "KILLED",
+          "KILLED"
+        ],
+        [
+          "MISSED",
+          "MISSED",
+          "STAGGER",
+          "STAGGER",
+          "UNCONSCIOUS",
+          "UNCONSCIOUS",
+          "KILLED",
+          "KILLED",
+          "KILLED",
+          "KILLED",
+          "KILLED"
+        ]
+      ],
+      "DEF2-RES": [
+        [
+          "MISSED",
+          "MISSED",
+          "MISSED",
+          "MISSED",
+          "MISSED",
+          "STAGGER",
+          "STAGGER",
+          "LIGHT-WOUND",
+          "LIGHT-WOUND",
+          "UNCONSCIOUS"
+        ],
+        [
+          "MISSED",
+          "MISSED",
+          "MISSED",
+          "STAGGER",
+          "STAGGER",
+          "LIGHT-WOUND",
+          "LIGHT-WOUND",
+          "LIGHT-WOUND",
+          "UNCONSCIOUS",
+          "KILLED",
+          "KILLED",
+          "KILLED"
+        ],
+        [
+          "MISSED",
+          "MISSED",
+          "STAGGER",
+          "STAGGER",
+          "LIGHT-WOUND",
+          "LIGHT-WOUND",
+          "LIGHT-WOUND",
+          "UNCONSCIOUS",
+          "KILLED",
+          "KILLED",
+          "KILLED"
+        ],
+        [
+          "MISSED",
+          "STAGGER",
+          "STAGGER",
+          "LIGHT-WOUND",
+          "LIGHT-WOUND",
+          "LIGHT-WOUND",
+          "UNCONSCIOUS",
+          "KILLED",
+          "KILLED",
+          "KILLED"
+        ]
+      ],
+      "DEF3-RES": [
+        [
+          "MISSED",
+          "MISSED",
+          "MISSED",
+          "MISSED",
+          "MISSED",
+          "STAGGER",
+          "STAGGER",
+          "LIGHT-WOUND",
+          "LIGHT-WOUND",
+          "SERIOUS-WOUND",
+          "SERIOUS-WOUND"
+        ],
+        [
+          "MISSED",
+          "MISSED",
+          "MISSED",
+          "MISSED",
+          "STAGGER",
+          "STAGGER",
+          "LIGHT-WOUND",
+          "LIGHT-WOUND",
+          "SERIOUS-WOUND",
+          "SERIOUS-WOUND"
+        ],
+        [
+          "MISSED",
+          "MISSED",
+          "MISSED",
+          "STAGGER",
+          "STAGGER",
+          "LIGHT-WOUND",
+          "LIGHT-WOUND",
+          "LIGHT-WOUND",
+          "SERIOUS-WOUND",
+          "SERIOUS-WOUND",
+          "SERIOUS-WOUND"
+        ],
+        [
+          "MISSED",
+          "MISSED",
+          "STAGGER",
+          "STAGGER",
+          "LIGHT-WOUND",
+          "LIGHT-WOUND",
+          "LIGHT-WOUND",
+          "SERIOUS-WOUND",
+          "SERIOUS-WOUND",
+          "SERIOUS-WOUND"
+        ],
+        [
+          "MISSED",
+          "STAGGER",
+          "STAGGER",
+          "LIGHT-WOUND",
+          "LIGHT-WOUND",
+          "LIGHT-WOUND",
+          "LIGHT-WOUND",
+          "SERIOUS-WOUND",
+          "SERIOUS-WOUND",
+          "SERIOUS-WOUND"
+        ]
+      ]
+    },
+    "messages": {
+      "SWORD-MELEE": [
+        [
+          [
+            "Your swing misses the ",
+            {
+              "var": "D"
+            },
+            " by an inch."
+          ],
+          [
+            "A mighty blow, but it misses the ",
+            {
+              "var": "D"
+            },
+            " by a mile."
+          ],
+          [
+            "You charge, but the ",
+            {
+              "var": "D"
+            },
+            " jumps nimbly aside."
+          ],
+          [
+            "Clang! Crash! The ",
+            {
+              "var": "D"
+            },
+            " parries."
+          ],
+          [
+            "A good stroke, but it's too slow, the ",
+            {
+              "var": "D"
+            },
+            " dodges."
+          ]
+        ],
+        [
+          [
+            "Your sword crashes down, knocking the ",
+            {
+              "var": "D"
+            },
+            " into dreamland."
+          ],
+          [
+            "The ",
+            {
+              "var": "D"
+            },
+            " is battered into unconsciousness."
+          ],
+          [
+            "A furious exchange, and the ",
+            {
+              "var": "D"
+            },
+            " is knocked out!"
+          ]
+        ],
+        [
+          [
+            "It's curtains for the ",
+            {
+              "var": "D"
+            },
+            " as your sword removes his head."
+          ],
+          [
+            "The fatal blow strikes the ",
+            {
+              "var": "D"
+            },
+            " square in the heart:  He dies."
+          ],
+          [
+            "The ",
+            {
+              "var": "D"
+            },
+            " takes a final blow and slumps to the floor dead."
+          ]
+        ],
+        [
+          [
+            "The ",
+            {
+              "var": "D"
+            },
+            " is struck on the arm, blood begins to trickle down."
+          ],
+          [
+            "Your sword pinks the ",
+            {
+              "var": "D"
+            },
+            " on the wrist, but it's not serious."
+          ],
+          [
+            "Your stroke lands, but it was only the flat of the blade."
+          ],
+          [
+            "The blow lands, making a shallow gash in the ",
+            {
+              "var": "D"
+            },
+            "'s arm!"
+          ]
+        ],
+        [
+          [
+            "The ",
+            {
+              "var": "D"
+            },
+            " receives a deep gash in his side."
+          ],
+          [
+            "A savage blow on the thigh!  The ",
+            {
+              "var": "D"
+            },
+            " is stunned but can still fight!"
+          ],
+          [
+            "Slash!  Your blow lands!  That one hit an artery, it could be serious!"
+          ]
+        ],
+        [
+          [
+            "The ",
+            {
+              "var": "D"
+            },
+            " is staggered, and drops to his knees."
+          ],
+          [
+            "The ",
+            {
+              "var": "D"
+            },
+            " is momentarily disoriented and can't fight back."
+          ],
+          [
+            "The force of your blow knocks the ",
+            {
+              "var": "D"
+            },
+            " back, stunned."
+          ]
+        ],
+        [
+          [
+            "The ",
+            {
+              "var": "D"
+            },
+            "'s weapon is knocked to the floor, leaving him unarmed."
+          ]
+        ]
+      ],
+      "KNIFE-MELEE": [
+        [
+          [
+            "Your stab misses the ",
+            {
+              "var": "D"
+            },
+            " by an inch."
+          ],
+          [
+            "A good slash, but it misses the ",
+            {
+              "var": "D"
+            },
+            " by a mile."
+          ],
+          [
+            "You charge, but the ",
+            {
+              "var": "D"
+            },
+            " jumps nimbly aside."
+          ],
+          [
+            "A quick stroke, but the ",
+            {
+              "var": "D"
+            },
+            " is on guard."
+          ],
+          [
+            "A good stroke, but it's too slow, the ",
+            {
+              "var": "D"
+            },
+            " dodges."
+          ]
+        ],
+        [
+          [
+            "The haft of your knife knocks out the ",
+            {
+              "var": "D"
+            },
+            "."
+          ],
+          [
+            "The ",
+            {
+              "var": "D"
+            },
+            " drops to the floor, unconscious."
+          ],
+          [
+            "The ",
+            {
+              "var": "D"
+            },
+            " is knocked out!"
+          ]
+        ],
+        [
+          [
+            "The end for the ",
+            {
+              "var": "D"
+            },
+            " as your knife severs his jugular."
+          ],
+          [
+            "The fatal thrust strikes the ",
+            {
+              "var": "D"
+            },
+            " square in the heart:  He dies."
+          ],
+          [
+            "The ",
+            {
+              "var": "D"
+            },
+            " takes a final blow and slumps to the floor dead."
+          ]
+        ],
+        [
+          [
+            "The ",
+            {
+              "var": "D"
+            },
+            " is slashed on the arm, blood begins to trickle down."
+          ],
+          [
+            "Your knife point pinks the ",
+            {
+              "var": "D"
+            },
+            " on the wrist, but it's not serious."
+          ],
+          [
+            "Your stroke lands, but it was only the flat of the blade."
+          ],
+          [
+            "The blow lands, making a shallow gash in the ",
+            {
+              "var": "D"
+            },
+            "'s arm!"
+          ]
+        ],
+        [
+          [
+            "The ",
+            {
+              "var": "D"
+            },
+            " receives a deep gash in his side."
+          ],
+          [
+            "A savage cut on the leg stuns the ",
+            {
+              "var": "D"
+            },
+            ", but he can still fight!"
+          ],
+          [
+            "Slash!  Your stroke connects!  The ",
+            {
+              "var": "D"
+            },
+            " could be in serious trouble!"
+          ]
+        ],
+        [
+          [
+            "The ",
+            {
+              "var": "D"
+            },
+            " drops to his knees, staggered."
+          ],
+          [
+            "The ",
+            {
+              "var": "D"
+            },
+            " is confused and can't fight back."
+          ],
+          [
+            "The quickness of your thrust knocks the ",
+            {
+              "var": "D"
+            },
+            " back, stunned."
+          ]
+        ],
+        [
+          [
+            "The ",
+            {
+              "var": "D"
+            },
+            " is disarmed by a subtle feint past his guard."
+          ]
+        ]
+      ],
+      "CYCLOPS-MELEE": [
+        [
+          [
+            "The Cyclops misses, but the backwash almost knocks you over."
+          ],
+          [
+            "The Cyclops rushes you, but runs into the wall."
+          ],
+          [
+            "The Cyclops trips over his feet trying to get at you."
+          ],
+          [
+            "The Cyclops unleashes a roundhouse punch, but you have time to dodge."
+          ]
+        ],
+        [
+          [
+            "The Cyclops knocks you unconscious."
+          ],
+          [
+            "The Cyclops sends you crashing to the floor, unconscious."
+          ]
+        ],
+        [
+          [
+            "The Cyclops raises his arms and crushes your skull."
+          ],
+          [
+            "The Cyclops has just essentially ripped you to shreds."
+          ],
+          [
+            "The Cyclops decks you.  In fact, you are dead."
+          ],
+          [
+            "The Cyclops breaks your neck with a massive smash."
+          ]
+        ],
+        [
+          [
+            "A quick punch, but it was only a glancing blow."
+          ],
+          [
+            "The Cyclops grabs but you twist free, leaving part of your cloak."
+          ],
+          [
+            "A glancing blow from the Cyclops' fist."
+          ],
+          [
+            "The Cyclops chops at you with the side of his hand, and it connects,\nbut not solidly."
+          ]
+        ],
+        [
+          [
+            "The Cyclops gets a good grip and breaks your arm."
+          ],
+          [
+            "The monster smashes his huge fist into your chest, breaking several\nribs."
+          ],
+          [
+            "The Cyclops almost knocks the wind out of you with a quick punch."
+          ],
+          [
+            "A flying drop kick breaks your jaw."
+          ],
+          [
+            "The Cyclops breaks your leg with a staggering blow."
+          ]
+        ],
+        [
+          [
+            "The Cyclops knocks you silly, and you reel back."
+          ],
+          [
+            "The Cyclops lands a punch that knocks the wind out of you."
+          ],
+          [
+            "Heedless of your weapons, the Cyclops tosses you against the rock\nwall of the room."
+          ],
+          [
+            "The Cyclops grabs you, and almost strangles you before you wiggle\nfree, breathless."
+          ]
+        ],
+        [
+          [
+            "The Cyclops grabs you by the arm, and you drop your ",
+            {
+              "var": "W"
+            },
+            "."
+          ],
+          [
+            "The Cyclops kicks your ",
+            {
+              "var": "W"
+            },
+            " out of your hand."
+          ],
+          [
+            "The Cyclops grabs your ",
+            {
+              "var": "W"
+            },
+            ", tastes it, and throws it to the\nground in disgust."
+          ],
+          [
+            "The monster grabs you on the wrist, squeezes, and you drop your\n",
+            {
+              "var": "W"
+            },
+            " in pain."
+          ]
+        ],
+        [
+          [
+            "The Cyclops is so excited by his success that he neglects to kill\nyou."
+          ],
+          [
+            "The Cyclops, momentarily overcome by remorse, holds back."
+          ],
+          [
+            "The Cyclops seems unable to decide whether to broil or stew his\ndinner."
+          ]
+        ],
+        [
+          [
+            "The Cyclops, no sportsman, dispatches his unconscious victim."
+          ]
+        ]
+      ],
+      "TROLL-MELEE": [
+        [
+          [
+            "The troll swings his axe, but it misses."
+          ],
+          [
+            "The troll's axe barely misses your ear."
+          ],
+          [
+            "The axe sweeps past as you jump aside."
+          ],
+          [
+            "The axe crashes against the rock, throwing sparks!"
+          ]
+        ],
+        [
+          [
+            "The flat of the troll's axe hits you delicately on the head, knocking\nyou out."
+          ]
+        ],
+        [
+          [
+            "The troll lands a killing blow.  You are dead."
+          ],
+          [
+            "The troll neatly removes your head."
+          ],
+          [
+            "The troll's axe stroke cleaves you from the nave to the chops."
+          ],
+          [
+            "The troll's axe removes your head."
+          ]
+        ],
+        [
+          [
+            "The axe gets you right in the side.  Ouch!"
+          ],
+          [
+            "The flat of the troll's axe skins across your forearm."
+          ],
+          [
+            "The troll's swing almost knocks you over as you barely parry\nin time."
+          ],
+          [
+            "The troll swings his axe, and it nicks your arm as you dodge."
+          ]
+        ],
+        [
+          [
+            "The troll charges, and his axe slashes you on your ",
+            {
+              "var": "W"
+            },
+            " arm."
+          ],
+          [
+            "An axe stroke makes a deep wound in your leg."
+          ],
+          [
+            "The troll's axe swings down, gashing your shoulder."
+          ],
+          [
+            "The troll sees a hole in your defense, and a lightning stroke\nopens a wound in your left side."
+          ]
+        ],
+        [
+          [
+            "The troll hits you with a glancing blow, and you are momentarily\nstunned."
+          ],
+          [
+            "The troll swings; the blade turns on your armor but crashes\nbroadside into your head."
+          ],
+          [
+            "You stagger back under a hail of axe strokes."
+          ],
+          [
+            "The troll's mighty blow drops you to your knees."
+          ]
+        ],
+        [
+          [
+            "The axe hits your ",
+            {
+              "var": "W"
+            },
+            " and knocks it spinning."
+          ],
+          [
+            "The troll swings, you parry, but the force of his blow disarms you."
+          ],
+          [
+            "The axe knocks your ",
+            {
+              "var": "W"
+            },
+            " out of your hand.  It falls to the floor."
+          ],
+          [
+            "Your ",
+            {
+              "var": "W"
+            },
+            " is knocked out of your hands, but you parried the blow."
+          ]
+        ],
+        [
+          [
+            "The troll strikes at your unconscious form, but misses in his rage."
+          ],
+          [
+            "The troll hesitates, fingering his axe."
+          ],
+          [
+            "The troll scratches his head ruminatively:  Might you be magically\nprotected, he wonders?"
+          ],
+          [
+            "The troll seems afraid to approach your crumpled form."
+          ]
+        ],
+        [
+          [
+            "Conquering his fears, the troll puts you to death."
+          ]
+        ]
+      ],
+      "THIEF-MELEE": [
+        [
+          [
+            "The thief stabs nonchalantly with his stiletto and misses."
+          ],
+          [
+            "You dodge as the thief comes in low."
+          ],
+          [
+            "You parry a lightning thrust, and the thief salutes you with\na grim nod."
+          ],
+          [
+            "The thief tries to sneak past your guard, but you twist away."
+          ]
+        ],
+        [
+          [
+            "Shifting in the midst of a thrust, the thief knocks you unconscious\nwith the haft of his stiletto."
+          ],
+          [
+            "The thief knocks you out."
+          ]
+        ],
+        [
+          [
+            "Finishing you off, a lightning throw right to the heart."
+          ],
+          [
+            "The stiletto severs your jugular.  It looks like the end."
+          ],
+          [
+            "The thief comes in from the side, feints, and inserts the blade\ninto your ribs."
+          ],
+          [
+            "The thief bows formally, raises his stiletto, and with a wry grin,\nends the battle and your life."
+          ]
+        ],
+        [
+          [
+            "A quick thrust pinks your left arm, and blood starts to\ntrickle down."
+          ],
+          [
+            "The thief draws blood, raking his stiletto across your arm."
+          ],
+          [
+            "The stiletto flashes faster than you can follow, and blood wells\nfrom your leg."
+          ],
+          [
+            "The thief slowly approaches, strikes like a snake, and leaves\nyou wounded."
+          ]
+        ],
+        [
+          [
+            "The thief strikes like a snake!  The resulting wound is serious."
+          ],
+          [
+            "The thief stabs a deep cut in your upper arm."
+          ],
+          [
+            "The stiletto touches your forehead, and the blood obscures your\nvision."
+          ],
+          [
+            "The thief strikes at your wrist, and suddenly your grip is slippery\nwith blood."
+          ]
+        ],
+        [
+          [
+            "The butt of his stiletto cracks you on the skull, and you stagger\nback."
+          ],
+          [
+            "You are forced back, and trip over your own feet, falling heavily\nto the floor."
+          ],
+          [
+            "The thief rams the haft of his blade into your stomach, leaving\nyou out of breath."
+          ],
+          [
+            "The thief attacks, and you fall back desperately."
+          ]
+        ],
+        [
+          [
+            "A long, theatrical slash.  You catch it on your ",
+            {
+              "var": "W"
+            },
+            ", but the\nthief twists his knife, and the ",
+            {
+              "var": "W"
+            },
+            " goes flying."
+          ],
+          [
+            "The thief neatly flips your ",
+            {
+              "var": "W"
+            },
+            " out of your hands, and it drops\nto the floor."
+          ],
+          [
+            "You parry a low thrust, and your ",
+            {
+              "var": "W"
+            },
+            " slips out of your hand."
+          ],
+          [
+            "Avoiding the thief's stiletto, you stumble to the floor, dropping\nyour ",
+            {
+              "var": "W"
+            },
+            "."
+          ]
+        ],
+        [
+          [
+            "The thief, a man of good breeding, refrains from attacking a helpless\nopponent."
+          ],
+          [
+            "The thief amuses himself by searching your pockets."
+          ],
+          [
+            "The thief entertains himself by rifling your pack."
+          ]
+        ],
+        [
+          [
+            "The thief, noticing you begin to stir, reluctantly finishes you off."
+          ],
+          [
+            "The thief, forgetting his essentially genteel upbringing, cuts your\nthroat."
+          ],
+          [
+            "The thief, who is essentially a pragmatist, dispatches you as a\nthreat to his livelihood."
+          ]
+        ]
+      ]
+    }
+  },
   "vocabulary": {
     "verbs": {
       "1ST?": "1ST?",
@@ -12788,7 +13691,6 @@
       "TIME": "TIME",
       "TOUCH": "RUB",
       "TREAS": "TREAS",
-      "TUG": "PULL",
       "TURN": "TURN",
       "ULYSS": "ODYSS",
       "UNLOC": "UNLOC",
@@ -12815,31 +13717,56 @@
       "ZORK": "ZORK"
     },
     "verb_strings": {
+      "1ST?": "",
+      "ANSWE": "",
       "ATTAC": "Attack",
+      "BACK": "",
+      "BLAST": "",
       "BLOW": "Blow",
       "BOARD": "Board",
+      "BRIEF": "",
       "BRUSH": "Brush",
+      "BUG": "",
       "BURN": "Burn",
+      "C-INT": "",
+      "CHOMP": "",
       "CLIMB": "Climb",
       "CLOSE": "Close",
       "COUNT": "Count",
+      "CURSE": "",
+      "DEAD!": "",
       "DEFLA": "Deflate",
       "DESTR": "Destroy",
+      "DIAGN": "",
       "DIG": "Dig",
       "DISEM": "Disembark from",
+      "DOC": "",
       "DRINK": "Drink",
       "DROP": "Drop",
       "EAT": "Eat",
       "ENTER": "Enter",
       "EXAMI": "Examine",
+      "EXORC": "",
       "EXTIN": "Turn off",
+      "FEATU": "",
+      "FGHT?": "",
       "FILL": "Fill",
       "FIND": "Find",
       "FOLLO": "Follow",
+      "FOO": "",
+      "FROBO": "",
+      "GERON": "",
       "GIVE": "Give",
+      "GO-IN": "",
       "GTHRO": "Go through",
+      "HACK?": "",
       "HELLO": "Hello",
+      "HELP": "",
+      "IN!": "",
+      "INCAN": "",
       "INFLA": "Inflate",
+      "INFO": "",
+      "INVEN": "",
       "JUMP": "Jump",
       "KICK": "Taunt",
       "KILL": "Kill",
@@ -12853,40 +13780,72 @@
       "MAKE": "Make",
       "MELT": "Melt",
       "MOVE": "Move",
+      "MUMBL": "",
+      "NAME": "",
+      "NOOBJ": "",
+      "OBJEC": "",
+      "ODYSS": "",
       "OOPS": "Oops",
       "OPEN": "Open",
+      "OUT!": "",
       "PICK": "Pick",
       "PLAY": "Play",
       "PLUG": "Plug",
+      "PLUGH": "",
       "POKE": "Poke",
       "POUR": "Pour",
+      "PRAY": "",
       "PULL": "Pull",
       "PUMP": "Pump",
       "PUSH": "Push",
       "PUT": "Put",
+      "QUIT": "",
       "RAISE": "Raise",
       "READ": "Read",
+      "REPEN": "",
+      "RESTA": "",
+      "RESTO": "",
       "RING": "Ring",
+      "RNAME": "",
+      "ROOM": "",
       "RUB": "Rub",
+      "SAVE": "",
+      "SCORE": "",
+      "SCRIP": "",
       "SEND": "Send",
       "SHAKE": "Shake",
+      "SKIP": "",
       "SLIDE": "Slide",
       "SMELL": "Smell",
       "SPIN": "Spin",
       "SQUEE": "Squeeze",
+      "STAY": "",
       "STRIK": "Strike",
+      "SUPER": "",
+      "SWIM": "",
       "SWING": "Swing",
       "TAKE": "Take",
       "TELL": "Tell",
+      "TEMPL": "",
       "THROW": "Throw",
       "TIE": "Tie",
+      "TIME": "",
+      "TREAS": "",
       "TURN": "Turn",
       "UNLOC": "Unlock",
+      "UNSCR": "",
       "UNTIE": "Untie",
+      "VERBO": "",
+      "VERSI": "",
+      "WAIT": "",
       "WAKE": "Wake",
       "WALK": "Walk",
       "WAVE": "Wave",
-      "WIND": "Wind"
+      "WIN": "",
+      "WIND": "Wind",
+      "WISH": "",
+      "YELL": "",
+      "ZORK": ""
     },
     "directions": {
       "CROSS": "CROSS",
@@ -12915,33 +13874,6819 @@
       "W": "WEST",
       "WEST": "WEST"
     },
-    "prepositions": {
-      "AT": "AT",
-      "DOWN": "DOWN",
-      "FOR": "FOR",
-      "FROM": "FROM",
-      "IN": "IN",
-      "INSID": "IN",
-      "INTO": "IN",
-      "OF": "OF",
-      "OVER": "OVER",
-      "THROU": "WITH",
-      "TO": "TO",
-      "UNDER": "UNDER",
-      "UP": "UP",
-      "USING": "WITH",
-      "WITH": "WITH"
+    "words": {
+      "1ST?": {
+        "type": "verb",
+        "id": "1ST?"
+      },
+      "200": {
+        "type": "adj",
+        "id": "200"
+      },
+      "A": {
+        "type": "buzz",
+        "id": "A"
+      },
+      "AN": {
+        "type": "buzz",
+        "id": "AN"
+      },
+      "ANCIE": {
+        "type": "adj",
+        "id": "ANCIE"
+      },
+      "AND": {
+        "type": "buzz",
+        "id": "AND"
+      },
+      "ANSWE": {
+        "type": "verb",
+        "id": "ANSWE"
+      },
+      "AT": {
+        "type": "prep",
+        "id": "AT"
+      },
+      "ATTAC": {
+        "type": "verb",
+        "id": "ATTAC"
+      },
+      "BACK": {
+        "type": "verb",
+        "id": "BACK"
+      },
+      "BARE": {
+        "type": "adj",
+        "id": "BARE"
+      },
+      "BARRE": {
+        "type": "adj",
+        "id": "BARRE"
+      },
+      "BEAUT": {
+        "type": "adj",
+        "id": "BEAUT"
+      },
+      "BIRDS": {
+        "type": "adj",
+        "id": "BIRDS"
+      },
+      "BLACK": {
+        "type": "adj",
+        "id": "BLACK"
+      },
+      "BLAST": {
+        "type": "verb",
+        "id": "BLAST"
+      },
+      "BLOIN": {
+        "type": "verb",
+        "id": "BLOIN"
+      },
+      "BLOOD": {
+        "type": "adj",
+        "id": "BLOOD"
+      },
+      "BLUE": {
+        "type": "adj",
+        "id": "BLUE"
+      },
+      "BOARD": {
+        "type": "verb",
+        "id": "BOARD"
+      },
+      "BRAID": {
+        "type": "adj",
+        "id": "BRAID"
+      },
+      "BRASS": {
+        "type": "adj",
+        "id": "BRASS"
+      },
+      "BRIEF": {
+        "type": "verb",
+        "id": "BRIEF"
+      },
+      "BROKE": {
+        "type": "adj",
+        "id": "BROKE"
+      },
+      "BRONZ": {
+        "type": "adj",
+        "id": "BRONZ"
+      },
+      "BROWN": {
+        "type": "adj",
+        "id": "BROWN"
+      },
+      "BRUSH": {
+        "type": "verb",
+        "id": "BRUSH"
+      },
+      "BUG": {
+        "type": "verb",
+        "id": "BUG"
+      },
+      "BUNCH": {
+        "type": "verb",
+        "id": "BUNCH"
+      },
+      "BURN": {
+        "type": "verb",
+        "id": "BURN"
+      },
+      "BURNE": {
+        "type": "adj",
+        "id": "BURNE"
+      },
+      "BY": {
+        "type": "buzz",
+        "id": "BY"
+      },
+      "C-INT": {
+        "type": "verb",
+        "id": "C-INT"
+      },
+      "CELL": {
+        "type": "adj",
+        "id": "CELL"
+      },
+      "CENTE": {
+        "type": "adj",
+        "id": "CENTE"
+      },
+      "CHIMN": {
+        "type": "buzz",
+        "id": "CHIMN"
+      },
+      "CHOMP": {
+        "type": "verb",
+        "id": "CHOMP"
+      },
+      "CLAY": {
+        "type": "adj",
+        "id": "CLAY"
+      },
+      "CLDN": {
+        "type": "verb",
+        "id": "CLDN"
+      },
+      "CLEAR": {
+        "type": "adj",
+        "id": "CLEAR"
+      },
+      "CLOCK": {
+        "type": "adj",
+        "id": "CLOCK"
+      },
+      "CLOSE": {
+        "type": "verb",
+        "id": "CLOSE"
+      },
+      "CLOTH": {
+        "type": "adj",
+        "id": "CLOTH"
+      },
+      "CLUDG": {
+        "type": "verb",
+        "id": "CLUDG"
+      },
+      "CLUP": {
+        "type": "verb",
+        "id": "CLUP"
+      },
+      "COKE": {
+        "type": "adj",
+        "id": "COKE"
+      },
+      "COMPA": {
+        "type": "adj",
+        "id": "COMPA"
+      },
+      "CONTR": {
+        "type": "adj",
+        "id": "CONTR"
+      },
+      "COUNT": {
+        "type": "verb",
+        "id": "COUNT"
+      },
+      "CROSS": {
+        "type": "adj",
+        "id": "CROSS"
+      },
+      "CRYST": {
+        "type": "adj",
+        "id": "CRYST"
+      },
+      "CURSE": {
+        "type": "verb",
+        "id": "CURSE"
+      },
+      "DEAD": {
+        "type": "adj",
+        "id": "DEAD"
+      },
+      "DEAD!": {
+        "type": "verb",
+        "id": "DEAD!"
+      },
+      "DEFLA": {
+        "type": "verb",
+        "id": "DEFLA"
+      },
+      "DENTE": {
+        "type": "adj",
+        "id": "DENTE"
+      },
+      "DIAGN": {
+        "type": "verb",
+        "id": "DIAGN"
+      },
+      "DIG": {
+        "type": "verb",
+        "id": "DIG"
+      },
+      "DISEM": {
+        "type": "verb",
+        "id": "DISEM"
+      },
+      "DOC": {
+        "type": "verb",
+        "id": "DOC"
+      },
+      "DON": {
+        "type": "adj",
+        "id": "DON"
+      },
+      "DOWN": {
+        "type": "prep",
+        "id": "DOWN"
+      },
+      "DRINK": {
+        "type": "verb",
+        "id": "DRINK"
+      },
+      "DROP": {
+        "type": "verb",
+        "id": "DROP"
+      },
+      "DUNGE": {
+        "type": "adj",
+        "id": "DUNGE"
+      },
+      "DUSTY": {
+        "type": "adj",
+        "id": "DUSTY"
+      },
+      "DWOOD": {
+        "type": "adj",
+        "id": "DWOOD"
+      },
+      "EAST": {
+        "type": "adj",
+        "id": "EAST"
+      },
+      "EASTE": {
+        "type": "adj",
+        "id": "EASTE"
+      },
+      "EAT": {
+        "type": "verb",
+        "id": "EAT"
+      },
+      "EAT-M": {
+        "type": "adj",
+        "id": "EAT-M"
+      },
+      "EATME": {
+        "type": "adj",
+        "id": "EATME"
+      },
+      "ECCH": {
+        "type": "adj",
+        "id": "ECCH"
+      },
+      "ELONG": {
+        "type": "adj",
+        "id": "ELONG"
+      },
+      "ELVIS": {
+        "type": "adj",
+        "id": "ELVIS"
+      },
+      "ENCRU": {
+        "type": "adj",
+        "id": "ENCRU"
+      },
+      "ENORM": {
+        "type": "adj",
+        "id": "ENORM"
+      },
+      "ENTER": {
+        "type": "verb",
+        "id": "ENTER"
+      },
+      "EXAMI": {
+        "type": "verb",
+        "id": "EXAMI"
+      },
+      "EXORC": {
+        "type": "verb",
+        "id": "EXORC"
+      },
+      "FANCY": {
+        "type": "adj",
+        "id": "FANCY"
+      },
+      "FEATU": {
+        "type": "verb",
+        "id": "FEATU"
+      },
+      "FGHT?": {
+        "type": "verb",
+        "id": "FGHT?"
+      },
+      "FILL": {
+        "type": "verb",
+        "id": "FILL"
+      },
+      "FIND": {
+        "type": "verb",
+        "id": "FIND"
+      },
+      "FINE": {
+        "type": "adj",
+        "id": "FINE"
+      },
+      "FLATH": {
+        "type": "adj",
+        "id": "FLATH"
+      },
+      "FOLLO": {
+        "type": "verb",
+        "id": "FOLLO"
+      },
+      "FOO": {
+        "type": "verb",
+        "id": "FOO"
+      },
+      "FOR": {
+        "type": "prep",
+        "id": "FOR"
+      },
+      "FREE": {
+        "type": "adj",
+        "id": "FREE"
+      },
+      "FROBO": {
+        "type": "verb",
+        "id": "FROBO"
+      },
+      "FROM": {
+        "type": "prep",
+        "id": "FROM"
+      },
+      "FRONT": {
+        "type": "adj",
+        "id": "FRONT"
+      },
+      "GAUDY": {
+        "type": "adj",
+        "id": "GAUDY"
+      },
+      "GERON": {
+        "type": "verb",
+        "id": "GERON"
+      },
+      "GIGAN": {
+        "type": "adj",
+        "id": "GIGAN"
+      },
+      "GIVE": {
+        "type": "verb",
+        "id": "GIVE"
+      },
+      "GLASS": {
+        "type": "adj",
+        "id": "GLASS"
+      },
+      "GO-IN": {
+        "type": "verb",
+        "id": "GO-IN"
+      },
+      "GOLD": {
+        "type": "adj",
+        "id": "GOLD"
+      },
+      "GOLDE": {
+        "type": "adj",
+        "id": "GOLDE"
+      },
+      "GRANI": {
+        "type": "adj",
+        "id": "GRANI"
+      },
+      "GREEN": {
+        "type": "adj",
+        "id": "GREEN"
+      },
+      "GTHRO": {
+        "type": "verb",
+        "id": "GTHRO"
+      },
+      "HACK?": {
+        "type": "verb",
+        "id": "HACK?"
+      },
+      "HAND-": {
+        "type": "adj",
+        "id": "HAND-"
+      },
+      "HELLO": {
+        "type": "verb",
+        "id": "HELLO"
+      },
+      "HELP": {
+        "type": "verb",
+        "id": "HELP"
+      },
+      "HOLY": {
+        "type": "adj",
+        "id": "HOLY"
+      },
+      "HOT": {
+        "type": "adj",
+        "id": "HOT"
+      },
+      "HOW": {
+        "type": "buzz",
+        "id": "HOW"
+      },
+      "HUGE": {
+        "type": "adj",
+        "id": "HUGE"
+      },
+      "IN": {
+        "type": "prep",
+        "id": "IN"
+      },
+      "IN!": {
+        "type": "verb",
+        "id": "IN!"
+      },
+      "INCAN": {
+        "type": "verb",
+        "id": "INCAN"
+      },
+      "INFLA": {
+        "type": "verb",
+        "id": "INFLA"
+      },
+      "INFO": {
+        "type": "verb",
+        "id": "INFO"
+      },
+      "INSID": {
+        "type": "prep",
+        "id": "IN"
+      },
+      "INTO": {
+        "type": "prep",
+        "id": "IN"
+      },
+      "INVEN": {
+        "type": "verb",
+        "id": "INVEN"
+      },
+      "IRON": {
+        "type": "adj",
+        "id": "IRON"
+      },
+      "IS": {
+        "type": "buzz",
+        "id": "IS"
+      },
+      "IVORY": {
+        "type": "adj",
+        "id": "IVORY"
+      },
+      "JADE": {
+        "type": "adj",
+        "id": "JADE"
+      },
+      "JUMP": {
+        "type": "verb",
+        "id": "JUMP"
+      },
+      "KICK": {
+        "type": "verb",
+        "id": "KICK"
+      },
+      "KILL": {
+        "type": "verb",
+        "id": "KILL"
+      },
+      "KNOCK": {
+        "type": "verb",
+        "id": "KNOCK"
+      },
+      "LARGE": {
+        "type": "adj",
+        "id": "LARGE"
+      },
+      "LEATH": {
+        "type": "adj",
+        "id": "LEATH"
+      },
+      "LEAVE": {
+        "type": "verb",
+        "id": "LEAVE"
+      },
+      "LIGHT": {
+        "type": "verb",
+        "id": "LIGHT"
+      },
+      "LINE-": {
+        "type": "adj",
+        "id": "LINE-"
+      },
+      "LKAT": {
+        "type": "verb",
+        "id": "LKAT"
+      },
+      "LKIN": {
+        "type": "verb",
+        "id": "LKIN"
+      },
+      "LKUND": {
+        "type": "verb",
+        "id": "LKUND"
+      },
+      "LOCK": {
+        "type": "verb",
+        "id": "LOCK"
+      },
+      "LOCKE": {
+        "type": "adj",
+        "id": "LOCKE"
+      },
+      "LONG": {
+        "type": "adj",
+        "id": "LONG"
+      },
+      "LOOK": {
+        "type": "verb",
+        "id": "LOOK"
+      },
+      "LOWER": {
+        "type": "adj",
+        "id": "LOWER"
+      },
+      "MAGIC": {
+        "type": "adj",
+        "id": "MAGIC"
+      },
+      "MAHOG": {
+        "type": "adj",
+        "id": "MAHOG"
+      },
+      "MAKE": {
+        "type": "verb",
+        "id": "MAKE"
+      },
+      "MAN-S": {
+        "type": "adj",
+        "id": "MAN-S"
+      },
+      "MANGL": {
+        "type": "adj",
+        "id": "MANGL"
+      },
+      "MARBL": {
+        "type": "adj",
+        "id": "MARBL"
+      },
+      "MECHA": {
+        "type": "adj",
+        "id": "MECHA"
+      },
+      "MELT": {
+        "type": "verb",
+        "id": "MELT"
+      },
+      "METAL": {
+        "type": "adj",
+        "id": "METAL"
+      },
+      "MOBY": {
+        "type": "adj",
+        "id": "MOBY"
+      },
+      "MOVE": {
+        "type": "verb",
+        "id": "MOVE"
+      },
+      "MUMBL": {
+        "type": "verb",
+        "id": "MUMBL"
+      },
+      "MUNG": {
+        "type": "verb",
+        "id": "MUNG"
+      },
+      "NAME": {
+        "type": "verb",
+        "id": "NAME"
+      },
+      "NARRO": {
+        "type": "adj",
+        "id": "NARRO"
+      },
+      "NASTY": {
+        "type": "adj",
+        "id": "NASTY"
+      },
+      "NEAT": {
+        "type": "adj",
+        "id": "NEAT"
+      },
+      "NOOBJ": {
+        "type": "verb",
+        "id": "NOOBJ"
+      },
+      "NORTH": {
+        "type": "adj",
+        "id": "NORTH"
+      },
+      "OAK": {
+        "type": "adj",
+        "id": "OAK"
+      },
+      "OBJEC": {
+        "type": "verb",
+        "id": "OBJEC"
+      },
+      "OBLON": {
+        "type": "adj",
+        "id": "OBLON"
+      },
+      "ODYSS": {
+        "type": "verb",
+        "id": "ODYSS"
+      },
+      "OF": {
+        "type": "prep",
+        "id": "OF"
+      },
+      "OFF": {
+        "type": "prep",
+        "id": "OFF"
+      },
+      "OIL": {
+        "type": "verb",
+        "id": "OIL"
+      },
+      "OLD": {
+        "type": "adj",
+        "id": "OLD"
+      },
+      "ON": {
+        "type": "prep",
+        "id": "ON"
+      },
+      "OOPS": {
+        "type": "verb",
+        "id": "OOPS"
+      },
+      "OPEN": {
+        "type": "verb",
+        "id": "OPEN"
+      },
+      "ORANG": {
+        "type": "adj",
+        "id": "ORANG"
+      },
+      "ORIEN": {
+        "type": "adj",
+        "id": "ORIEN"
+      },
+      "OUT": {
+        "type": "prep",
+        "id": "OUT"
+      },
+      "OUT!": {
+        "type": "verb",
+        "id": "OUT!"
+      },
+      "OVER": {
+        "type": "prep",
+        "id": "OVER"
+      },
+      "PEARL": {
+        "type": "adj",
+        "id": "PEARL"
+      },
+      "PEPPE": {
+        "type": "adj",
+        "id": "PEPPE"
+      },
+      "PINE": {
+        "type": "adj",
+        "id": "PINE"
+      },
+      "PLAIN": {
+        "type": "adj",
+        "id": "PLAIN"
+      },
+      "PLAST": {
+        "type": "adj",
+        "id": "PLAST"
+      },
+      "PLATI": {
+        "type": "adj",
+        "id": "PLATI"
+      },
+      "PLAY": {
+        "type": "verb",
+        "id": "PLAY"
+      },
+      "PLUG": {
+        "type": "verb",
+        "id": "PLUG"
+      },
+      "PLUGH": {
+        "type": "verb",
+        "id": "PLUGH"
+      },
+      "PMPUP": {
+        "type": "verb",
+        "id": "PMPUP"
+      },
+      "POKE": {
+        "type": "verb",
+        "id": "POKE"
+      },
+      "PORON": {
+        "type": "verb",
+        "id": "PORON"
+      },
+      "POUR": {
+        "type": "verb",
+        "id": "POUR"
+      },
+      "PRAY": {
+        "type": "verb",
+        "id": "PRAY"
+      },
+      "PRICE": {
+        "type": "adj",
+        "id": "PRICE"
+      },
+      "PTUND": {
+        "type": "verb",
+        "id": "PTUND"
+      },
+      "PURPL": {
+        "type": "adj",
+        "id": "PURPL"
+      },
+      "PUSH": {
+        "type": "verb",
+        "id": "PUSH"
+      },
+      "PUT": {
+        "type": "verb",
+        "id": "PUT"
+      },
+      "QUIT": {
+        "type": "verb",
+        "id": "QUIT"
+      },
+      "RAISE": {
+        "type": "verb",
+        "id": "RAISE"
+      },
+      "RARE": {
+        "type": "adj",
+        "id": "RARE"
+      },
+      "READ": {
+        "type": "verb",
+        "id": "READ"
+      },
+      "RED": {
+        "type": "adj",
+        "id": "RED"
+      },
+      "REPEN": {
+        "type": "verb",
+        "id": "REPEN"
+      },
+      "RESTA": {
+        "type": "verb",
+        "id": "RESTA"
+      },
+      "RESTO": {
+        "type": "verb",
+        "id": "RESTO"
+      },
+      "RING": {
+        "type": "verb",
+        "id": "RING"
+      },
+      "RNAME": {
+        "type": "verb",
+        "id": "RNAME"
+      },
+      "ROCKY": {
+        "type": "adj",
+        "id": "ROCKY"
+      },
+      "ROOM": {
+        "type": "verb",
+        "id": "ROOM"
+      },
+      "ROUND": {
+        "type": "adj",
+        "id": "ROUND"
+      },
+      "RUB": {
+        "type": "verb",
+        "id": "RUB"
+      },
+      "RUBBE": {
+        "type": "adj",
+        "id": "RUBBE"
+      },
+      "RUSTY": {
+        "type": "adj",
+        "id": "RUSTY"
+      },
+      "SANDY": {
+        "type": "adj",
+        "id": "SANDY"
+      },
+      "SAPPH": {
+        "type": "adj",
+        "id": "SAPPH"
+      },
+      "SAVE": {
+        "type": "verb",
+        "id": "SAVE"
+      },
+      "SCORE": {
+        "type": "verb",
+        "id": "SCORE"
+      },
+      "SCRIP": {
+        "type": "verb",
+        "id": "SCRIP"
+      },
+      "SEAWO": {
+        "type": "adj",
+        "id": "SEAWO"
+      },
+      "SEEIN": {
+        "type": "adj",
+        "id": "SEEIN"
+      },
+      "SEND": {
+        "type": "verb",
+        "id": "SEND"
+      },
+      "SHADY": {
+        "type": "adj",
+        "id": "SHADY"
+      },
+      "SHAKE": {
+        "type": "verb",
+        "id": "SHAKE"
+      },
+      "SHARP": {
+        "type": "adj",
+        "id": "SHARP"
+      },
+      "SHEER": {
+        "type": "adj",
+        "id": "SHEER"
+      },
+      "SHIMM": {
+        "type": "adj",
+        "id": "SHIMM"
+      },
+      "SHINY": {
+        "type": "adj",
+        "id": "SHINY"
+      },
+      "SHORT": {
+        "type": "adj",
+        "id": "SHORT"
+      },
+      "SILVE": {
+        "type": "adj",
+        "id": "SILVE"
+      },
+      "SKIP": {
+        "type": "verb",
+        "id": "SKIP"
+      },
+      "SMALL": {
+        "type": "adj",
+        "id": "SMALL"
+      },
+      "SMELL": {
+        "type": "verb",
+        "id": "SMELL"
+      },
+      "SONG": {
+        "type": "adj",
+        "id": "SONG"
+      },
+      "SOUTH": {
+        "type": "adj",
+        "id": "SOUTH"
+      },
+      "SPIN": {
+        "type": "verb",
+        "id": "SPIN"
+      },
+      "SQUAR": {
+        "type": "adj",
+        "id": "SQUAR"
+      },
+      "SQUEE": {
+        "type": "verb",
+        "id": "SQUEE"
+      },
+      "STAY": {
+        "type": "verb",
+        "id": "STAY"
+      },
+      "STEEL": {
+        "type": "adj",
+        "id": "STEEL"
+      },
+      "STONE": {
+        "type": "adj",
+        "id": "STONE"
+      },
+      "SUN": {
+        "type": "adj",
+        "id": "SUN"
+      },
+      "SUPER": {
+        "type": "verb",
+        "id": "SUPER"
+      },
+      "SUSPI": {
+        "type": "adj",
+        "id": "SUSPI"
+      },
+      "SWIM": {
+        "type": "verb",
+        "id": "SWIM"
+      },
+      "SWING": {
+        "type": "verb",
+        "id": "SWING"
+      },
+      "T": {
+        "type": "adj",
+        "id": "T"
+      },
+      "TAKE": {
+        "type": "verb",
+        "id": "TAKE"
+      },
+      "TAN": {
+        "type": "adj",
+        "id": "TAN"
+      },
+      "TELL": {
+        "type": "verb",
+        "id": "TELL"
+      },
+      "TEMPL": {
+        "type": "verb",
+        "id": "TEMPL"
+      },
+      "THE": {
+        "type": "buzz",
+        "id": "THE"
+      },
+      "THIN": {
+        "type": "adj",
+        "id": "THIN"
+      },
+      "THROU": {
+        "type": "prep",
+        "id": "WITH"
+      },
+      "THROW": {
+        "type": "verb",
+        "id": "THROW"
+      },
+      "TIE": {
+        "type": "verb",
+        "id": "TIE"
+      },
+      "TIEUP": {
+        "type": "verb",
+        "id": "TIEUP"
+      },
+      "TIME": {
+        "type": "verb",
+        "id": "TIME"
+      },
+      "TO": {
+        "type": "prep",
+        "id": "TO"
+      },
+      "TODAY": {
+        "type": "buzz",
+        "id": "TODAY"
+      },
+      "TOOL": {
+        "type": "adj",
+        "id": "TOOL"
+      },
+      "TOUR": {
+        "type": "adj",
+        "id": "TOUR"
+      },
+      "TRAP": {
+        "type": "adj",
+        "id": "TRAP"
+      },
+      "TREAS": {
+        "type": "verb",
+        "id": "TREAS"
+      },
+      "TRIAN": {
+        "type": "adj",
+        "id": "TRIAN"
+      },
+      "TRNOF": {
+        "type": "verb",
+        "id": "TRNOF"
+      },
+      "TRNON": {
+        "type": "verb",
+        "id": "TRNON"
+      },
+      "TRNTO": {
+        "type": "verb",
+        "id": "TRNTO"
+      },
+      "TROPH": {
+        "type": "adj",
+        "id": "TROPH"
+      },
+      "TURN": {
+        "type": "verb",
+        "id": "TURN"
+      },
+      "UNDER": {
+        "type": "prep",
+        "id": "UNDER"
+      },
+      "UNLOC": {
+        "type": "verb",
+        "id": "UNLOC"
+      },
+      "UNRUS": {
+        "type": "adj",
+        "id": "UNRUS"
+      },
+      "UNSCR": {
+        "type": "verb",
+        "id": "UNSCR"
+      },
+      "UNTIE": {
+        "type": "verb",
+        "id": "UNTIE"
+      },
+      "UP": {
+        "type": "prep",
+        "id": "UP"
+      },
+      "USED": {
+        "type": "adj",
+        "id": "USED"
+      },
+      "USELE": {
+        "type": "adj",
+        "id": "USELE"
+      },
+      "USING": {
+        "type": "prep",
+        "id": "WITH"
+      },
+      "UTFRM": {
+        "type": "verb",
+        "id": "UTFRM"
+      },
+      "VAMPI": {
+        "type": "adj",
+        "id": "VAMPI"
+      },
+      "VERBO": {
+        "type": "verb",
+        "id": "VERBO"
+      },
+      "VERSI": {
+        "type": "verb",
+        "id": "VERSI"
+      },
+      "VICIO": {
+        "type": "adj",
+        "id": "VICIO"
+      },
+      "VISCO": {
+        "type": "adj",
+        "id": "VISCO"
+      },
+      "VITRE": {
+        "type": "adj",
+        "id": "VITRE"
+      },
+      "VOLCA": {
+        "type": "adj",
+        "id": "VOLCA"
+      },
+      "WAIT": {
+        "type": "verb",
+        "id": "WAIT"
+      },
+      "WAKE": {
+        "type": "verb",
+        "id": "WAKE"
+      },
+      "WALK": {
+        "type": "verb",
+        "id": "WALK"
+      },
+      "WAVE": {
+        "type": "verb",
+        "id": "WAVE"
+      },
+      "WELCO": {
+        "type": "adj",
+        "id": "WELCO"
+      },
+      "WEST": {
+        "type": "adj",
+        "id": "WEST"
+      },
+      "WESTE": {
+        "type": "adj",
+        "id": "WESTE"
+      },
+      "WHITE": {
+        "type": "adj",
+        "id": "WHITE"
+      },
+      "WICKE": {
+        "type": "adj",
+        "id": "WICKE"
+      },
+      "WIN": {
+        "type": "verb",
+        "id": "WIN"
+      },
+      "WIND": {
+        "type": "verb",
+        "id": "WIND"
+      },
+      "WISH": {
+        "type": "verb",
+        "id": "WISH"
+      },
+      "WITH": {
+        "type": "prep",
+        "id": "WITH"
+      },
+      "WOOD": {
+        "type": "adj",
+        "id": "WOOD"
+      },
+      "WOODE": {
+        "type": "adj",
+        "id": "WOODE"
+      },
+      "WOODS": {
+        "type": "adj",
+        "id": "WOODS"
+      },
+      "YELL": {
+        "type": "verb",
+        "id": "YELL"
+      },
+      "YELLO": {
+        "type": "adj",
+        "id": "YELLO"
+      },
+      "ZORK": {
+        "type": "verb",
+        "id": "ZORK"
+      },
+      "ZORKM": {
+        "type": "adj",
+        "id": "ZORKM"
+      },
+      "ZURIC": {
+        "type": "adj",
+        "id": "ZURIC"
+      }
     },
-    "buzz": [
-      "A",
-      "AN",
-      "AND",
-      "BY",
-      "CHIMN",
-      "HOW",
-      "IS",
-      "THE",
-      "TODAY"
-    ]
+    "objects": {
+      "!!!!!": "!!!!!",
+      "#####": "#####",
+      "*BUN*": "*BUN*",
+      "1": "ONE",
+      "2": "TWO",
+      "3": "THREE",
+      "4": "FOUR",
+      "5": "FIVE",
+      "6": "SIX",
+      "7": "SEVEN",
+      "8": "EIGHT",
+      "ADVER": "ADVER",
+      "AIR": "LUNGS",
+      "AIR-P": "PUMP",
+      "AIRPU": "PUMP",
+      "ALL": "EVERY",
+      "ARROW": "ARROW",
+      "ART": "PAINT",
+      "ATABL": "ATABL",
+      "AVIAT": "AVIAT",
+      "AXE": "AXE",
+      "BAG": "BAGCO",
+      "BAGCO": "BAGCO",
+      "BALL": "SPHER",
+      "BALLO": "BALLO",
+      "BANDI": "THIEF",
+      "BAR": "BAR",
+      "BARRE": "BARRE",
+      "BASKE": "FBASK",
+      "BAT": "BAT",
+      "BAUBL": "BAUBL",
+      "BCANA": "BCANA",
+      "BEACH": "SAND",
+      "BEAM": "RBEAM",
+      "BEGG": "BEGG",
+      "BELL": "BELL",
+      "BIBLE": "BOOK",
+      "BILLS": "BILLS",
+      "BIRD": "BIRD",
+      "BKD": "HEADS",
+      "BLABE": "BLABE",
+      "BLADE": "KNIFE",
+      "BLAMP": "BLAMP",
+      "BLANT": "BLANT",
+      "BLBK": "BLBK",
+      "BLBUT": "BLBUT",
+      "BLESS": "WISH",
+      "BLICE": "BLICE",
+      "BLWAL": "BLWAL",
+      "BOAT": "RBOAT",
+      "BODIE": "BODIE",
+      "BODY": "BODIE",
+      "BOLT": "BOLT",
+      "BONES": "BONES",
+      "BOOK": "BOOK",
+      "BOOKL": "ADVER",
+      "BOTTL": "BOTTL",
+      "BOX": "SAFE",
+      "BRACE": "BRACE",
+      "BRBUT": "BRBUT",
+      "BRICK": "BRICK",
+      "BROCH": "BROCH",
+      "BROPE": "BROPE",
+      "BUBBL": "BUBBL",
+      "BUCKE": "BUCKE",
+      "BUNCH": "COKES",
+      "BUOY": "BUOY",
+      "BUT": "EXCEP",
+      "BUTTO": "BUTTO",
+      "C3PO": "ROBOT",
+      "CAGE": "CAGE",
+      "CAKE": "ECAKE",
+      "CANAR": "GCANA",
+      "CANDL": "CANDL",
+      "CANVA": "PAINT",
+      "CARD": "CARD",
+      "CARPE": "RUG",
+      "CASE": "LCASE",
+      "CASKE": "COFFI",
+      "CBAG": "CBAG",
+      "CCLIF": "CCLIF",
+      "CDOOR": "CDOOR",
+      "CHALI": "CHALI",
+      "CHANN": "CHANN",
+      "CHEST": "TRUNK",
+      "CHUTE": "SLIDE",
+      "CLIFF": "CCLIF",
+      "CLOVE": "GARLI",
+      "COAL": "COAL",
+      "COFFI": "COFFI",
+      "COIL": "ROPE",
+      "COIN": "COIN",
+      "COINS": "BAGCO",
+      "COKES": "COKES",
+      "COMPA": "ROSE",
+      "CONTA": "BOTTL",
+      "CORPS": "CORPS",
+      "CPANL": "CPANL",
+      "CPDOR": "CPDOR",
+      "CPDR2": "CPDR2",
+      "CPEWL": "CPEWL",
+      "CPLAD": "CPLAD",
+      "CPNWL": "CPNWL",
+      "CPSLT": "CPSLT",
+      "CPSWL": "CPSWL",
+      "CPWWL": "CPWWL",
+      "CRACK": "PCRAK",
+      "CRAP": "GUANO",
+      "CRETI": "#####",
+      "CRIMI": "THIEF",
+      "CROOK": "THIEF",
+      "CROWN": "CROWN",
+      "CRYPT": "TOMB",
+      "CUBE": "VAULT",
+      "CUP": "CHALI",
+      "CURTA": "SCOL",
+      "CYCLO": "CYCLO",
+      "DAM": "DAM",
+      "DBALL": "DBALL",
+      "DBOAT": "DBOAT",
+      "DBUTT": "DBUTT",
+      "DIAL": "DIAL",
+      "DIAMO": "DIAMO",
+      "DINNE": "FOOD",
+      "DOOR": "DOOR",
+      "DRIP": "LEAK",
+      "DRYER": "MACHI",
+      "DSTMP": "DSTMP",
+      "DUMBW": "FBASK",
+      "DUNGE": "MASTE",
+      "EARTH": "GROUN",
+      "ECAKE": "ECAKE",
+      "EGG": "EGG",
+      "EIGHT": "EIGHT",
+      "EMERA": "EMERA",
+      "ENGRA": "ENGRA",
+      "ETCH1": "ETCH1",
+      "ETCH2": "ETCH2",
+      "ETCHI": "ETCH2",
+      "EVERY": "EVERY",
+      "EXCEP": "EXCEP",
+      "FBASK": "FBASK",
+      "FCD": "DAM",
+      "FDOOR": "FDOOR",
+      "FIEND": "GHOST",
+      "FIGUR": "JADE",
+      "FINEP": "LABEL",
+      "FIVE": "FIVE",
+      "FLASK": "FLASK",
+      "FLINT": "MATCH",
+      "FLYER": "AVIAT",
+      "FOOD": "FOOD",
+      "FORK": "TRIDE",
+      "FOUR": "FOUR",
+      "FTREE": "FTREE",
+      "FUSE": "FUSE",
+      "GARLI": "GARLI",
+      "GATE": "GATES",
+      "GATES": "GATES",
+      "GBROC": "GBROC",
+      "GCANA": "GCANA",
+      "GCARD": "GCARD",
+      "GENT": "THIEF",
+      "GENTL": "THIEF",
+      "GHOST": "GHOST",
+      "GLACI": "ICE",
+      "GLAMD": "SWORD",
+      "GLUE": "PUTTY",
+      "GNOME": "GNOME",
+      "GOBLE": "CHALI",
+      "GOLD": "POT",
+      "GOODB": "BOOK",
+      "GOOP": "POOL",
+      "GRAIL": "GRAIL",
+      "GRATE": "GRATE",
+      "GRATI": "GRATE",
+      "GRAVE": "TOMB",
+      "GRBK": "GRBK",
+      "GRIP": "SPOLE",
+      "GROUN": "GROUN",
+      "GRUE": "GRUE",
+      "GUANO": "GUANO",
+      "GUARD": "GUARD",
+      "GUIDE": "GUIDE",
+      "GUNK": "GUNK",
+      "GWALL": "GWALL",
+      "GWATE": "GWATE",
+      "H2O": "GWATE",
+      "HAND": "HANDS",
+      "HANDG": "SPOLE",
+      "HANDS": "HANDS",
+      "HBELL": "HBELL",
+      "HEAD": "HPOLE",
+      "HEADS": "HEADS",
+      "HEAP": "COAL",
+      "HEMP": "ROPE",
+      "HIM": "IT",
+      "HOLE": "SSLOT",
+      "HOOK": "HOOK2",
+      "HOOK1": "HOOK1",
+      "HOOK2": "HOOK2",
+      "HOUSE": "HOUSE",
+      "HPOLE": "HPOLE",
+      "HUNK": "GUANO",
+      "IBOAT": "IBOAT",
+      "ICE": "ICE",
+      "ICING": "BLICE",
+      "IMPLE": "HEADS",
+      "INDIV": "THIEF",
+      "INSCR": "PRAYE",
+      "IRBOX": "IRBOX",
+      "ISSUE": "PAPER",
+      "IT": "IT",
+      "IVORY": "TORCH",
+      "JADE": "JADE",
+      "JEWEL": "BRACE",
+      "KEEPE": "MASTE",
+      "KEY": "KEYS",
+      "KEYHO": "PKH1",
+      "KEYS": "KEYS",
+      "KNIFE": "KNIFE",
+      "LABEL": "LABEL",
+      "LADDE": "CPLAD",
+      "LAMP": "LAMP",
+      "LANTE": "BLAMP",
+      "LCASE": "LCASE",
+      "LDOOR": "LDOOR",
+      "LEAF": "LEAVE",
+      "LEAFL": "ADVER",
+      "LEAK": "LEAK",
+      "LEAVE": "LEAVE",
+      "LEDGE": "CCLIF",
+      "LETTE": "VAULT",
+      "LID": "MACHI",
+      "LIGHT": "LAMP",
+      "LIQUI": "GWATE",
+      "LIST": "LISTS",
+      "LISTI": "LISTS",
+      "LISTS": "LISTS",
+      "LOSER": "HEADS",
+      "LPOLE": "LPOLE",
+      "LUNCH": "FOOD",
+      "LUNGS": "LUNGS",
+      "MACHI": "MACHI",
+      "MAGAZ": "PAPER",
+      "MAIL": "GBROC",
+      "MAILB": "MAILB",
+      "MAN": "THIEF",
+      "MARC": "HEADS",
+      "MASS": "ICE",
+      "MASTE": "MASTE",
+      "MAT": "MAT",
+      "MATCH": "MATCH",
+      "MATER": "PUTTY",
+      "MDOOR": "MDOOR",
+      "ME": "#####",
+      "MIRRO": "MIRRO",
+      "MONST": "CYCLO",
+      "MSWIT": "MSWIT",
+      "MYSEL": "#####",
+      "NECKL": "PEARL",
+      "NEST": "NEST",
+      "NEWS": "PAPER",
+      "NEWSP": "PAPER",
+      "NOTE": "CARD",
+      "NUT": "BOLT",
+      "OAKND": "OAKND",
+      "ODOOR": "ODOOR",
+      "ONE": "ONE",
+      "ONE-E": "CYCLO",
+      "ORCRI": "SWORD",
+      "ORICE": "ORICE",
+      "OTIMB": "OTIMB",
+      "OUTPU": "LISTS",
+      "PAINT": "PAINT",
+      "PAIR": "CANDL",
+      "PAL3": "PAL3",
+      "PALAN": "PALAN",
+      "PAMPH": "ADVER",
+      "PANEL": "PANEL",
+      "PAPER": "PAPER",
+      "PCRAK": "PCRAK",
+      "PDL": "HEADS",
+      "PDOOR": "PDOOR",
+      "PDP10": "MACHI",
+      "PEARL": "PEARL",
+      "PICTU": "PAINT",
+      "PIECE": "SROPE",
+      "PILE": "OTIMB",
+      "PINND": "PINND",
+      "PKEY": "PKEY",
+      "PKH1": "PKH1",
+      "PKH2": "PKH2",
+      "PLAST": "DBOAT",
+      "PLATI": "BAR",
+      "PLEAK": "PLEAK",
+      "PLID1": "PLID1",
+      "PLID2": "PLID2",
+      "POINT": "ARROW",
+      "POLE": "LPOLE",
+      "POLES": "HEADS",
+      "POOL": "POOL",
+      "PORTR": "PORTR",
+      "POSSE": "POSSE",
+      "POST": "LPOLE",
+      "POSTS": "POSTS",
+      "POT": "POT",
+      "PRAYE": "PRAYE",
+      "PRINT": "LISTS",
+      "PTABL": "PTABL",
+      "PUBK": "PUBK",
+      "PUMP": "PUMP",
+      "PUTTY": "PUTTY",
+      "PWIND": "PWIND",
+      "QDOOR": "QDOOR",
+      "QUANT": "GWATE",
+      "R2D2": "ROBOT",
+      "RAIL": "RAILI",
+      "RAILI": "RAILI",
+      "RAINB": "RAINB",
+      "RBEAM": "RBEAM",
+      "RBOAT": "RBOAT",
+      "RBTLB": "RBTLB",
+      "RBUTT": "RBUTT",
+      "RCAGE": "RCAGE",
+      "RDICE": "RDICE",
+      "RDWAL": "RDWAL",
+      "RECEP": "RECEP",
+      "REFL1": "REFL1",
+      "REFL2": "REFL2",
+      "REPOR": "PAPER",
+      "RKNIF": "RKNIF",
+      "RNBUT": "RNBUT",
+      "ROBBE": "THIEF",
+      "ROBBY": "ROBOT",
+      "ROBOT": "ROBOT",
+      "ROCK": "STATU",
+      "ROPE": "ROPE",
+      "ROSE": "ROSE",
+      "RSWIT": "RSWIT",
+      "RUBY": "RUBY",
+      "RUG": "RUG",
+      "SACK": "SBAG",
+      "SAFE": "SAFE",
+      "SAFFR": "SAFFR",
+      "SAILO": "SAILO",
+      "SAND": "SAND",
+      "SANDW": "FOOD",
+      "SAPPH": "BRACE",
+      "SBAG": "SBAG",
+      "SCOL": "SCOL",
+      "SCREW": "SCREW",
+      "SCULP": "STATU",
+      "SDOOR": "SDOOR",
+      "SELF": "#####",
+      "SET": "KEYS",
+      "SEVEN": "SEVEN",
+      "SEWAG": "POOL",
+      "SHIT": "GUANO",
+      "SHOVE": "SHOVE",
+      "SILVE": "CHALI",
+      "SIX": "SIX",
+      "SKELE": "BONES",
+      "SLAG": "GUNK",
+      "SLIDE": "SLIDE",
+      "SLIT": "CPSLT",
+      "SLOT": "SSLOT",
+      "SONGB": "BIRD",
+      "SPHER": "SPHER",
+      "SPICE": "SAFFR",
+      "SPIRI": "GHOST",
+      "SPOLE": "SPOLE",
+      "SQBUT": "SQBUT",
+      "SROPE": "SROPE",
+      "SSLOT": "SSLOT",
+      "STACK": "LISTS",
+      "STAMP": "STAMP",
+      "STATU": "STATU",
+      "STICK": "STICK",
+      "STILL": "STILL",
+      "STONE": "SPHER",
+      "STOVE": "STOVE",
+      "STRAD": "STRAD",
+      "STRUC": "MIRRO",
+      "SUNDI": "DIAL",
+      "SWITC": "YBUTT",
+      "SWORD": "SWORD",
+      "T-BAR": "TBAR",
+      "TAA": "HEADS",
+      "TABLE": "ATABL",
+      "TBAR": "TBAR",
+      "TBASK": "TBASK",
+      "TCASE": "TCASE",
+      "TCHST": "TCHST",
+      "TEETH": "TEETH",
+      "THAT": "IT",
+      "THIEF": "THIEF",
+      "THIS": "IT",
+      "THREE": "THREE",
+      "TIMBE": "OTIMB",
+      "TIN": "SAFFR",
+      "TOMB": "TOMB",
+      "TOOTH": "TUBE",
+      "TORCH": "TORCH",
+      "TRAP-": "DOOR",
+      "TRAPD": "DOOR",
+      "TRBUT": "TRBUT",
+      "TREAS": "VALUA",
+      "TREE": "TREE",
+      "TRIDE": "TRIDE",
+      "TROLL": "TROLL",
+      "TRUNK": "TRUNK",
+      "TTREE": "TTREE",
+      "TUBE": "TUBE",
+      "TWO": "TWO",
+      "VALUA": "VALUA",
+      "VAMPI": "BAT",
+      "VAULT": "VAULT",
+      "VIOLI": "STRAD",
+      "WALL": "WALL",
+      "WALLS": "WALL",
+      "WARNI": "WARNI",
+      "WATER": "WATER",
+      "WCLIF": "WCLIF",
+      "WDBAR": "WDBAR",
+      "WDOOR": "WDOOR",
+      "WEAST": "WEAST",
+      "WELL": "WELL",
+      "WHBK": "WHBK",
+      "WHWAL": "WHWAL",
+      "WINDO": "WINDO",
+      "WIRE": "BROPE",
+      "WISH": "WISH",
+      "WNORT": "WNORT",
+      "WORK": "PAINT",
+      "WRENC": "WRENC",
+      "WSOUT": "WSOUT",
+      "WWEST": "WWEST",
+      "YBUTT": "YBUTT",
+      "YLWAL": "YLWAL",
+      "ZGNOM": "ZGNOM",
+      "ZORKM": "COIN"
+    },
+    "syntax": {
+      "1ST?": [
+        {
+          "verb": "1ST?",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "ANSWE": [
+        {
+          "verb": "ANSWE",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "ATTAC": [
+        {
+          "verb": "ATTAC",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "VILLAIN"
+            ],
+            "hand": false,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": [
+              "WEAPONBIT"
+            ],
+            "hand": true,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": true
+          }
+        }
+      ],
+      "BACK": [
+        {
+          "verb": "BACK",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "BLAST": [
+        {
+          "verb": "BLAST",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "BLOW": [
+        {
+          "verb": "INFLA",
+          "driver": true,
+          "flip": false,
+          "direct": {
+            "prep": "UP",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": [
+              "TOOLBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "BLAST",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "UP",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "BLOIN",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "IN",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "BOARD": [
+        {
+          "verb": "BOARD",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "VEHBIT"
+            ],
+            "hand": false,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "BRIEF": [
+        {
+          "verb": "BRIEF",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "BRUSH": [
+        {
+          "verb": "BRUSH",
+          "driver": true,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "BRUSH",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "BUG": [
+        {
+          "verb": "BUG",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "BURN": [
+        {
+          "verb": "BURN",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "BURNBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": [
+              "FLAMEBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": false,
+            "try": false,
+            "have": true
+          }
+        }
+      ],
+      "C-INT": [
+        {
+          "verb": "C-INT",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "CHOMP": [
+        {
+          "verb": "CHOMP",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "CLIMB": [
+        {
+          "verb": "CLUP",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "UP",
+            "bits": null,
+            "fwim": [
+              "CLIMBBIT"
+            ],
+            "hand": false,
+            "room": true,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "CLDN",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "DOWN",
+            "bits": null,
+            "fwim": [
+              "CLIMBBIT"
+            ],
+            "hand": false,
+            "room": true,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "CLUDG",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "CLIMBBIT"
+            ],
+            "hand": false,
+            "room": true,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "CLOSE": [
+        {
+          "verb": "CLOSE",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "DOORBIT",
+              "CONTBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "COUNT": [
+        {
+          "verb": "COUNT",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "CURSE": [
+        {
+          "verb": "CURSE",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "DEAD!": [
+        {
+          "verb": "DEAD!",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "DEFLA": [
+        {
+          "verb": "DEFLA",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "DESTR": [
+        {
+          "verb": "MUNG",
+          "driver": true,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "MUNG",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": false,
+            "reach": false,
+            "try": true,
+            "have": true
+          }
+        }
+      ],
+      "DIAGN": [
+        {
+          "verb": "DIAGN",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "DIG": [
+        {
+          "verb": "DIG",
+          "driver": true,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "DIGBIT"
+            ],
+            "hand": false,
+            "room": true,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": [
+              "TOOLBIT"
+            ],
+            "hand": true,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": true
+          }
+        },
+        {
+          "verb": "DIG",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "IN",
+            "bits": null,
+            "fwim": [
+              "DIGBIT"
+            ],
+            "hand": false,
+            "room": true,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": [
+              "TOOLBIT"
+            ],
+            "hand": true,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": true
+          }
+        }
+      ],
+      "DISEM": [
+        {
+          "verb": "DISEM",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "VEHBIT"
+            ],
+            "hand": false,
+            "room": true,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "DOC": [
+        {
+          "verb": "DOC",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "DRINK": [
+        {
+          "verb": "DRINK",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "DRINKBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "DROP": [
+        {
+          "verb": "DROP",
+          "driver": true,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": false,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "PUT",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": false,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "DOWN",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "PUT",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": false,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "IN",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "EAT": [
+        {
+          "verb": "EAT",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "FOODBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": true,
+            "have": true
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "ENTER": [
+        {
+          "verb": "ENTER",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "GTHRO",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "EXAMI": [
+        {
+          "verb": "EXAMI",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "EXORC": [
+        {
+          "verb": "EXORC",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "EXTIN": [
+        {
+          "verb": "TRNOF",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "LIGHTBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": true,
+            "have": true
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "FEATU": [
+        {
+          "verb": "FEATU",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "FGHT?": [
+        {
+          "verb": "FGHT?",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "FILL": [
+        {
+          "verb": "FILL",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "CONTBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "FILL",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "CONTBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "FIND": [
+        {
+          "verb": "FIND",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "FOLLO": [
+        {
+          "verb": "FOLLO",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "FOLLO",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "FOO": [
+        {
+          "verb": "FOO",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "FROBO": [
+        {
+          "verb": "FROBO",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "GERON": [
+        {
+          "verb": "GERON",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "GIVE": [
+        {
+          "verb": "GIVE",
+          "driver": true,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "TO",
+            "bits": null,
+            "fwim": [
+              "VICBIT"
+            ],
+            "hand": false,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "GIVE",
+          "driver": false,
+          "flip": true,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "VICBIT"
+            ],
+            "hand": false,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "GO-IN": [
+        {
+          "verb": "GO-IN",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "GTHRO": [
+        {
+          "verb": "GTHRO",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "HACK?": [
+        {
+          "verb": "HACK?",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "HELLO": [
+        {
+          "verb": "HELLO",
+          "driver": true,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "HELLO",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "HELP": [
+        {
+          "verb": "HELP",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "IN!": [
+        {
+          "verb": "IN!",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "INCAN": [
+        {
+          "verb": "INCAN",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "INFLA": [
+        {
+          "verb": "INFLA",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": [
+              "TOOLBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "INFO": [
+        {
+          "verb": "INFO",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "INVEN": [
+        {
+          "verb": "INVEN",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "JUMP": [
+        {
+          "verb": "JUMP",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "JUMP",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "OVER",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "KICK": [
+        {
+          "verb": "KICK",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "KILL": [
+        {
+          "verb": "KILL",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "VILLAIN"
+            ],
+            "hand": false,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": [
+              "WEAPONBIT"
+            ],
+            "hand": true,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": true
+          }
+        }
+      ],
+      "KNOCK": [
+        {
+          "verb": "KNOCK",
+          "driver": true,
+          "flip": false,
+          "direct": {
+            "prep": "AT",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "KNOCK",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "ON",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "ATTAC",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "DOWN",
+            "bits": [
+              "VICBIT"
+            ],
+            "fwim": [
+              "VICBIT"
+            ],
+            "hand": false,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "LEAVE": [
+        {
+          "verb": "LEAVE",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "DROP",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "LIGHT": [
+        {
+          "verb": "LIGHT",
+          "driver": true,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "LIGHTBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": true,
+            "have": true
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "BURN",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "LIGHTBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": [
+              "FLAMEBIT"
+            ],
+            "hand": true,
+            "room": false,
+            "reach": false,
+            "try": true,
+            "have": true
+          }
+        }
+      ],
+      "LOCK": [
+        {
+          "verb": "LOCK",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": false,
+            "room": true,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": [
+              "TOOLBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": false,
+            "try": true,
+            "have": true
+          }
+        }
+      ],
+      "LOOK": [
+        {
+          "verb": "LOOK",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "LKAT",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "AT",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "LKIN",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "LKUND",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "UNDER",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "LKIN",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "IN",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "READ",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "AT",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "READ",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "AT",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "LOWER": [
+        {
+          "verb": "LOWER",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "LUBRI": [
+        {
+          "verb": "OIL",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": false,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "MAKE": [
+        {
+          "verb": "MAKE",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "MELT": [
+        {
+          "verb": "MELT",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": [
+              "FLAMEBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "MOVE": [
+        {
+          "verb": "MOVE",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": false,
+            "room": true,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "MUMBL": [
+        {
+          "verb": "MUMBL",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "NAME": [
+        {
+          "verb": "NAME",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "NOOBJ": [
+        {
+          "verb": "NOOBJ",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "OBJEC": [
+        {
+          "verb": "OBJEC",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "ODYSS": [
+        {
+          "verb": "ODYSS",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "OOPS": [
+        {
+          "verb": "OOPS",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "OPEN": [
+        {
+          "verb": "OPEN",
+          "driver": true,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "DOORBIT",
+              "CONTBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "OPEN",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "DOORBIT",
+              "CONTBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": [
+              "WEAPONBIT",
+              "TOOLBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": false,
+            "try": false,
+            "have": true
+          }
+        }
+      ],
+      "OUT!": [
+        {
+          "verb": "OUT!",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "PICK": [
+        {
+          "verb": "TAKE",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "UP",
+            "bits": null,
+            "fwim": [
+              "TAKEBIT",
+              "TRYTAKEBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "PLAY": [
+        {
+          "verb": "PLAY",
+          "driver": true,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "PLAY",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": [
+              "TOOLBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": true,
+            "have": true
+          }
+        }
+      ],
+      "PLUG": [
+        {
+          "verb": "PLUG",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "PLUGH": [
+        {
+          "verb": "PLUGH",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "POKE": [
+        {
+          "verb": "POKE",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "VILLAIN"
+            ],
+            "hand": false,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": [
+              "WEAPONBIT"
+            ],
+            "hand": true,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": true
+          }
+        }
+      ],
+      "POUR": [
+        {
+          "verb": "POUR",
+          "driver": true,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": false,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "POUR",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": false,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "IN",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "PORON",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": false,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "ON",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "PRAY": [
+        {
+          "verb": "PRAY",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "PULL": [
+        {
+          "verb": "MOVE",
+          "driver": true,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": false,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "MOVE",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "ON",
+            "bits": null,
+            "fwim": null,
+            "hand": false,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "PUMP": [
+        {
+          "verb": "PMPUP",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "UP",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "PUSH": [
+        {
+          "verb": "PUSH",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "PUSH",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "ON",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "PTUND",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "UNDER",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "PUT": [
+        {
+          "verb": "PUT",
+          "driver": true,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "IN",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "DROP",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "DOWN",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "PTUND",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "UNDER",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "QUIT": [
+        {
+          "verb": "QUIT",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "RAISE": [
+        {
+          "verb": "RAISE",
+          "driver": true,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "RAISE",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "UP",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "READ": [
+        {
+          "verb": "READ",
+          "driver": true,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "READBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": true,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "READ",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "READBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": true,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "READ",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "READBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": true,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "REPEN": [
+        {
+          "verb": "REPEN",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "RESTA": [
+        {
+          "verb": "RESTA",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "RESTO": [
+        {
+          "verb": "RESTO",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "RING": [
+        {
+          "verb": "RING",
+          "driver": true,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "RING",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "RNAME": [
+        {
+          "verb": "RNAME",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "ROOM": [
+        {
+          "verb": "ROOM",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "RUB": [
+        {
+          "verb": "RUB",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "SAVE": [
+        {
+          "verb": "SAVE",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "SCORE": [
+        {
+          "verb": "SCORE",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "SCRIP": [
+        {
+          "verb": "SCRIP",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "SEND": [
+        {
+          "verb": "SEND",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "FOR",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "SHAKE": [
+        {
+          "verb": "SHAKE",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "SKIP": [
+        {
+          "verb": "SKIP",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "SLIDE": [
+        {
+          "verb": "PTUND",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "UNDER",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "SMELL": [
+        {
+          "verb": "SMELL",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "SPIN": [
+        {
+          "verb": "SPIN",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "SQUEE": [
+        {
+          "verb": "SQUEE",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "STAY": [
+        {
+          "verb": "STAY",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "STRIK": [
+        {
+          "verb": "ATTAC",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [
+              "VICBIT"
+            ],
+            "fwim": [
+              "VICBIT"
+            ],
+            "hand": false,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": [
+              "WEAPONBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": false,
+            "try": false,
+            "have": true
+          }
+        },
+        {
+          "verb": "ATTAC",
+          "driver": true,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [
+              "VICBIT"
+            ],
+            "fwim": [
+              "VICBIT"
+            ],
+            "hand": false,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "LIGHT",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": true,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "SUPER": [
+        {
+          "verb": "SUPER",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "SWIM": [
+        {
+          "verb": "SWIM",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "SWING": [
+        {
+          "verb": "SWING",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "WEAPONBIT"
+            ],
+            "hand": true,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": true
+          },
+          "indirect": {
+            "prep": "AT",
+            "bits": null,
+            "fwim": [
+              "VILLAIN"
+            ],
+            "hand": false,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "TAKE": [
+        {
+          "verb": "TAKE",
+          "driver": true,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "TRYTAKEBIT",
+              "TAKEBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "BOARD",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "IN",
+            "bits": null,
+            "fwim": [
+              "VEHBIT"
+            ],
+            "hand": false,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "DISEM",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "OUT",
+            "bits": null,
+            "fwim": [
+              "VEHBIT"
+            ],
+            "hand": false,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "TAKE",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "TAKEBIT",
+              "TRYTAKEBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "OUT",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "TAKE",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "TAKEBIT",
+              "TRYTAKEBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "FROM",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "TELL": [
+        {
+          "verb": "TELL",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "ACTORBIT"
+            ],
+            "hand": false,
+            "room": true,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "TEMPL": [
+        {
+          "verb": "TEMPL",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "THROW": [
+        {
+          "verb": "THROW",
+          "driver": true,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": true
+          },
+          "indirect": {
+            "prep": "AT",
+            "bits": null,
+            "fwim": [
+              "VICBIT"
+            ],
+            "hand": false,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "THROW",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": true
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": [
+              "VICBIT"
+            ],
+            "hand": false,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "PUT",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": true
+          },
+          "indirect": {
+            "prep": "IN",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "TIE": [
+        {
+          "verb": "TIE",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "TO",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "TIEUP",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "UP",
+            "bits": null,
+            "fwim": [
+              "VICBIT"
+            ],
+            "hand": false,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": [
+              "TOOLBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": true
+          }
+        }
+      ],
+      "TIME": [
+        {
+          "verb": "TIME",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "TREAS": [
+        {
+          "verb": "TREAS",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "TURN": [
+        {
+          "verb": "TURN",
+          "driver": true,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "TURNBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": [
+              "TOOLBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": false,
+            "try": false,
+            "have": true
+          }
+        },
+        {
+          "verb": "TRNON",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "ON",
+            "bits": null,
+            "fwim": [
+              "LIGHTBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": true,
+            "have": true
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "TRNOF",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "OFF",
+            "bits": null,
+            "fwim": [
+              "LIGHTBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": true,
+            "have": true
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "TRNTO",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "TURNBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "TO",
+            "bits": null,
+            "fwim": null,
+            "hand": false,
+            "room": true,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "UNLOC": [
+        {
+          "verb": "UNLOC",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": false,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": [
+              "TOOLBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": false,
+            "try": true,
+            "have": true
+          }
+        }
+      ],
+      "UNSCR": [
+        {
+          "verb": "UNSCR",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "UNTIE": [
+        {
+          "verb": "UNTIE",
+          "driver": true,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "TIEBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "UTFRM",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "TIEBIT"
+            ],
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": "FROM",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "VERBO": [
+        {
+          "verb": "VERBO",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "VERSI": [
+        {
+          "verb": "VERSI",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "WAIT": [
+        {
+          "verb": "WAIT",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "WAKE": [
+        {
+          "verb": "WAKE",
+          "driver": true,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": [
+              "VICBIT"
+            ],
+            "hand": false,
+            "room": true,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "WAKE",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "UP",
+            "bits": null,
+            "fwim": [
+              "VICBIT"
+            ],
+            "hand": false,
+            "room": true,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "WALK": [
+        {
+          "verb": "WALK",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "GTHRO",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "IN",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "GTHRO",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "WITH",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "WAVE": [
+        {
+          "verb": "WAVE",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "WIN": [
+        {
+          "verb": "WIN",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "WIND": [
+        {
+          "verb": "WIND",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        },
+        {
+          "verb": "WIND",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": "UP",
+            "bits": null,
+            "fwim": null,
+            "hand": true,
+            "room": true,
+            "reach": true,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "WISH": [
+        {
+          "verb": "WISH",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "YELL": [
+        {
+          "verb": "YELL",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ],
+      "ZORK": [
+        {
+          "verb": "ZORK",
+          "driver": false,
+          "flip": false,
+          "direct": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          },
+          "indirect": {
+            "prep": null,
+            "bits": [],
+            "fwim": [],
+            "hand": false,
+            "room": false,
+            "reach": false,
+            "try": false,
+            "have": false
+          }
+        }
+      ]
+    },
+    "verb_routines": {
+      "1ST?": "TIME",
+      "ANSWE": "ANSWER",
+      "ATTAC": "ATTACKER",
+      "BACK": "BACKER",
+      "BLAST": "BLAST",
+      "BLOIN": "BREATHE",
+      "BOARD": "BOARD",
+      "BRIEF": "BRIEF",
+      "BRUSH": "BRUSH",
+      "BUG": "BUGGER",
+      "BURN": "BURNER",
+      "C-INT": "TIME",
+      "CHOMP": "CHOMP",
+      "CLDN": "CLIMB-DOWN",
+      "CLOSE": "CLOSER",
+      "CLUDG": "CLIMB-FOO",
+      "CLUP": "CLIMB-UP",
+      "COUNT": "COUNT",
+      "CURSE": "CURSES",
+      "DEAD!": "TIME",
+      "DEFLA": "DEFLATER",
+      "DIAGN": "DIAGNOSE",
+      "DIG": "DIGGER",
+      "DISEM": "UNBOARD",
+      "DOC": "DOC",
+      "DRINK": "EAT",
+      "DROP": "DROPPER",
+      "EAT": "EAT",
+      "ENTER": "ENTER",
+      "EXAMI": "ROOM-INFO",
+      "EXORC": "EXORCISE",
+      "FEATU": "FEECH",
+      "FGHT?": "TIME",
+      "FILL": "FILL",
+      "FIND": "FIND",
+      "FOLLO": "FOLLOW",
+      "FOO": "JARGON",
+      "FROBO": "FROBOZZ",
+      "GERON": "GERONIMO",
+      "GIVE": "DROPPER",
+      "GO-IN": "TIME",
+      "GTHRO": "THROUGH",
+      "HACK?": "TIME",
+      "HELLO": "HELLO",
+      "HELP": "HELP",
+      "IN!": "TIME",
+      "INCAN": "INCANT",
+      "INFLA": "INFLATER",
+      "INFO": "INFO",
+      "INVEN": "INVENT",
+      "JUMP": "LEAPER",
+      "KICK": "KICKER",
+      "KILL": "KILLER",
+      "KNOCK": "KNOCK",
+      "LEAVE": "LEAVE",
+      "LIGHT": "LAMP-ON",
+      "LKAT": "ROOM-DESC",
+      "LKIN": "LOOK-INSIDE",
+      "LKUND": "LOOK-UNDER",
+      "LOCK": "LOCKER",
+      "LOOK": "ROOM-DESC",
+      "LOWER": "R/L",
+      "MAKE": "MAKER",
+      "MELT": "MELTER",
+      "MOVE": "MOVE",
+      "MUMBL": "MUMBLER",
+      "MUNG": "MUNGER",
+      "NAME": "SRNAME",
+      "NOOBJ": "NO-OBJ-HACK",
+      "OBJEC": "ROOM-OBJ",
+      "ODYSS": "SINBAD",
+      "OIL": "OIL",
+      "OOPS": "OOPS",
+      "OPEN": "OPENER",
+      "OUT!": "TIME",
+      "PLAY": "PLAY",
+      "PLUG": "PLUGGER",
+      "PLUGH": "ADVENT",
+      "PMPUP": "PUMPER",
+      "POKE": "MUNGER",
+      "PORON": "POUR-ON",
+      "POUR": "DROPPER",
+      "PRAY": "PRAYER",
+      "PTUND": "PUT-UNDER",
+      "PUSH": "PUSHER",
+      "PUT": "PUTTER",
+      "QUIT": "FINISH",
+      "RAISE": "R/L",
+      "READ": "READER",
+      "REPEN": "REPENT",
+      "RESTA": "RESTART",
+      "RESTO": "DO-RESTORE",
+      "RING": "RING",
+      "RNAME": "ROOM-NAME",
+      "ROOM": "ROOM-ROOM",
+      "RUB": "RUBBER",
+      "SAVE": "DO-SAVE",
+      "SCORE": "SCORE",
+      "SCRIP": "DO-SCRIPT",
+      "SEND": "SENDER",
+      "SHAKE": "SHAKER",
+      "SKIP": "SKIPPER",
+      "SMELL": "SMELLER",
+      "SPIN": "TURNTO",
+      "SQUEE": "SQUEEZER",
+      "STAY": "STAY",
+      "SUPER": "SUPER-BRIEF",
+      "SWIM": "SWIMMER",
+      "SWING": "SWINGER",
+      "TAKE": "TAKE",
+      "TELL": "COMMAND",
+      "TEMPL": "TREAS",
+      "THROW": "DROPPER",
+      "TIE": "TIE",
+      "TIEUP": "TIE-UP",
+      "TIME": "PLAY-TIME",
+      "TREAS": "TREAS",
+      "TRNOF": "LAMP-OFF",
+      "TRNON": "LAMP-ON",
+      "TRNTO": "TURNTO",
+      "TURN": "TURNER",
+      "UNLOC": "UNLOCKER",
+      "UNSCR": "DO-UNSCRIPT",
+      "UNTIE": "UNTIE",
+      "UTFRM": "UNTIE-FROM",
+      "VERBO": "VERBOSE",
+      "VERSI": "VERSION",
+      "WAIT": "WAIT",
+      "WAKE": "ALARM",
+      "WALK": "WALK",
+      "WAVE": "WAVER",
+      "WIN": "WIN",
+      "WIND": "WIND",
+      "WISH": "WISHER",
+      "YELL": "YELL",
+      "ZORK": "ZORK"
+    }
   }
 }

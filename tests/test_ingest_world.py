@@ -48,8 +48,11 @@ def test_vocabulary_maps_synonyms_to_canonical_words() -> None:
         "NORTH": "NORTH",
         "OUT": "EXIT",
     }
-    assert vocab["prepositions"] == {"IN": "IN", "USING": "WITH", "WITH": "WITH"}
-    assert vocab["buzz"] == ["A", "THE"]
+    words = vocab["words"]
+    assert words["IN"] == {"type": "prep", "id": "IN"}
+    assert words["USING"] == {"type": "prep", "id": "WITH"}  # a synonym is the same preposition
+    assert words["THE"] == {"type": "buzz", "id": "THE"}
+    assert words["TAKE"] == {"type": "verb", "id": "TAKE"}  # the verb id the syntax names
 
 
 def test_exits_are_keyed_by_canonical_direction_first_entry_wins() -> None:
@@ -99,6 +102,7 @@ def test_real_world_initial_state() -> None:
     assert world["globals"]["MAGIC-FLAG"] is False and world["globals"]["EGYPT-FLAG"] is True
     assert world["vocabulary"]["verbs"]["L"] == "LOOK"
     assert world["vocabulary"]["directions"]["OUT"] == "EXIT"
+    assert world["vocabulary"]["words"]["ON"] == {"type": "prep", "id": "ON"}
     assert "EXIT" in {d for r in world["rooms"] for d in r["exits"]}
     assert world["strings"]["DUMMY"] == [
         "Look around.",

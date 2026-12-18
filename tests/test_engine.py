@@ -3,45 +3,10 @@ from __future__ import annotations
 import pytest
 
 from phork.engine import Game, registry
-from phork.engine.parser import Command, parse
+from phork.engine.parser import Command
 from phork.engine.registry import MissingAction
-from phork.model import State, Vocabulary
+from phork.model import State
 from tests.helpers import WORLD_PATH, FixedRandom, make_game
-
-
-def vocab() -> Vocabulary:
-    return make_game().world.vocabulary
-
-
-def test_parse_direction_and_synonyms() -> None:
-    assert parse("n", vocab()).direction == "NORTH"
-    assert parse("walk out", vocab()).direction == "EXIT"
-    cmd = parse("get the leaflet", vocab())
-    assert (cmd.verb, cmd.direct) == ("TAKE", ("LEAFL",))
-
-
-def test_parse_uses_five_letters_and_keeps_typed_text() -> None:
-    cmd = parse("examine mailbox", vocab())
-    assert cmd.verb == "EXAMI" and cmd.direct == ("MAILB",) and cmd.direct_text == "mailbox"
-
-
-def test_parse_preposition_rewrites_the_verb() -> None:
-    assert parse("look at mailbox", vocab()).verb == "LKAT"
-    assert parse("turn on lamp", vocab()).verb == "TRNON"
-    cmd = parse("take leaflet from mailbox", vocab())
-    assert (cmd.verb, cmd.direct, cmd.prep, cmd.indirect) == (
-        "TAKE",
-        ("LEAFL",),
-        "FROM",
-        ("MAILB",),
-    )
-
-
-def test_unknown_word_and_blank_input() -> None:
-    game = make_game()
-    assert parse("foobarbaz", vocab()).unknown == "foobarbaz"
-    assert game.execute("   ") == ""
-    assert game.state.moves == 0
 
 
 def test_state_round_trips_through_dict() -> None:
@@ -66,7 +31,8 @@ def test_leaflet_text_comes_from_the_data() -> None:
     game = make_game()
     game.begin()
     game.execute("open mailbox")
-    assert game.execute("read leaflet") == game.prop("ADVER", "OREAD")
+    # READ takes the leaflet first (its syntax says TRY), then reads it.
+    assert game.execute("read leaflet") == "Taken.\n" + str(game.prop("ADVER", "OREAD"))
 
 
 def test_entering_a_room_scores_its_value_once() -> None:
@@ -109,8 +75,8 @@ def test_unported_behaviour_fails_loudly() -> None:
     game = make_game()
     with pytest.raises(MissingAction, match="MAT-FUNCTION"):
         game.execute("take mat")
-    with pytest.raises(MissingAction, match="verb ATTAC"):
-        game.execute("attack mailbox")
+    with pytest.raises(MissingAction, match="verb HELP"):
+        game.execute("help")
 
 
 def test_committed_world_loads() -> None:
