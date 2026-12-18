@@ -4,7 +4,7 @@ import pytest
 
 from phork.ingest.common import DEFAULT_SOURCE, IngestError
 from phork.ingest.mdl import Atom, Form, Gref, MdlSyntaxError, Seq, Tagged, read_all
-from phork.ingest.rooms import extract_rooms
+from phork.ingest.rooms import extract_room_order, extract_rooms
 from tests.helpers import needs_source
 
 SNIPPET = """
@@ -75,3 +75,26 @@ def test_real_source_yields_196_consistent_rooms() -> None:
     rooms = extract_rooms(DEFAULT_SOURCE.read_text(encoding="utf-8"))
     assert len(rooms) == 196
     assert rooms[0]["id"] == "WHOUS"
+
+
+ORDER_SNIPPET = """
+<SETG HERE <GET-ROOM "START">>
+<DEFINE LATER () <GET-ROOM "NEVER">>
+<ROOM "START" "" "Start" <EXIT "NORTH" "BBBBB" "EAST" <CEXIT "F" "CCCCC" "No.">
+                           "WEST" <DOOR "D" "START" "DDDDD">> ()>
+<ROOM "BBBBB" "" "B" <EXIT "SOUTH" "START" "UP" "EEEEE"> ()>
+"""
+
+
+def test_rooms_list_is_newest_first_and_exits_are_created_before_their_room() -> None:
+    # creation order: START (by SETG), BBBBB, CCCCC, DDDDD, then EEEEE; code in DEFINE is skipped
+    assert extract_room_order(ORDER_SNIPPET) == ["EEEEE", "DDDDD", "CCCCC", "BBBBB", "START"]
+
+
+@needs_source
+def test_real_rooms_list_covers_every_room() -> None:
+    text = DEFAULT_SOURCE.read_text(encoding="utf-8")
+    order = extract_room_order(text)
+    assert sorted(order) == sorted(r["id"] for r in extract_rooms(text))
+    # The player's ADV structure creates WHOUS before the rooms its exits name (NHOUS, ...).
+    assert order.index("WHOUS") > order.index("NHOUS")

@@ -33,14 +33,28 @@ def source_text() -> str:
 
 
 def messages_in(path: Path) -> list[str]:
-    """String literals passed to tell() or open_close() (including pieces of f-strings)."""
+    """String literals passed to tell(), open_close() or jigs_up() (including pieces of
+    f-strings), and the values of dictionaries named *_MESSAGES."""
     found: list[str] = []
-    for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    for node in ast.walk(tree):
+        if (
+            isinstance(node, ast.AnnAssign)
+            and isinstance(node.target, ast.Name)
+            and node.target.id.endswith("_MESSAGES")
+            and node.value is not None
+        ):
+            found += [
+                n.value
+                for n in ast.walk(node.value)
+                if isinstance(n, ast.Constant) and isinstance(n.value, str) and squash(n.value)
+            ]
+            continue
         if not isinstance(node, ast.Call):
             continue
         func = node.func
         name = func.attr if isinstance(func, ast.Attribute) else getattr(func, "id", "")
-        if name not in {"tell", "open_close"}:
+        if name not in {"tell", "open_close", "jigs_up"}:
             continue
         for arg in node.args:
             found += [

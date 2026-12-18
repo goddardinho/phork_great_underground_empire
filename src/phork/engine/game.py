@@ -224,6 +224,22 @@ class Game:
             self.state.claimed.add(f"R:{room_id}")
             self.score_upd(value)
 
+    # ---- movement -----------------------------------------------------------------------
+
+    def goto(self, room_id: str) -> bool:
+        """GOTO: move the player, unless the room cannot be entered on foot."""
+        if not self.room_bit(room_id, "RLANDBIT"):
+            if not self.world.rooms[room_id].flags:
+                self.tell(
+                    "\t\tHalt! Excavation in Progress!\n\t    Frobozz Magic Implementation Company"
+                )
+            else:
+                self.tell("You can't go there without a vehicle.")
+            return False
+        self.state.location = room_id
+        self.score_room(room_id)
+        return True
+
     # ---- object and room actions --------------------------------------------------------
 
     def apply_object(self, object_id: str, cmd: Command) -> bool:
@@ -241,6 +257,17 @@ class Game:
         if cmd.prsi is not None and self.apply_object(cmd.prsi, cmd):
             return True
         return cmd.prso is not None and self.apply_object(cmd.prso, cmd)
+
+    def apply_player_action(self, cmd: Command) -> bool:
+        """The player's own action routine (AACTION), which gets the command before any verb.
+        When it returns true the turn ends there, without the clocks."""
+        action = self.state.player_action
+        if action is None:
+            return False
+        handler = registry.OBJECT_ACTIONS.get(action)
+        if handler is None:
+            raise registry.MissingAction(f"player action {action}")
+        return handler(self, cmd)
 
     def apply_room_action(self, room_id: str, verb: str) -> bool:
         action = self.world.rooms[room_id].action
@@ -353,7 +380,8 @@ class Game:
         return True
 
     def execute(self, line: str) -> str:
-        """RDCOM: parse one command, run its verb, then the room action and the daemons."""
+        """RDCOM: parse one command; give the player's own action (the dead) the first say, then
+        run its verb and the room action; finally the clock demon and the daemons."""
         cmd = parse(line, self.world.vocabulary)
         if cmd.verb is None and cmd.unknown is None:
             return ""
@@ -364,11 +392,16 @@ class Game:
             self.tell(f"I don't know the word '{cmd.unknown}'.")
         elif self._resolve_command(cmd):
             self.parse_won = True
+            if self.apply_player_action(cmd):
+                return self._output()
             handler = registry.VERBS.get(cmd.verb or "")
             if handler is None:
                 raise registry.MissingAction(f"verb {cmd.verb}")
             was_lit, here = self.lit(), self.state.location
-            if handler(self, cmd):
+            won = handler(self, cmd)
+            if self.finished:
+                return self._output()
+            if won:
                 if not was_lit and self.state.location == here and self.lit():
                     from phork.engine.describe import room_info
 

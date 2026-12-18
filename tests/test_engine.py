@@ -1,14 +1,12 @@
 from __future__ import annotations
 
-import random
-
 import pytest
 
 from phork.engine import Game, registry
 from phork.engine.parser import Command, parse
 from phork.engine.registry import MissingAction
 from phork.model import State, Vocabulary
-from tests.helpers import WORLD_PATH, make_game
+from tests.helpers import WORLD_PATH, FixedRandom, make_game
 
 
 def vocab() -> Vocabulary:
@@ -178,15 +176,6 @@ def test_thrown_lamp_breaks_and_stops_its_clock() -> None:
     assert not game.state.clocks["LNTIN"].enabled
 
 
-class FixedRandom(random.Random):
-    def __init__(self, value: int) -> None:
-        super().__init__()
-        self.value = value
-
-    def randrange(self, start: int, stop: int | None = None, step: int = 1) -> int:
-        return self.value
-
-
 def dark_cellar(roll: int, lucky: bool = True) -> Game:
     game = make_game()
     game.rng = FixedRandom(roll)
@@ -200,13 +189,10 @@ def test_walking_in_the_dark_is_blocked_or_fatal() -> None:
     assert game.execute("east") == "There is a wall there."
     assert game.execute("north") == "You can't go that way."
     assert game.state.location == "CELLA"
-    with pytest.raises(MissingAction, match="JIGS-UP"):
-        dark_cellar(99).execute("east")
-    with pytest.raises(MissingAction, match="JIGS-UP"):
-        dark_cellar(99).execute("north")
+    assert "slavering fangs" in dark_cellar(99).execute("north")
+    assert "fearsome grue slithered" in dark_cellar(99).execute("east")
 
 
 def test_bad_luck_makes_the_dark_less_deadly() -> None:
-    with pytest.raises(MissingAction, match="JIGS-UP"):
-        dark_cellar(40).execute("east")
+    assert "fearsome grue" in dark_cellar(40).execute("east")
     assert dark_cellar(40, lucky=False).execute("east") == "There is a wall there."

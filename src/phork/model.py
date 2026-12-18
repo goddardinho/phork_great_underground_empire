@@ -95,6 +95,7 @@ class World:
     vocabulary: Vocabulary
     clocks: dict[str, ClockEvent]
     clock_order: tuple[str, ...]  # events registered at the start, in the order the demon runs them
+    room_order: tuple[str, ...]  # the source's ROOMS list, newest room first
 
 
 @dataclass
@@ -121,6 +122,8 @@ class State:
     clocks: dict[str, Clock] = field(default_factory=dict)
     clock_order: list[str] = field(default_factory=list)  # registered events, demon order
     light_counts: dict[str, int] = field(default_factory=dict)  # OLINT counter per object
+    deaths: int = 0
+    player_action: str | None = None  # the player's AACTION: DEAD-FUNCTION while dead
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -136,6 +139,8 @@ class State:
             "clocks": {k: {"tick": c.tick, "enabled": c.enabled} for k, c in self.clocks.items()},
             "clock_order": self.clock_order,
             "light_counts": self.light_counts,
+            "deaths": self.deaths,
+            "player_action": self.player_action,
         }
 
     @classmethod
@@ -153,6 +158,8 @@ class State:
             clocks={k: Clock(c["tick"], c["enabled"]) for k, c in data["clocks"].items()},
             clock_order=list(data["clock_order"]),
             light_counts=dict(data["light_counts"]),
+            deaths=data["deaths"],
+            player_action=data["player_action"],
         )
 
     @classmethod
@@ -224,6 +231,7 @@ def world_from_dict(raw: dict[str, Any]) -> World:
         ),
         clocks={e["id"]: ClockEvent(**e) for e in raw["clocks"]["events"]},
         clock_order=tuple(raw["clocks"]["order"]),
+        room_order=tuple(raw["room_order"]),
     )
 
 

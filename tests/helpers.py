@@ -23,3 +23,14 @@ needs_source = pytest.mark.skipif(
 def make_game(seed: int = 0) -> Game:
     """A new game on the real world. The seed only matters for the few random messages."""
     return Game(load_world(WORLD_PATH), rng=random.Random(seed))
+
+
+class FixedRandom(random.Random):
+    """A generator whose every roll is `value`, to force a PROB one way or the other."""
+
+    def __init__(self, value: int) -> None:
+        super().__init__()
+        self.value = value
+
+    def randrange(self, start: int, stop: int | None = None, step: int = 1) -> int:
+        return self.value
