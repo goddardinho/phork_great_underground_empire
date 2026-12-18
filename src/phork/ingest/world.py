@@ -14,6 +14,7 @@ import argparse
 import json
 from pathlib import Path
 
+from phork.ingest.clocks import extract_clocks
 from phork.ingest.common import DATA_DIR, DEFAULT_SOURCE, IngestError, Json, constant_definition
 from phork.ingest.mdl import Seq, read_all
 from phork.ingest.objects import extract_objects
@@ -111,6 +112,7 @@ def assemble(source: str) -> Json:
         ],
         "objects": [{k: v for k, v in o.items() if k != "contents"} for o in objects],
         "contents": initial_contents(rooms, objects),
+        "clocks": extract_clocks(source, objects),
         "vocabulary": vocabulary,
     }
 

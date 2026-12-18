@@ -6,3 +6,4 @@ source, and tests/test_provenance.py checks that every message here occurs there
 """
 
 from phork.actions import house as _house  # noqa: F401
+from phork.actions import light as _light  # noqa: F401

@@ -36,6 +36,7 @@ class Game:
         self.rng = rng or random.Random()
         self.finished = False
         self.cmd: Command | None = None  # the current command: PRSA, PRSO and PRSI in the source
+        self.parse_won = False  # PARSE-WON: the command parsed, which lets clocks run
         self._out: list[str] = []
         vocab = world.vocabulary
         self._known_words = (
@@ -56,8 +57,15 @@ class Game:
         assert isinstance(messages, list)
         return self.rng.choice(messages)
 
-    def prob(self, percent: int) -> bool:
-        """PROB: true with the given chance (the source's <=, so 0..percent inclusive)."""
+    @property
+    def lucky(self) -> bool:
+        """LUCKY!-FLAG: true until the mirror is broken (<SETG LUCKY!-FLAG T> in util.mud)."""
+        return self.state.globals.get("LUCKY", True)
+
+    def prob(self, good: int, bad: int | None = None) -> bool:
+        """PROB: true with the given chance (the source's <=, so 0..percent inclusive);
+        the second chance applies once the player is unlucky."""
+        percent = good if self.lucky or bad is None else bad
         return self.rng.randrange(100) <= percent
 
     # ---- world access -------------------------------------------------------------------
@@ -250,6 +258,55 @@ class Game:
             self.cmd.verb = "FOO"
             self.cmd.prso = None
 
+    # ---- clocks ---------------------------------------------------------------------------
+
+    def clock_int(self, event: str, ticks: int | None = None, enable: bool = False) -> None:
+        """CLOCK-INT: register the event with the demon (newest first), optionally setting
+        its tick and enabling it."""
+        if event not in self.state.clock_order:
+            self.state.clock_order.insert(0, event)
+        clock = self.state.clocks[event]
+        if enable:
+            clock.enabled = True
+        if ticks is not None:
+            clock.tick = ticks
+
+    def clock_enable(self, event: str) -> None:
+        self.state.clocks[event].enabled = True
+
+    def clock_disable(self, event: str) -> None:
+        self.state.clocks[event].enabled = False
+
+    def perform(self, action: str, verb: str) -> bool:
+        """PERFORM: run an object or room action routine as if `verb` had been typed."""
+        saved, self.cmd = self.cmd, Command(verb=verb)
+        try:
+            if (object_handler := registry.OBJECT_ACTIONS.get(action)) is not None:
+                return object_handler(self, self.cmd)
+            if (room_handler := registry.ROOM_ACTIONS.get(action)) is not None:
+                return room_handler(self, verb)
+            raise registry.MissingAction(f"clock action {action} ({verb})")
+        finally:
+            self.cmd = saved
+
+    def clock_demon(self) -> bool:
+        """CLOCK-DEMON: count down every enabled event and run those that reach zero. Like the
+        source it only runs when the command parsed. Returns whether any event fired."""
+        if not self.parse_won:
+            return False
+        fired = False
+        for event in list(self.state.clock_order):
+            clock = self.state.clocks[event]
+            if not clock.enabled or clock.tick == 0:
+                continue
+            if clock.tick > 0:
+                clock.tick -= 1
+                if clock.tick != 0:
+                    continue
+            fired = True
+            self.perform(self.world.clocks[event].action, "C-INT")
+        return fired
+
     # ---- the loop -----------------------------------------------------------------------
 
     def _output(self) -> str:
@@ -302,9 +359,11 @@ class Game:
             return ""
         self.state.moves += 1
         self.cmd = cmd
+        self.parse_won = False
         if cmd.unknown is not None:
             self.tell(f"I don't know the word '{cmd.unknown}'.")
         elif self._resolve_command(cmd):
+            self.parse_won = True
             handler = registry.VERBS.get(cmd.verb or "")
             if handler is None:
                 raise registry.MissingAction(f"verb {cmd.verb}")
@@ -315,6 +374,7 @@ class Game:
 
                     room_info(self)
                 self.apply_room_action(self.state.location, cmd.verb or "")
+        self.clock_demon()
         for daemon in registry.DAEMONS:
             daemon(self)
         return self._output()

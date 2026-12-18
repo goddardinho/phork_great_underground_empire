@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import random
+
 import pytest
 
-from phork.engine import registry
-from phork.engine.parser import parse
+from phork.engine import Game, registry
+from phork.engine.parser import Command, parse
 from phork.engine.registry import MissingAction
 from phork.model import State, Vocabulary
 from tests.helpers import WORLD_PATH, make_game
@@ -107,9 +109,6 @@ def test_carried_lit_lamp_lights_a_dark_room() -> None:
 
 def test_unported_behaviour_fails_loudly() -> None:
     game = make_game()
-    game.state.contents["PLAYER"] = ["LAMP"]
-    with pytest.raises(MissingAction, match="lamp clock"):
-        game.execute("turn on lamp")
     with pytest.raises(MissingAction, match="MAT-FUNCTION"):
         game.execute("take mat")
     with pytest.raises(MissingAction, match="verb ATTAC"):
@@ -118,3 +117,96 @@ def test_unported_behaviour_fails_loudly() -> None:
 
 def test_committed_world_loads() -> None:
     assert make_game().world.start == "WHOUS" and WORLD_PATH.exists()
+
+
+def carrying_lamp() -> Game:
+    game = make_game()
+    game.state.location = "LROOM"
+    game.state.contents["R:LROOM"].remove("LAMP")
+    game.state.contents["PLAYER"] = ["LAMP"]
+    return game
+
+
+def test_lamp_burns_down_in_stages() -> None:
+    game = carrying_lamp()
+    game.execute("turn on lamp")
+    stages: dict[int, str] = {}
+    for turn in range(2, 500):
+        out = game.execute("look")
+        if "lamp" in out.lower():
+            stages[turn] = out.splitlines()[-1]
+    dimmer = "The lamp appears to be getting dimmer."
+    assert stages == {
+        350: dimmer,
+        400: dimmer,
+        430: dimmer,
+        450: dimmer,
+        460: "The lamp is dying.",
+        464: "I hope you have more light than from a lamp.",
+    }
+    assert not game.bit("LAMP", "ONBIT") and not game.bit("LAMP", "LIGHTBIT")
+    assert game.execute("turn on lamp") == "You can't turn that on."
+
+
+def test_lamp_clock_only_runs_while_the_lamp_is_on() -> None:
+    game = carrying_lamp()
+    for _ in range(20):
+        game.execute("look")
+    assert game.state.clocks["LNTIN"].tick == 350
+    game.execute("turn on lamp")
+    game.execute("turn off lamp")
+    assert game.state.clocks["LNTIN"].tick == 349
+    for _ in range(20):
+        game.execute("look")
+    assert game.state.clocks["LNTIN"].tick == 349
+
+
+def test_clocks_do_not_run_when_the_command_did_not_parse() -> None:
+    game = carrying_lamp()
+    game.execute("turn on lamp")
+    assert game.execute("foobarbaz") == "I don't know the word 'foobarbaz'."
+    assert game.execute("take sword wand") != ""
+    assert game.state.clocks["LNTIN"].tick == 349
+
+
+def test_thrown_lamp_breaks_and_stops_its_clock() -> None:
+    game = carrying_lamp()
+    game.execute("turn on lamp")
+    assert game.apply_object("LAMP", Command(verb="THROW"))
+    assert game._output() == "The lamp has smashed into the floor and the light has gone out."
+    assert game.holder_of("LAMP") is None and game.holder_of("BLAMP") == "R:LROOM"
+    assert not game.state.clocks["LNTIN"].enabled
+
+
+class FixedRandom(random.Random):
+    def __init__(self, value: int) -> None:
+        super().__init__()
+        self.value = value
+
+    def randrange(self, start: int, stop: int | None = None, step: int = 1) -> int:
+        return self.value
+
+
+def dark_cellar(roll: int, lucky: bool = True) -> Game:
+    game = make_game()
+    game.rng = FixedRandom(roll)
+    game.state.location = "CELLA"
+    game.state.globals["LUCKY"] = lucky
+    return game
+
+
+def test_walking_in_the_dark_is_blocked_or_fatal() -> None:
+    game = dark_cellar(0)
+    assert game.execute("east") == "There is a wall there."
+    assert game.execute("north") == "You can't go that way."
+    assert game.state.location == "CELLA"
+    with pytest.raises(MissingAction, match="JIGS-UP"):
+        dark_cellar(99).execute("east")
+    with pytest.raises(MissingAction, match="JIGS-UP"):
+        dark_cellar(99).execute("north")
+
+
+def test_bad_luck_makes_the_dark_less_deadly() -> None:
+    with pytest.raises(MissingAction, match="JIGS-UP"):
+        dark_cellar(40).execute("east")
+    assert dark_cellar(40, lucky=False).execute("east") == "There is a wall there."

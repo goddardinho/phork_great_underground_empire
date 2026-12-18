@@ -12190,6 +12190,190 @@
       "PKEY"
     ]
   },
+  "clocks": {
+    "events": [
+      {
+        "id": "BROIN",
+        "action": "BROCHURE",
+        "tick": 0,
+        "enabled": true,
+        "death": false
+      },
+      {
+        "id": "CYCIN",
+        "action": "CYCLOPS",
+        "tick": 0,
+        "enabled": true,
+        "death": true
+      },
+      {
+        "id": "SLDIN",
+        "action": "SLIDE-CINT",
+        "tick": 0,
+        "enabled": false,
+        "death": true
+      },
+      {
+        "id": "XBIN",
+        "action": "XB-CINT",
+        "tick": 0,
+        "enabled": false,
+        "death": true
+      },
+      {
+        "id": "XCIN",
+        "action": "XC-CINT",
+        "tick": 0,
+        "enabled": false,
+        "death": true
+      },
+      {
+        "id": "XBHIN",
+        "action": "XBH-CINT",
+        "tick": 0,
+        "enabled": false,
+        "death": true
+      },
+      {
+        "id": "FORIN",
+        "action": "FOREST-ROOM",
+        "tick": 0,
+        "enabled": false,
+        "death": false
+      },
+      {
+        "id": "CURIN",
+        "action": "CURE-CLOCK",
+        "tick": 0,
+        "enabled": false,
+        "death": false
+      },
+      {
+        "id": "MNTIN",
+        "action": "MAINT-ROOM",
+        "tick": 0,
+        "enabled": true,
+        "death": false
+      },
+      {
+        "id": "LNTIN",
+        "action": "LANTERN",
+        "tick": 350,
+        "enabled": false,
+        "death": false
+      },
+      {
+        "id": "MATIN",
+        "action": "MATCH-FUNCTION",
+        "tick": 0,
+        "enabled": true,
+        "death": false
+      },
+      {
+        "id": "CNDIN",
+        "action": "CANDLES",
+        "tick": 50,
+        "enabled": false,
+        "death": false
+      },
+      {
+        "id": "BINT",
+        "action": "BALLOON",
+        "tick": 0,
+        "enabled": true,
+        "death": false
+      },
+      {
+        "id": "BRNIN",
+        "action": "BURNUP",
+        "tick": 0,
+        "enabled": true,
+        "death": true
+      },
+      {
+        "id": "FUSIN",
+        "action": "FUSE-FUNCTION",
+        "tick": 2,
+        "enabled": false,
+        "death": true
+      },
+      {
+        "id": "LEDIN",
+        "action": "LEDGE-MUNG",
+        "tick": 0,
+        "enabled": true,
+        "death": true
+      },
+      {
+        "id": "SAFIN",
+        "action": "SAFE-MUNG",
+        "tick": 0,
+        "enabled": true,
+        "death": true
+      },
+      {
+        "id": "VLGIN",
+        "action": "VOLGNOME",
+        "tick": 0,
+        "enabled": true,
+        "death": false
+      },
+      {
+        "id": "GNOIN",
+        "action": "GNOME-FUNCTION",
+        "tick": 0,
+        "enabled": true,
+        "death": false
+      },
+      {
+        "id": "BCKIN",
+        "action": "BUCKET",
+        "tick": 0,
+        "enabled": true,
+        "death": false
+      },
+      {
+        "id": "SPHIN",
+        "action": "SPHERE-FUNCTION",
+        "tick": 0,
+        "enabled": true,
+        "death": false
+      },
+      {
+        "id": "SCLIN",
+        "action": "SCOL-CLOCK",
+        "tick": 0,
+        "enabled": true,
+        "death": false
+      },
+      {
+        "id": "EGHER",
+        "action": "END-GAME-HERALD",
+        "tick": 0,
+        "enabled": false,
+        "death": false
+      },
+      {
+        "id": "ZGNIN",
+        "action": "ZGNOME-INIT",
+        "tick": 0,
+        "enabled": true,
+        "death": false
+      },
+      {
+        "id": "ZGLIN",
+        "action": "ZGNOME-FUNCTION",
+        "tick": 0,
+        "enabled": true,
+        "death": false
+      }
+    ],
+    "order": [
+      "FUSIN",
+      "CNDIN",
+      "LNTIN"
+    ]
+  },
   "vocabulary": {
     "verbs": {
       "1ST?": "1ST?",

@@ -56,6 +56,20 @@ def east_house(game: Game, verb: str) -> bool:
     return True
 
 
+@room_action("CELLAR")
+def cellar(game: Game, verb: str) -> bool:
+    """CELLAR: the trap door crashes shut behind the first visitor who left it open."""
+    if verb == "LOOK":
+        game.tell(_string(game, "CELLA-DESC"))
+        return True
+    if verb == "GO-IN" and game.bit("DOOR", "OPENBIT") and not game.bit("DOOR", "TOUCHBIT"):
+        game.clear_bit("DOOR", "OPENBIT")
+        game.set_bit("DOOR", "TOUCHBIT")
+        game.tell("The trap door crashes shut, and you hear someone barring it.")
+        return True
+    return False
+
+
 @room_action("KITCHEN")
 def kitchen(game: Game, verb: str) -> bool:
     if verb == "LOOK":
@@ -159,12 +173,4 @@ def rug(game: Game, cmd: Command) -> bool:
     if cmd.verb == "LKUND" and not game.flag("RUG-MOVED") and not game.bit("DOOR", "OPENBIT"):
         game.tell("Underneath the rug is a closed trap door.")
         return True
-    return False
-
-
-@object_action("LANTERN")
-def lantern(game: Game, cmd: Command) -> bool:
-    """The lamp's own verbs all depend on its burn-time clock (LNTIN), which is not ported."""
-    if cmd.verb in ("THROW", "C-INT", "TRNON", "LIGHT", "TRNOF"):
-        raise MissingAction(f"lamp clock: LANTERN {cmd.verb}")
     return False

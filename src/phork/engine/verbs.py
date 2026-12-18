@@ -66,7 +66,7 @@ def goto(game: Game, room_id: str) -> bool:
 
 @verb("WALK")
 def walk(game: Game, cmd: Command) -> bool:
-    """WALK: leave by an exit. Dark rooms (grues) and exit action routines are not ported."""
+    """WALK: leave by an exit. Exit action routines and death by grue are not ported."""
     if cmd.direction is None:
         raise MissingAction("WALK to an object")
     here = game.room
@@ -95,9 +95,17 @@ def walk(game: Game, cmd: Command) -> bool:
 
     if destination is not None and (game.lit() or game.lit(destination)):
         return goto(game, destination) and room_info(game)
-    if not game.lit():
-        raise MissingAction("walking in the dark")
-    nogo(game, message, cmd.direction)
+    dark = not game.lit()
+    if dark and game.prob(25, 50):
+        if exit_ is not None:
+            nogo(game, message, cmd.direction)
+        else:
+            game.tell("You can't go that way.")
+    elif dark:
+        # JIGS-UP: the grue's victim message, then the death and reincarnation routine
+        raise MissingAction("JIGS-UP: eaten by a grue")
+    else:
+        nogo(game, message, cmd.direction)
     return True
 
 

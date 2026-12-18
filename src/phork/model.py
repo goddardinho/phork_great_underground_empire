@@ -73,6 +73,18 @@ class Vocabulary:
 
 
 @dataclass(frozen=True)
+class ClockEvent:
+    """A <CEVENT tick action flag id death>: its initial tick and flag, and the routine that
+    runs (with the verb C-INT) when the tick reaches zero."""
+
+    id: str
+    action: str
+    tick: int
+    enabled: bool
+    death: bool
+
+
+@dataclass(frozen=True)
 class World:
     start: str
     globals: dict[str, bool]
@@ -81,6 +93,16 @@ class World:
     contents: dict[str, tuple[str, ...]]
     strings: dict[str, str | list[str]]
     vocabulary: Vocabulary
+    clocks: dict[str, ClockEvent]
+    clock_order: tuple[str, ...]  # events registered at the start, in the order the demon runs them
+
+
+@dataclass
+class Clock:
+    """The changing part of a clock event: CTICK and CFLAG."""
+
+    tick: int
+    enabled: bool
 
 
 @dataclass
@@ -96,6 +118,9 @@ class State:
     moves: int = 0
     score: int = 0
     raw_score: int = 0
+    clocks: dict[str, Clock] = field(default_factory=dict)
+    clock_order: list[str] = field(default_factory=list)  # registered events, demon order
+    light_counts: dict[str, int] = field(default_factory=dict)  # OLINT counter per object
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -108,6 +133,9 @@ class State:
             "moves": self.moves,
             "score": self.score,
             "raw_score": self.raw_score,
+            "clocks": {k: {"tick": c.tick, "enabled": c.enabled} for k, c in self.clocks.items()},
+            "clock_order": self.clock_order,
+            "light_counts": self.light_counts,
         }
 
     @classmethod
@@ -122,6 +150,9 @@ class State:
             moves=data["moves"],
             score=data["score"],
             raw_score=data["raw_score"],
+            clocks={k: Clock(c["tick"], c["enabled"]) for k, c in data["clocks"].items()},
+            clock_order=list(data["clock_order"]),
+            light_counts=dict(data["light_counts"]),
         )
 
     @classmethod
@@ -131,6 +162,9 @@ class State:
             contents={holder: list(ids) for holder, ids in world.contents.items()},
             object_flags={o.id: set(o.flags) for o in world.objects.values()},
             globals=dict(world.globals),
+            clocks={e.id: Clock(e.tick, e.enabled) for e in world.clocks.values()},
+            clock_order=list(world.clock_order),
+            light_counts={o.id: 0 for o in world.objects.values() if "OLINT" in o.props},
         )
 
 
@@ -188,6 +222,8 @@ def world_from_dict(raw: dict[str, Any]) -> World:
             prepositions=dict(vocab["prepositions"]),
             buzz=frozenset(vocab["buzz"]),
         ),
+        clocks={e["id"]: ClockEvent(**e) for e in raw["clocks"]["events"]},
+        clock_order=tuple(raw["clocks"]["order"]),
     )
 
 
