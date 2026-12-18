@@ -2,7 +2,7 @@
 
 A data-driven Python engine for Zork. Rooms, objects and vocabulary are ingested from the original MIT MDL source (`zork_mtl_source/`) into one committed JSON file; the engine runs on that data, and behaviour is checked against golden transcripts.
 
-> **Status:** v2, early. You can walk from West of House through the window to the living room and open the trap door. The lamp, light and the cellar are next. The legacy implementation is preserved at tag `v1.5.3-final` (branch `archive/v1.5.3`); the first rewrite is on `backup/pre-rewrite`. See [docs/LESSONS_LEARNED.md](docs/LESSONS_LEARNED.md) for why we restarted.
+> **Status:** v2, early. You can walk from West of House through the window to the living room, light the lamp (it burns down on a clock, as in the source), open the trap door and go down to the cellar. Death (`JIGS-UP`) and the troll are next. The legacy implementation is preserved at tag `v1.5.3-final` (branch `archive/v1.5.3`); the first rewrite is on `backup/pre-rewrite`. See [docs/LESSONS_LEARNED.md](docs/LESSONS_LEARNED.md) for why we restarted.
 
 ## Quick start
 
