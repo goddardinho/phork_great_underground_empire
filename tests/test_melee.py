@@ -169,7 +169,7 @@ def test_the_killer_routine_scolds_the_wrong_targets() -> None:
 def test_a_villain_that_is_fighting_strikes_every_turn() -> None:
     game = arena([0, 0], armed=False)
     game.set_bit("TROLL", "FIGHTBIT")
-    out = game.execute("wait" if "WAIT" in registry.VERBS else "inventory")
+    out = game.execute("inventory")
     assert out.endswith("The troll swings his axe, but it misses.")
     assert game.state.strength == 0
 

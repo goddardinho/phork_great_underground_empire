@@ -75,8 +75,8 @@ def test_unported_behaviour_fails_loudly() -> None:
     game = make_game()
     with pytest.raises(MissingAction, match="MAT-FUNCTION"):
         game.execute("take mat")
-    with pytest.raises(MissingAction, match="verb YELL"):
-        game.execute("yell")
+    with pytest.raises(MissingAction, match="verb HELP"):
+        game.execute("help")
 
 
 def test_committed_world_loads() -> None:

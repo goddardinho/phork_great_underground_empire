@@ -77,7 +77,8 @@ def walk(game: Game, cmd: Command) -> bool:
             if game.bit(exit_.door, "OPENBIT"):
                 destination = exit_.to
             else:
-                message = exit_.message
+                key = game.door_key(exit_.door, here.id, exit_.to or "")
+                message = game.state.door_strings.get(key, exit_.message)
         else:
             message = exit_.message
 
@@ -149,9 +150,8 @@ def reader(game: Game, cmd: Command) -> bool:
 # ---- taking and dropping ----------------------------------------------------------------
 
 
-@verb("TAKE")
-def take(game: Game, cmd: Command) -> bool:
-    """TAKE"""
+def take_routine(game: Game, cmd: Command, announce: bool = True) -> bool:
+    """TAKE, with its TAKE? argument: PUTTER takes without saying "Taken."."""
     prso = need_object(cmd)
     if game.bit(prso, "NO-CHECK-BIT") or game.obj(prso).scope == "global":
         return game.object_action(cmd)
@@ -188,7 +188,8 @@ def take(game: Game, cmd: Command) -> bool:
             game.remove(prso)
             game.take_object(prso)
             game.score_obj(prso)
-            game.tell("Taken.")
+            if announce:
+                game.tell("Taken.")
         return True
     if prso in inventory_ids:
         game.tell("You already have it.")
@@ -196,11 +197,17 @@ def take(game: Game, cmd: Command) -> bool:
     return False
 
 
+@verb("TAKE")
+def take(game: Game, cmd: Command) -> bool:
+    return take_routine(game, cmd)
+
+
 @verb("DROP", "GIVE", "POUR", "THROW")
 def dropper(game: Game, cmd: Command) -> bool:
     """DROPPER: also the routine behind give, pour and throw."""
     prso = need_object(cmd)
-    if prso == game.state.vehicle:
+    vehicle = game.state.vehicle
+    if prso == vehicle:
         return game.perform_verb("DISEM", prso)
     if game.bit(prso, "NO-CHECK-BIT"):
         return game.object_action(cmd)
@@ -210,13 +217,19 @@ def dropper(game: Game, cmd: Command) -> bool:
     if not (getter or prso in inventory_ids):
         game.tell("You are not carrying that.")
         return True
+    if vehicle is not None:
+        # inside a vehicle things are put into it rather than dropped
+        verb_id = cmd.verb
+        cmd.prso, cmd.prsi = prso, vehicle
+        put_routine(game, cmd, objact=False)
+        cmd.prsi, cmd.verb = None, verb_id
+        game.object_action(cmd)
+        return True
     if getter:
         assert container is not None
         if not game.bit(container, "OPENBIT"):
             game.tell(f"The {_name(game, container)} is closed.")
             return False
-    if game.state.vehicle is not None:
-        raise MissingAction("PUTTER: putting things down inside a vehicle")
     game.remove(prso)
     game.insert(prso, room_holder(game.state.location))
     if not game.object_action(cmd):
@@ -224,6 +237,93 @@ def dropper(game: Game, cmd: Command) -> bool:
             game.tell("Dropped.")
         elif cmd.verb == "THROW":
             game.tell("Thrown.")
+    return True
+
+
+def _in_room_directly(game: Game, object_id: str) -> bool:
+    """Lying in the room, or in a container (or a container in one) that does."""
+    here = room_holder(game.state.location)
+    holder = game.holder_of(object_id)
+    for _ in range(3):
+        if holder == here:
+            return True
+        if holder is None or not holder.startswith("O:"):
+            return False
+        holder = game.holder_of(holder[2:])
+    return False
+
+
+@verb("PUT")
+def putter(game: Game, cmd: Command) -> bool:
+    return put_routine(game, cmd)
+
+
+def put_routine(game: Game, cmd: Command, objact: bool = True) -> bool:
+    """PUTTER: `objact` is false when DROPPER calls it, which runs the object's action itself.
+    Like the source it works on the current command, changing its verb and objects as it goes."""
+    prso = need_object(cmd)
+    prsi = cmd.prsi
+    if game.bit(prso, "NO-CHECK-BIT"):
+        return game.object_action(cmd)
+    if prsi is None:
+        raise MissingAction("PUT without an indirect object")
+    if game.obj(prso).scope == "global" or game.obj(prsi).scope == "global":
+        if game.object_action(cmd):
+            return True
+        game.tell("Nice try.")
+        return True
+    if (
+        game.bit(prsi, "OPENBIT")
+        or game.bit(prsi, "DOORBIT")
+        or game.bit(prsi, "CONTBIT")
+        or game.bit(prsi, "VEHBIT")
+    ):
+        can, crock = prsi, prso
+    else:
+        game.tell("I can't do that.")
+        return False
+    if not game.bit(can, "OPENBIT"):
+        game.tell("I can't reach inside.")
+        return False
+    if can == crock:
+        game.tell("How can you do that?")
+        return False
+    if _container_of(game, crock) == can:
+        game.tell(f"The {_name(game, crock)} is already in the ", end="")
+        game.tell(_name(game, can))
+        return True
+    if _container_of(game, can) == crock:
+        # the container is inside the thing being put into it: take the container out first
+        if not game.perform_verb("TAKE", can):
+            return False
+    if game.weight(game.contents_of(object_holder(can))) + game.weight(
+        game.contents_of(object_holder(crock))
+    ) + game.int_prop(crock, "OSIZE") > game.int_prop(can, "OCAPAC"):
+        if can == game.state.vehicle:
+            game.tell(f"There isn't enough room in the {_name(game, can)}.")
+        else:
+            game.tell("It won't fit.")
+        return False
+    holder = _container_of(game, crock)
+    if _in_room_directly(game, crock):
+        saved, game.cmd = game.cmd, Command(verb="TAKE", prso=crock)
+        try:
+            took = take_routine(game, game.cmd, announce=False)
+        finally:
+            game.cmd = saved
+        if not took:
+            cmd.verb, cmd.prso, cmd.prsi = "PUT", crock, can
+            return False
+    elif holder is not None:
+        game.score_obj(crock)
+        game.remove(crock)
+        game.take_object(crock)
+    cmd.verb, cmd.prso, cmd.prsi = "PUT", crock, can
+    if objact and game.object_action(cmd):
+        return True
+    game.remove(crock)
+    game.insert(crock, object_holder(can))
+    game.tell("Done.")
     return True
 
 

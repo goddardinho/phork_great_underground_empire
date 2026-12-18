@@ -1,10 +1,7 @@
 from __future__ import annotations
 
-import pytest
-
 from phork.engine import Game
 from phork.engine.parser import Command, Parser, lex
-from phork.engine.registry import MissingAction
 from phork.model import PLAYER, State
 from tests.helpers import make_game
 
@@ -83,8 +80,7 @@ def test_an_orphaned_preposition_is_remembered_with_the_object() -> None:
     # PUT has its object but not the place; the answer "mailbox" supplies "in the mailbox"
     assert game.execute("put leaflet") == "in what?"
     assert game.state.orphan.prep == "IN" and game.state.orphan.slot1 == "ADVER"
-    with pytest.raises(MissingAction, match="verb PUT"):  # PUTTER is not ported yet
-        game.execute("mailbox")
+    assert game.execute("mailbox") == "Done."
     cmd = game.cmd
     assert cmd is not None and (cmd.verb, cmd.prso, cmd.prsi) == ("PUT", "ADVER", "MAILB")
 
@@ -136,13 +132,17 @@ def test_a_noun_that_is_also_an_adjective_is_found_either_way() -> None:
     assert game.execute("take glass") == "I can't see any glass here."
 
 
-def test_lists_of_objects_need_the_unported_buncher() -> None:
+def test_lists_and_all_are_recognised_by_the_parser() -> None:
     game = make_game()
     game.state.location = "KITCH"
-    with pytest.raises(MissingAction, match="verb BUNCH"):
-        game.execute("take sack and bottle")
-    with pytest.raises(MissingAction, match="VALUABLES&C"):
-        game.execute("take all")
+    cmd = Command()
+    assert Parser(game).eparse(lex("take sack and bottle")[0], cmd)
+    assert (cmd.verb, cmd.prso, game.bunch) == ("BUNCH", "*BUN*", ["SBAG", "BOTTL"])
+    assert game.bunch_verb == "TAKE"
+    assert Parser(game).eparse(lex("take all")[0], cmd) and (cmd.verb, cmd.prso) == (
+        "TAKE",
+        "EVERY",
+    )
     assert game.execute("look at all") == "Multiple inputs cannot be used with 'LKAT'."
 
 

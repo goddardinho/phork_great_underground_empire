@@ -98,3 +98,28 @@ def test_real_rooms_list_covers_every_room() -> None:
     assert sorted(order) == sorted(r["id"] for r in extract_rooms(text))
     # The player's ADV structure creates WHOUS before the rooms its exits name (NHOUS, ...).
     assert order.index("WHOUS") > order.index("NHOUS")
+
+
+DOOR_SNIPPET = """
+<ROOM "AAAAA" "" "A" <EXIT "DOWN" <DOOR "GATE" "AAAAA" "BBBBB" "Shut from above." FN1>> ()>
+<ROOM "BBBBB" "" "B" <EXIT "UP" <DOOR "GATE" "AAAAA" "BBBBB" "Shut from below." FN2>> ()>
+<ROOM "CCCCC" "" "C" <EXIT "NORTH" <DOOR "GATE" "CCCCC" "DDDDD" "Another gate.">> ()>
+<ROOM "DDDDD" "" "D" <EXIT "SOUTH" "CCCCC"> ()>
+"""
+
+
+def test_a_door_named_again_by_the_other_room_keeps_its_first_message_and_routine() -> None:
+    rooms = {r["id"]: r for r in extract_rooms(DOOR_SNIPPET)}
+    down, up = rooms["AAAAA"]["exits"]["down"], rooms["BBBBB"]["exits"]["up"]
+    assert (down["message"], down["action"]) == ("Shut from above.", "FN1")
+    assert (up["message"], up["action"]) == ("Shut from above.", "FN1")  # the same DOOR
+    # the same door object between two other rooms is a different door
+    assert rooms["CCCCC"]["exits"]["north"]["message"] == "Another gate."
+
+
+@needs_source
+def test_the_grating_is_one_door_with_one_message() -> None:
+    rooms = {r["id"]: r for r in extract_rooms(DEFAULT_SOURCE.read_text(encoding="utf-8"))}
+    message = "You can't go through the closed grating."
+    assert rooms["CLEAR"]["exits"]["down"]["message"] == message
+    assert rooms["MGRAT"]["exits"]["up"]["message"] == message

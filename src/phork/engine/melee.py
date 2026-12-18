@@ -240,12 +240,13 @@ def blow(game: Game, villain: str, hero: bool, remarks: str, out: int | None) ->
 
 
 @daemon
-def fighting(game: Game) -> None:
+def fighting(game: Game) -> bool:
     """FIGHTING: every turn, villains in the room that are fighting (or decide to start) strike
-    the player; villains that were left behind calm down and wake up."""
+    the player; villains that were left behind calm down and wake up. True when a fight went
+    on, which ends a WAIT."""
     state = game.state
     if not game.parse_won or game.flag("DEAD"):
-        return
+        return False
     here = f"R:{state.location}"
     opponents: list[str | None] = []
     fight = False
@@ -286,7 +287,7 @@ def fighting(game: Game) -> None:
                 if action:
                     game.perform(action, "IN!")
     if not fight:
-        return
+        return False
     game.clock_int(CURE_EVENT)
     out: int | None = None
     while True:
@@ -297,20 +298,20 @@ def fighting(game: Game) -> None:
             villain_action = game.obj(opponent).action
             if villain_action and game.perform(villain_action, "FGHT?"):
                 continue
-            result = blow(game, opponent, False, _remarks(game, opponent), out)
+            result = blow(game, opponent, False, remarks_of(game, opponent), out)
             if result is None:
                 stopped = True
                 break
             if result == UNCONSCIOUS:
                 out = 2 + game.rng.randrange(3)
         if stopped or out is None:
-            return
+            return True
         out -= 1
         if out == 0:
-            return
+            return True
 
 
-def _remarks(game: Game, weapon_or_villain: str) -> str:
+def remarks_of(game: Game, weapon_or_villain: str) -> str:
     """OFMSGS: the name of the table of remarks an object carries."""
     value = game.prop(weapon_or_villain, "OFMSGS")
     if not (isinstance(value, dict) and "ref" in value):
@@ -390,7 +391,7 @@ def killer(game: Game, cmd: Command, word: str = "kill") -> bool:
         game.tell(f" a {game.obj(prso).name} with a ", end="")
         game.tell(f"{game.obj(prsi).name} is suicidal.")
     else:
-        blow(game, prso, True, _remarks(game, prsi), None)
+        blow(game, prso, True, remarks_of(game, prsi), None)
     return True
 
 

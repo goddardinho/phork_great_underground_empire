@@ -209,6 +209,11 @@ class State:
     staggered: bool = False  # ASTAGGERED: the player lost the next blow
     ostrength: dict[str, int] = field(default_factory=dict)  # OSTRENGTH of the villains
     villain_probs: dict[str, int] = field(default_factory=dict)  # VILLAIN-PROBS
+    omatch: dict[str, int] = field(default_factory=dict)  # OMATCH: matches left in a book
+    room_flags: dict[str, set[str]] = field(default_factory=dict)  # RBITS, which puzzles change
+    door_strings: dict[str, str] = field(default_factory=dict)  # DSTR of a door, by door@rooms
+    hellos: int = 0  # HS: how often the player has greeted the sailor
+    played: float = 0.0  # seconds spent playing, for the TIME verb
     orphan: Orphan = field(default_factory=Orphan)
     last_it: str = "#####"  # what "it" refers to
     parse_cont: list[tuple[str, str]] | None = None  # the rest of a "THEN" command
@@ -236,6 +241,11 @@ class State:
             "staggered": self.staggered,
             "ostrength": self.ostrength,
             "villain_probs": self.villain_probs,
+            "omatch": self.omatch,
+            "room_flags": {k: sorted(v) for k, v in self.room_flags.items()},
+            "door_strings": self.door_strings,
+            "hellos": self.hellos,
+            "played": self.played,
             "orphan": _orphan_to_dict(self.orphan),
             "last_it": self.last_it,
             "parse_cont": self.parse_cont,
@@ -265,6 +275,11 @@ class State:
             staggered=data["staggered"],
             ostrength=dict(data["ostrength"]),
             villain_probs=dict(data["villain_probs"]),
+            omatch=dict(data["omatch"]),
+            room_flags={k: set(v) for k, v in data["room_flags"].items()},
+            door_strings=dict(data["door_strings"]),
+            hellos=data["hellos"],
+            played=data["played"],
             orphan=_orphan_from_dict(data["orphan"]),
             last_it=data["last_it"],
             parse_cont=[(w, t) for w, t in data["parse_cont"]] if data["parse_cont"] else None,
@@ -292,6 +307,12 @@ class State:
                 if isinstance((o := world.objects[v]).props.get("OSTRENGTH"), int)
             },
             villain_probs=dict.fromkeys(world.melee.villains, 0),
+            room_flags={r.id: set(r.flags) for r in world.rooms.values()},
+            omatch={
+                o.id: o.props["OMATCH"]
+                for o in world.objects.values()
+                if isinstance(o.props.get("OMATCH"), int)
+            },
         )
 
 

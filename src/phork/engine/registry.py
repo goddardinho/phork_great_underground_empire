@@ -26,7 +26,7 @@ if TYPE_CHECKING:
 VerbHandler = Callable[["Game", "Command"], bool]
 ObjectAction = Callable[["Game", "Command"], bool]
 RoomAction = Callable[["Game", str], bool]
-Daemon = Callable[["Game"], None]
+Daemon = Callable[["Game"], object]
 
 VERBS: dict[str, VerbHandler] = {}
 OBJECT_ACTIONS: dict[str, ObjectAction] = {}
@@ -35,7 +35,10 @@ DAEMONS: list[Daemon] = []
 
 
 class MissingAction(NotImplementedError):
-    """The source routine for this behaviour has not been ported yet."""
+    """The source routine for this behaviour has not been ported yet. `output` is what the
+    command had printed before it stopped."""
+
+    output: str = ""
 
 
 def verb(*names: str) -> Callable[[VerbHandler], VerbHandler]:

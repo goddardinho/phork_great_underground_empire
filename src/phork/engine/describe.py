@@ -31,7 +31,11 @@ def long_desc_obj(
 ) -> bool:
     """LONG-DESC-OBJ: ODESCO while untouched, else ODESC1, else a generic line."""
     if not full and (game.flag("SUPER-BRIEF") or (not fullq and game.flag("BRIEF"))):
-        raise MissingAction("brief object lists")
+        # brief: one line to introduce the list, then "a lamp" for each object
+        if first:
+            game.tell("You can see:")
+        game.tell("a " + game.obj(object_id).name + tail)
+        return True
     first_desc = game.prop(object_id, "ODESCO")
     long_desc = game.prop(object_id, "ODESC1")
     touched = game.bit(object_id, "TOUCHBIT")

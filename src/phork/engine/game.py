@@ -7,12 +7,15 @@ lit, score_obj, ...), so ported routines read like the MDL they come from.
 from __future__ import annotations
 
 import random
+import time
+from collections.abc import Callable
 
 from phork.engine import registry
 from phork.engine.parser import Command, Parser, lex
 from phork.engine.services import SCRIPT_FILE, FileStore, MemoryStore, Reader
 from phork.model import PLAYER, GameObject, Room, State, Syntax, World, object_holder, room_holder
 
+BIGFIX = (2**35 - 1) // 2  # <SETG BIGFIX </ <CHTYPE <MIN> FIX> 2>> on a 36-bit machine
 LIGHT_SHAFT_POINTS = 10  # <SETG SCORE-MAX <+ ,SCORE-MAX <SETG LIGHT-SHAFT 10>>> in act2.mud
 
 # Defaults of the object property slots: <MAKE-SLOT NAME TYPE DEFAULT> in defs.mud.
@@ -39,11 +42,14 @@ class Game:
         store: FileStore | None = None,
         reader: Reader | None = None,
         user: str = "USER",
+        clock: Callable[[], float] = time.monotonic,
     ) -> None:
         self.world = world
         self.store: FileStore = store or MemoryStore()
         self.reader = reader  # asks the player a question; without one every answer is "no"
         self.user = user  # XUNM, the name a script file is said to be written under
+        self.clock = clock  # seconds, for the TIME verb
+        self._mark = clock()
         self.save_name = "SAVE"  # SAVNM: saves go to ZORK.<save_name>
         self.scripting = False  # SCRIPT-CHANNEL: input and output are copied to a file
         self.state = state or State.initial(world)
@@ -82,7 +88,7 @@ class Game:
         """PICK-ONE from a named list of messages (YUKS, DUMMY, ...)."""
         messages = self.world.strings[name]
         assert isinstance(messages, list)
-        return self.rng.choice(messages)
+        return messages[self.rng.randrange(len(messages))]  # MOD RANDOM <LENGTH ...>
 
     @property
     def gwim_disabled(self) -> bool:
@@ -115,9 +121,9 @@ class Game:
 
     def int_prop(self, object_id: str, name: str) -> int:
         value = self.prop(object_id, name)
-        if isinstance(value, dict):  # a symbolic value such as BIGFIX: size is not counted
-            return 0 if name == "OSIZE" else 1
-        assert isinstance(value, int)
+        if isinstance(value, dict) and value.get("ref") == "BIGFIX":
+            return BIGFIX
+        assert isinstance(value, int), f"{object_id} {name} is {value!r}"
         return value
 
     def bit(self, object_id: str, name: str) -> bool:
@@ -133,7 +139,19 @@ class Game:
     def room_bit(self, room_id: str, name: str) -> bool:
         if name == "RSEENBIT":
             return room_id in self.state.seen_rooms
-        return name in self.world.rooms[room_id].flags
+        return name in self.state.room_flags[room_id]
+
+    def set_room_bit(self, room_id: str, name: str) -> None:
+        """RTRO"""
+        self.state.room_flags[room_id].add(name)
+
+    def clear_room_bit(self, room_id: str, name: str) -> None:
+        """RTRZ"""
+        self.state.room_flags[room_id].discard(name)
+
+    def door_key(self, door: str, room_id: str, other_room: str) -> str:
+        """Which DOOR structure this is: the door object and the two rooms it joins."""
+        return f"{door}@{'-'.join(sorted((room_id, other_room)))}"
 
     def flag(self, name: str) -> bool:
         return self.state.globals.get(name, False)
@@ -170,7 +188,8 @@ class Game:
 
     def weight(self, object_ids: list[str]) -> int:
         return sum(
-            self.int_prop(i, "OSIZE") + self.weight(self.contents_of(object_holder(i)))
+            (0 if self.int_prop(i, "OSIZE") == BIGFIX else self.int_prop(i, "OSIZE"))
+            + self.weight(self.contents_of(object_holder(i)))
             for i in object_ids
         )
 
@@ -249,7 +268,7 @@ class Game:
         ):
             if vehicle is not None:
                 self.tell(f"You can't go there in a {self.obj(vehicle).name}.")
-            elif not self.world.rooms[room_id].flags:
+            elif not self.state.room_flags[room_id]:
                 self.tell(
                     "\t\tHalt! Excavation in Progress!\n\t    Frobozz Magic Implementation Company"
                 )
@@ -388,11 +407,18 @@ class Game:
         if not line.strip() or line.startswith(";"):
             return ""
         self.told = False
+        now = self.clock()
+        self.state.played += now - self._mark
+        self._mark = now
         tokens, note = lex(line)
         if note is not None:
             self.tell(note)
         while True:
-            self._command(tokens)
+            try:
+                self._command(tokens)
+            except registry.MissingAction as missing:
+                missing.output = self._output()
+                raise
             if self.finished:
                 break
             if self.state.parse_cont is None or not self.lit():

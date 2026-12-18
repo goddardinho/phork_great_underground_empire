@@ -129,8 +129,7 @@ def jigs_up(game: Game, desc: str) -> bool:
     for object_id, room_id in zip(carried, RANDOM_LIST, strict=False):
         game.insert(object_id, room_holder(room_id))
     leftovers = treasures + carried[len(RANDOM_LIST) :]
-    rooms = game.world.rooms
-    scatter = [r for r in game.world.room_order if not rooms[r].flags & NO_SCATTER]
+    scatter = [r for r in game.world.room_order if not game.state.room_flags[r] & NO_SCATTER]
     for object_id, room_id in zip(leftovers, scatter, strict=False):
         game.insert(object_id, room_holder(room_id))
 

@@ -1263,7 +1263,7 @@
           "type": "door",
           "door": "GRATE",
           "to": "CLEAR",
-          "message": "The grating is locked.",
+          "message": "You can't go through the closed grating.",
           "action": null
         }
       },

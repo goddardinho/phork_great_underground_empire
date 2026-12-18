@@ -45,6 +45,8 @@ def main(argv: list[str] | None = None) -> int:
         try:
             print(game.execute(line))
         except MissingAction as missing:
+            if missing.output:
+                print(missing.output)
             print(f"[not ported yet: {missing}]")
     return 0
 

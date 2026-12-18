@@ -3,7 +3,6 @@ from __future__ import annotations
 import pytest
 
 from phork.engine import Game, registry
-from phork.engine.registry import MissingAction
 from phork.model import PLAYER
 from tests.helpers import make_game
 
@@ -93,14 +92,6 @@ def test_the_wrong_vehicle_or_none_cannot_go_there() -> None:
     assert not game.goto("RIVR1")
     assert game.flush() == "You can't go there in a wooden barrel.\n"
     assert game.state.location == "WHOUS"
-
-
-def test_dropping_something_inside_a_vehicle_needs_the_unported_putter() -> None:
-    game = with_boat()
-    game.execute("take lamp")
-    game.execute("board boat")
-    with pytest.raises(MissingAction, match="PUTTER"):
-        game.execute("drop lamp")
 
 
 def test_dying_leaves_the_vehicle() -> None:
