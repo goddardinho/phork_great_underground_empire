@@ -7,6 +7,11 @@ The names are the original MDL names, so a routine in the source maps to one fun
 * `@room_action(..)`   room actions (RACTION), called with the verb as the source names it
                        ("LOOK" when the room is described, "GO-IN" after entering, or the
                        verb that just succeeded).
+* `@daemon`            functions run after every command. The clock demon is not one of
+                       them: `Game.execute` runs it first, and only for a command that parsed.
+
+The player's own action (the dead player's DEAD-FUNCTION) is an object action too; see
+`Game.apply_player_action`.
 """
 
 from __future__ import annotations

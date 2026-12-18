@@ -5,7 +5,8 @@ Run with: python -m phork.ingest.world
 Rooms list their objects and containers list their contents. Here both become one table
 of ordered `contents` keyed by holder (`R:<room>` or `O:<object>`), which is the
 initial game state. Doors and windows that sit between two rooms appear in both rooms'
-lists, exactly as in the source.
+lists, exactly as in the source. The clock table (`clocks.py`) and the order of the source's
+ROOMS list are added alongside.
 """
 
 from __future__ import annotations
@@ -18,7 +19,7 @@ from phork.ingest.clocks import extract_clocks
 from phork.ingest.common import DATA_DIR, DEFAULT_SOURCE, IngestError, Json, constant_definition
 from phork.ingest.mdl import Seq, read_all
 from phork.ingest.objects import extract_objects
-from phork.ingest.rooms import extract_rooms
+from phork.ingest.rooms import extract_room_order, extract_rooms
 from phork.ingest.vocabulary import extract_vocabulary
 
 DEFAULT_OUTPUT = DATA_DIR / "world.json"
@@ -97,6 +98,9 @@ def assemble(source: str) -> Json:
     objects = extract_objects(source, rooms)
     if START_ROOM not in {r["id"] for r in rooms}:
         raise IngestError(f"unknown start room {START_ROOM}")
+    room_order = extract_room_order(source)
+    if sorted(room_order) != sorted(r["id"] for r in rooms):
+        raise IngestError("the ROOMS list does not match the defined rooms")
     vocabulary = extract_vocabulary(source)
     return {
         "source": "zork_mtl_source/dung.mud",
@@ -112,6 +116,7 @@ def assemble(source: str) -> Json:
         ],
         "objects": [{k: v for k, v in o.items() if k != "contents"} for o in objects],
         "contents": initial_contents(rooms, objects),
+        "room_order": room_order,
         "clocks": extract_clocks(source, objects),
         "vocabulary": vocabulary,
     }

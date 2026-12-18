@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+
 from phork.ingest.common import (
     IngestError,
     Json,
@@ -148,3 +150,52 @@ def extract_rooms(text: str) -> list[Json]:
             rooms.append(convert_room(form, consts))
     check_references(rooms)
     return rooms
+
+
+# Forms whose bodies are code that does not run while the file loads.
+CODE_FORMS = {"DEFINE", "DEFMAC", "FUNCTION"}
+
+
+def _created_rooms(value: Value) -> Iterator[str]:
+    """Room ids in the order loading dung.mud first mentions them.
+
+    GET-ROOM makes a room the first time its id is seen, and the EXIT, CEXIT and DOOR
+    constructors call it for their destinations while ROOM's arguments are evaluated, so a
+    room's exits are created before the room itself.
+    """
+    if isinstance(value, Seq):
+        for item in value.items:
+            yield from _created_rooms(item)
+    elif isinstance(value, Tagged):
+        yield from _created_rooms(value.value)
+    elif isinstance(value, Form) and value.head not in CODE_FORMS:
+        args = value.items[1:]
+        if value.head == "GET-ROOM" and args and isinstance(args[0], str):
+            yield args[0]
+        elif value.head == "EXIT":
+            if args[:1] == ("#!#!#",):  # NULEXIT, a room with no exits
+                return
+            for target in args[1::2]:
+                if isinstance(target, str):
+                    yield target
+                else:
+                    yield from _created_rooms(target)
+        elif value.head in {"CEXIT", "DOOR"}:
+            rooms = args[1:2] if value.head == "CEXIT" else args[1:3]
+            yield from (r for r in rooms if isinstance(r, str))
+        else:
+            for item in args:
+                yield from _created_rooms(item)
+            if value.head == "ROOM" and isinstance(args[0], str):
+                yield args[0]
+
+
+def extract_room_order(text: str) -> list[str]:
+    """The order of the source's ROOMS list, which JIGS-UP walks to scatter a dead player's
+    belongings: every new room is added at the front, so it is newest first."""
+    created: list[str] = []
+    for form in read_all(text):
+        for room_id in _created_rooms(form):
+            if room_id not in created:
+                created.append(room_id)
+    return created[::-1]

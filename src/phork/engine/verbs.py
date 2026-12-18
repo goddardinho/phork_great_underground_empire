@@ -6,6 +6,7 @@ command "won", which lets the room action run afterwards.
 
 from __future__ import annotations
 
+from phork.engine.death import jigs_up, score
 from phork.engine.describe import inventory, print_contents, room_info
 from phork.engine.game import Game
 from phork.engine.parser import Command
@@ -49,24 +50,9 @@ def nogo(game: Game, message: str | None, direction: str) -> None:
         game.tell("You can't go that way.")
 
 
-def goto(game: Game, room_id: str) -> bool:
-    """GOTO"""
-    if not game.room_bit(room_id, "RLANDBIT"):
-        if not game.world.rooms[room_id].flags:
-            game.tell(
-                "\t\tHalt! Excavation in Progress!\n\t    Frobozz Magic Implementation Company"
-            )
-        else:
-            game.tell("You can't go there without a vehicle.")
-        return False
-    game.state.location = room_id
-    game.score_room(room_id)
-    return True
-
-
 @verb("WALK")
 def walk(game: Game, cmd: Command) -> bool:
-    """WALK: leave by an exit. Exit action routines and death by grue are not ported."""
+    """WALK: leave by an exit. Exit action routines are not ported."""
     if cmd.direction is None:
         raise MissingAction("WALK to an object")
     here = game.room
@@ -94,16 +80,17 @@ def walk(game: Game, cmd: Command) -> bool:
             message = exit_.message
 
     if destination is not None and (game.lit() or game.lit(destination)):
-        return goto(game, destination) and room_info(game)
+        return game.goto(destination) and room_info(game)
     dark = not game.lit()
     if dark and game.prob(25, 50):
         if exit_ is not None:
             nogo(game, message, cmd.direction)
         else:
             game.tell("You can't go that way.")
+    elif dark and exit_ is None:
+        return jigs_up(game, "Oh, no!  You walked into the slavering fangs of a lurking grue.")
     elif dark:
-        # JIGS-UP: the grue's victim message, then the death and reincarnation routine
-        raise MissingAction("JIGS-UP: eaten by a grue")
+        return jigs_up(game, "Oh, no!  A fearsome grue slithered into the room and devoured you.")
     else:
         nogo(game, message, cmd.direction)
     return True
@@ -123,6 +110,12 @@ def examine(game: Game, cmd: Command) -> bool:
     """ROOM-INFO applied to an object"""
     need_object(cmd)
     return room_info(game, 3 if cmd.verb == "LKAT" else None, cmd)
+
+
+@verb("SCORE")
+def score_verb(game: Game, cmd: Command) -> bool:
+    score(game)
+    return True
 
 
 @verb("INVEN")
