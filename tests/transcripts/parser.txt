@@ -1,0 +1,42 @@
+# The parser: orphans ("Open what?"), "oops", "again", "it" and "then".
+# Expected text is derived from parser.mud (EPARSE, SPARSE, SYN-MATCH, GWIM, ORTELL) and the
+# ADD-ACTION syntaxes in dung.mud, not from the engine.
+West of House
+This is an open field west of a white house, with a boarded front door.
+There is a small mailbox here.
+A rubber mat saying 'Welcome to Zork!' lies by the door.
+
+# Words are compared on five letters, so "lampp" is not "lamp"; "oops" fixes the typo.
+> take lampp
+I don't know the word 'lampp'.
+> oops lamp
+I can't see any lamp here.
+
+# OPEN is a DRIVER syntax whose object is a door or a container: the front door and the mailbox
+# both fit, so GWIM cannot guess and the verb becomes an orphan the next input completes.
+> open
+Open what?
+> mailbox
+Opening the mailbox reveals a leaflet.
+
+# TAKE's object may be anything takeable, in the room or in an open container: here that is the
+# leaflet and the mat, so again nothing is guessed.
+> take
+Take what?
+> leaflet
+Taken.
+
+> open mailbox
+It is already open.
+> again
+It is already open.
+> put
+Put what?
+
+# "it" is the last object a command was about; THEN starts a second command.
+> examine it
+I see nothing special about the mailbox.
+> look at the mailbox. inventory
+I see nothing special about the mailbox.
+You are carrying:
+A leaflet

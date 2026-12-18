@@ -7,11 +7,10 @@ lit, score_obj, ...), so ported routines read like the MDL they come from.
 from __future__ import annotations
 
 import random
-from collections.abc import Iterator
 
 from phork.engine import registry
-from phork.engine.parser import Command, parse
-from phork.model import PLAYER, GameObject, Room, State, World, object_holder, room_holder
+from phork.engine.parser import Command, Parser, lex
+from phork.model import PLAYER, GameObject, Room, State, Syntax, World, object_holder, room_holder
 
 LIGHT_SHAFT_POINTS = 10  # <SETG SCORE-MAX <+ ,SCORE-MAX <SETG LIGHT-SHAFT 10>>> in act2.mud
 
@@ -37,18 +36,17 @@ class Game:
         self.finished = False
         self.cmd: Command | None = None  # the current command: PRSA, PRSO and PRSI in the source
         self.parse_won = False  # PARSE-WON: the command parsed, which lets clocks run
+        self.told = False  # TELL-FLAG: something was printed since the last input
+        self.bunch: list[str] = []  # BUNCH: the objects of the current "x, y and z"
+        self.bunch_verb: str | None = None  # OBVERB of *BUN*: the verb applied to each
+        self.bunch_syn: Syntax | None = None  # BUNCH-SYN
         self._out: list[str] = []
-        vocab = world.vocabulary
-        self._known_words = (
-            set(vocab.verbs) | set(vocab.directions) | set(vocab.prepositions) | set(vocab.buzz)
-        )
-        for obj in world.objects.values():
-            self._known_words |= obj.names | obj.adjectives
 
     # ---- output -------------------------------------------------------------------------
 
     def tell(self, text: str, *, end: str = "\n") -> None:
         """TELL: `end` is "\\n" for POST-CRLF and "" for a call that continues the line."""
+        self.told = True
         self._out.append(text + end)
 
     def pick_one(self, name: str) -> str:
@@ -56,6 +54,11 @@ class Game:
         messages = self.world.strings[name]
         assert isinstance(messages, list)
         return self.rng.choice(messages)
+
+    @property
+    def gwim_disabled(self) -> bool:
+        """GWIM-DISABLE: set while the player is dead, so nothing is guessed or taken."""
+        return self.flag("GWIM-DISABLE")
 
     @property
     def lucky(self) -> bool:
@@ -165,36 +168,6 @@ class Game:
         if room_id == self.state.location and self._lights(self.contents_of(PLAYER)):
             return True
         return self.flag("ALWAYS-LIT")
-
-    def _visible_in(self, holder: str) -> Iterator[str]:
-        for oid in self.contents_of(holder):
-            if self.bit(oid, "OVISON"):
-                yield oid
-                if self.see_inside(oid):
-                    yield from self._visible_in(object_holder(oid))
-
-    def accessible(self) -> list[str]:
-        """Objects the player can currently name, nearest first (room, then inventory)."""
-        found: list[str] = []
-        if self.lit():
-            found += self._visible_in(room_holder(self.state.location))
-        found += self._visible_in(PLAYER)
-        room = self.room
-        for obj in self.world.objects.values():
-            if obj.scope == "global" and (
-                obj.global_bit is None or obj.global_bit in room.global_bits
-            ):
-                found.append(obj.id)
-        return list(dict.fromkeys(found))
-
-    def resolve(self, words: tuple[str, ...]) -> list[str]:
-        noun, adjectives = words[-1], words[:-1]
-        return [
-            oid
-            for oid in self.accessible()
-            if noun in self.obj(oid).names
-            and all(a in self.obj(oid).adjectives for a in adjectives)
-        ]
 
     # ---- scoring ------------------------------------------------------------------------
 
@@ -348,66 +321,48 @@ class Game:
         room_info(self)
         return self._output()
 
-    def _unknown_word(self, cmd: Command) -> str | None:
-        typed = list(zip(cmd.direct, cmd.direct_text.split(), strict=False))
-        typed += zip(cmd.indirect, cmd.indirect_text.split(), strict=False)
-        return next((raw for word, raw in typed if word not in self._known_words), None)
-
-    def _resolve_command(self, cmd: Command) -> bool:
-        if (unknown := self._unknown_word(cmd)) is not None:
-            self.tell(f"I don't know the word '{unknown}'.")
-            return False
-        verb_name = self.world.vocabulary.verb_strings.get(cmd.verb or "", "")
-        for words, text, attr in (
-            (cmd.direct, cmd.direct_text, "prso"),
-            (cmd.indirect, cmd.indirect_text, "prsi"),
-        ):
-            if not words:
-                continue
-            matches = self.resolve(words)
-            if not matches:
-                if self.lit():
-                    self.tell(f"I can't see any {text} here.")
-                else:
-                    self.tell("It is too dark in here to see.")
-                return False
-            if len(matches) > 1:
-                self.tell(
-                    f"Which {text} should I {verb_name.lower()}?" if verb_name else f"Which {text}?"
-                )
-                return False
-            setattr(cmd, attr, matches[0])
-        return True
-
     def execute(self, line: str) -> str:
-        """RDCOM: parse one command; give the player's own action (the dead) the first say, then
-        run its verb and the room action; finally the clock demon and the daemons."""
-        cmd = parse(line, self.world.vocabulary)
-        if cmd.verb is None and cmd.unknown is None:
+        """RDCOM: lex and parse one input, run the verb, the room action and the clocks. A
+        command followed by THEN leaves the rest for the next pass of the loop."""
+        if not line.strip() or line.startswith(";"):
             return ""
+        self.told = False
+        tokens, note = lex(line)
+        if note is not None:
+            self.tell(note)
+        while True:
+            self._command(tokens)
+            if self.finished:
+                break
+            if self.state.parse_cont is None or not self.lit():
+                self.state.parse_cont = None
+                break
+            tokens = self.state.parse_cont
+        return self._output()
+
+    def _command(self, tokens: list[tuple[str, str]]) -> None:
         self.state.moves += 1
+        cmd = Command()
         self.cmd = cmd
-        self.parse_won = False
-        if cmd.unknown is not None:
-            self.tell(f"I don't know the word '{cmd.unknown}'.")
-        elif self._resolve_command(cmd):
-            self.parse_won = True
+        self.parse_won = Parser(self).eparse(tokens, cmd)
+        if self.parse_won:
             if self.apply_player_action(cmd):
-                return self._output()
+                return
             handler = registry.VERBS.get(cmd.verb or "")
             if handler is None:
                 raise registry.MissingAction(f"verb {cmd.verb}")
             was_lit, here = self.lit(), self.state.location
             won = handler(self, cmd)
             if self.finished:
-                return self._output()
+                return
             if won:
                 if not was_lit and self.state.location == here and self.lit():
                     from phork.engine.describe import room_info
 
                     room_info(self)
                 self.apply_room_action(self.state.location, cmd.verb or "")
+        if not self.told:
+            self.tell("Nothing happens.")
         self.clock_demon()
         for daemon in registry.DAEMONS:
             daemon(self)
-        return self._output()

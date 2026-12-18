@@ -86,6 +86,7 @@ def jigs_up(game: Game, desc: str) -> bool:
     game.tell("")
     game.tell(_string(game, "DEATH"))
     game.set_flag("DEAD", True)
+    game.set_flag("GWIM-DISABLE", True)
     game.set_flag("ALWAYS-LIT", True)
     state.player_action = "DEAD-FUNCTION"
     for object_id in game.contents_of(room_holder(state.location)):

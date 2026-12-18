@@ -64,12 +64,50 @@ class GameObject:
 
 
 @dataclass(frozen=True)
+class Varg:
+    """One object slot of a syntax (VARG in the source).
+
+    `bits` are the flags an object must have (None: any flag at all, empty: no object at all);
+    `fwim` the flags that guess a missing object; `hand`, `room`, `reach`, `try_take` and
+    `have` are the VABIT, VRBIT, VFBIT, VTBIT and VCBIT flags of the VWORD slot.
+    """
+
+    prep: str | None
+    bits: frozenset[str] | None
+    fwim: frozenset[str] | None
+    hand: bool
+    room: bool
+    reach: bool
+    try_take: bool
+    have: bool
+
+
+@dataclass(frozen=True)
+class Syntax:
+    verb: str
+    driver: bool
+    flip: bool
+    direct: Varg
+    indirect: Varg
+
+
+@dataclass(frozen=True)
+class Word:
+    """An entry of WORDS-POBL: a preposition ("prep"), an adjective ("adj"), a buzz word
+    ("buzz") or a verb id ("verb"). `id` is the canonical word, so synonyms compare equal."""
+
+    type: str
+    id: str
+
+
+@dataclass(frozen=True)
 class Vocabulary:
-    verbs: dict[str, str]
-    verb_strings: dict[str, str]
+    verbs: dict[str, str]  # typed verb word -> action name
+    verb_strings: dict[str, str]  # action name -> the name used in questions ("Attack")
     directions: dict[str, str]
-    prepositions: dict[str, str]
-    buzz: frozenset[str]
+    words: dict[str, Word]
+    objects: dict[str, str]  # object name -> id of the first object that has it
+    syntax: dict[str, tuple[Syntax, ...]]  # action name -> its syntaxes, in order
 
 
 @dataclass(frozen=True)
@@ -98,6 +136,29 @@ class World:
     room_order: tuple[str, ...]  # the source's ROOMS list, newest room first
 
 
+@dataclass(frozen=True)
+class Phrase:
+    """A prepositional phrase in a parse: `in the case`."""
+
+    prep: str
+    obj: str
+
+
+Slot = str | Phrase | None  # an object id, a phrase, or nothing
+
+
+@dataclass
+class Orphan:
+    """ORPHANS: the half-understood command the next input may complete ("Take what?")."""
+
+    flag: bool = False
+    verb: str | None = None  # an action name
+    slot1: Slot = None
+    prep: str | None = None
+    name: str | None = None  # the ambiguous noun, as typed
+    slot2: Slot = None
+
+
 @dataclass
 class Clock:
     """The changing part of a clock event: CTICK and CFLAG."""
@@ -124,6 +185,12 @@ class State:
     light_counts: dict[str, int] = field(default_factory=dict)  # OLINT counter per object
     deaths: int = 0
     player_action: str | None = None  # the player's AACTION: DEAD-FUNCTION while dead
+    vehicle: str | None = None  # AVEHICLE: the vehicle the player is in
+    orphan: Orphan = field(default_factory=Orphan)
+    last_it: str = "#####"  # what "it" refers to
+    parse_cont: list[tuple[str, str]] | None = None  # the rest of a "THEN" command
+    last_words: list[tuple[str, str]] = field(default_factory=list)  # for "again"
+    unknown_words: tuple[list[tuple[str, str]], int] | None = None  # for "oops"
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -141,6 +208,12 @@ class State:
             "light_counts": self.light_counts,
             "deaths": self.deaths,
             "player_action": self.player_action,
+            "vehicle": self.vehicle,
+            "orphan": _orphan_to_dict(self.orphan),
+            "last_it": self.last_it,
+            "parse_cont": self.parse_cont,
+            "last_words": self.last_words,
+            "unknown_words": self.unknown_words,
         }
 
     @classmethod
@@ -160,6 +233,16 @@ class State:
             light_counts=dict(data["light_counts"]),
             deaths=data["deaths"],
             player_action=data["player_action"],
+            vehicle=data["vehicle"],
+            orphan=_orphan_from_dict(data["orphan"]),
+            last_it=data["last_it"],
+            parse_cont=[(w, t) for w, t in data["parse_cont"]] if data["parse_cont"] else None,
+            last_words=[(w, t) for w, t in data["last_words"]],
+            unknown_words=(
+                ([(w, t) for w, t in data["unknown_words"][0]], data["unknown_words"][1])
+                if data["unknown_words"]
+                else None
+            ),
         )
 
     @classmethod
@@ -175,6 +258,36 @@ class State:
         )
 
 
+def _slot_to_dict(slot: Slot) -> Any:
+    return {"prep": slot.prep, "obj": slot.obj} if isinstance(slot, Phrase) else slot
+
+
+def _slot_from_dict(raw: Any) -> Slot:
+    return Phrase(raw["prep"], raw["obj"]) if isinstance(raw, dict) else raw
+
+
+def _orphan_to_dict(orphan: Orphan) -> dict[str, Any]:
+    return {
+        "flag": orphan.flag,
+        "verb": orphan.verb,
+        "slot1": _slot_to_dict(orphan.slot1),
+        "prep": orphan.prep,
+        "name": orphan.name,
+        "slot2": _slot_to_dict(orphan.slot2),
+    }
+
+
+def _orphan_from_dict(raw: dict[str, Any]) -> Orphan:
+    return Orphan(
+        raw["flag"],
+        raw["verb"],
+        _slot_from_dict(raw["slot1"]),
+        raw["prep"],
+        raw["name"],
+        _slot_from_dict(raw["slot2"]),
+    )
+
+
 def _exit_from_dict(raw: dict[str, Any]) -> Exit:
     return Exit(
         kind=raw["type"],
@@ -183,6 +296,45 @@ def _exit_from_dict(raw: dict[str, Any]) -> Exit:
         flag=raw.get("flag"),
         door=raw.get("door"),
         action=raw.get("action"),
+    )
+
+
+def _varg_from_dict(raw: dict[str, Any]) -> Varg:
+    def bits(value: list[str] | None) -> frozenset[str] | None:
+        return None if value is None else frozenset(value)
+
+    return Varg(
+        prep=raw["prep"],
+        bits=bits(raw["bits"]),
+        fwim=bits(raw["fwim"]),
+        hand=raw["hand"],
+        room=raw["room"],
+        reach=raw["reach"],
+        try_take=raw["try"],
+        have=raw["have"],
+    )
+
+
+def _vocabulary_from_dict(raw: dict[str, Any]) -> Vocabulary:
+    return Vocabulary(
+        verbs=dict(raw["verbs"]),
+        verb_strings=dict(raw["verb_strings"]),
+        directions=dict(raw["directions"]),
+        words={w: Word(e["type"], e["id"]) for w, e in raw["words"].items()},
+        objects=dict(raw["objects"]),
+        syntax={
+            action: tuple(
+                Syntax(
+                    verb=s["verb"],
+                    driver=s["driver"],
+                    flip=s["flip"],
+                    direct=_varg_from_dict(s["direct"]),
+                    indirect=_varg_from_dict(s["indirect"]),
+                )
+                for s in syntaxes
+            )
+            for action, syntaxes in raw["syntax"].items()
+        },
     )
 
 
@@ -214,7 +366,7 @@ def world_from_dict(raw: dict[str, Any]) -> World:
         )
         for o in raw["objects"]
     }
-    vocab = raw["vocabulary"]
+    vocab = _vocabulary_from_dict(raw["vocabulary"])
     return World(
         start=raw["start"],
         globals=dict(raw["globals"]),
@@ -222,13 +374,7 @@ def world_from_dict(raw: dict[str, Any]) -> World:
         objects=objects,
         contents={holder: tuple(ids) for holder, ids in raw["contents"].items()},
         strings=dict(raw["strings"]),
-        vocabulary=Vocabulary(
-            verbs=dict(vocab["verbs"]),
-            verb_strings=dict(vocab["verb_strings"]),
-            directions=dict(vocab["directions"]),
-            prepositions=dict(vocab["prepositions"]),
-            buzz=frozenset(vocab["buzz"]),
-        ),
+        vocabulary=vocab,
         clocks={e["id"]: ClockEvent(**e) for e in raw["clocks"]["events"]},
         clock_order=tuple(raw["clocks"]["order"]),
         room_order=tuple(raw["room_order"]),

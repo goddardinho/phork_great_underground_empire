@@ -82,6 +82,7 @@ def dead_function(game: Game, cmd: Command) -> bool:
             game.set_bit("LAMP", "OVISON")
             game.goto(FOREST)
             game.state.player_action = None
+            game.set_flag("GWIM-DISABLE", False)
             game.set_flag("ALWAYS-LIT", False)
             game.set_flag("DEAD", False)
             game.tell(_string(game, "LIFE"))

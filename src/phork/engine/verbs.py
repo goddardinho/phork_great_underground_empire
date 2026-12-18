@@ -17,7 +17,8 @@ LOAD_MAX = 100  # <SETG LOAD-MAX 100>; the strength bonus is under one point and
 
 
 def need_object(cmd: Command) -> str:
-    """Verbs that need an object ask "What do you want to ...?"; that prompt is not ported."""
+    """The syntax tables make the parser ask for a missing object ("Take what?"), so a verb that
+    needs one only gets here without it when the parser is told not to guess (the dead)."""
     if cmd.prso is None:
         raise MissingAction(f"orphaned command: {cmd.verb} without an object")
     return cmd.prso
