@@ -7,7 +7,7 @@ command "won", which lets the room action run afterwards.
 from __future__ import annotations
 
 from phork.engine.death import jigs_up, score
-from phork.engine.describe import inventory, print_contents, room_info
+from phork.engine.describe import PLAYER_OBJECT, inventory, print_contents, room_info
 from phork.engine.game import Game
 from phork.engine.parser import Command
 from phork.engine.registry import MissingAction, verb
@@ -38,6 +38,7 @@ def _name(game: Game, object_id: str) -> str:
 
 def nogo(game: Game, message: str | None, direction: str) -> None:
     """NOGO"""
+    game.state.parse_cont = None
     if message:
         game.tell(message)
     elif not game.room_bit(game.state.location, "RNWALLBIT"):
@@ -87,6 +88,7 @@ def walk(game: Game, cmd: Command) -> bool:
         if exit_ is not None:
             nogo(game, message, cmd.direction)
         else:
+            game.state.parse_cont = None
             game.tell("You can't go that way.")
     elif dark and exit_ is None:
         return jigs_up(game, "Oh, no!  You walked into the slavering fangs of a lurking grue.")
@@ -162,19 +164,25 @@ def take(game: Game, cmd: Command) -> bool:
     if cmd.prsi is not None and cmd.prsi != container:
         game.tell("It's not in that!")
         return True
+    if prso == game.state.vehicle:
+        game.tell("You are in it, loser!")
+        return False
     if not game.bit(prso, "TAKEBIT"):
         if not game.apply_object(prso, cmd):
             game.tell(game.pick_one("YUKS"))
         return False
     if getter or prso in room_ids:
+        # the strength term is <FIX <* </ 1.0 .LOAD-MAX> <ASTRENGTH .WIN>>>: a wound lowers it
+        load_max = LOAD_MAX + int(1.0 / LOAD_MAX * game.state.strength)
         carrying_container = container is not None and container in inventory_ids
         if not carrying_container:
             load = game.weight(inventory_ids)
             load += game.weight(game.contents_of(object_holder(prso))) + game.int_prop(
                 prso, "OSIZE"
             )
-            if load > LOAD_MAX:
+            if load > load_max:
                 game.tell("Your load is too heavy.  You will have to leave something behind.")
+                game.state.parse_cont = None
                 return False
         if not game.apply_object(prso, cmd):
             game.remove(prso)
@@ -185,13 +193,15 @@ def take(game: Game, cmd: Command) -> bool:
     if prso in inventory_ids:
         game.tell("You already have it.")
         return True
-    return True
+    return False
 
 
-@verb("DROP")
+@verb("DROP", "GIVE", "POUR", "THROW")
 def dropper(game: Game, cmd: Command) -> bool:
-    """DROPPER"""
+    """DROPPER: also the routine behind give, pour and throw."""
     prso = need_object(cmd)
+    if prso == game.state.vehicle:
+        return game.perform_verb("DISEM", prso)
     if game.bit(prso, "NO-CHECK-BIT"):
         return game.object_action(cmd)
     inventory_ids = game.contents_of(PLAYER)
@@ -205,10 +215,59 @@ def dropper(game: Game, cmd: Command) -> bool:
         if not game.bit(container, "OPENBIT"):
             game.tell(f"The {_name(game, container)} is closed.")
             return False
+    if game.state.vehicle is not None:
+        raise MissingAction("PUTTER: putting things down inside a vehicle")
     game.remove(prso)
     game.insert(prso, room_holder(game.state.location))
     if not game.object_action(cmd):
-        game.tell("Dropped.")
+        if cmd.verb == "DROP":
+            game.tell("Dropped.")
+        elif cmd.verb == "THROW":
+            game.tell("Thrown.")
+    return True
+
+
+# ---- boarding vehicles ------------------------------------------------------------------
+
+
+@verb("BOARD")
+def board(game: Game, cmd: Command) -> bool:
+    """BOARD"""
+    prso = need_object(cmd)
+    name = _name(game, prso)
+    if game.bit(prso, "VEHBIT"):
+        if prso not in game.contents_of(room_holder(game.state.location)):
+            game.tell(f"The {name} must be on the ground to be boarded.")
+        elif game.state.vehicle is not None:
+            game.tell(f"You are already in the {name}, cretin!")
+        elif not game.object_action(cmd):
+            game.tell(f"You are now in the {name}.")
+            game.state.vehicle = prso
+            game.insert(PLAYER_OBJECT, object_holder(prso))
+            return True
+    else:
+        game.tell(f"I suppose you have a theory on boarding a {name}.")
+    game.state.parse_cont = None
+    return True
+
+
+@verb("DISEM")
+def unboard(game: Game, cmd: Command) -> bool:
+    """UNBOARD"""
+    prso = need_object(cmd)
+    if game.state.vehicle == prso:
+        if game.object_action(cmd):
+            pass
+        elif game.room_bit(game.state.location, "RLANDBIT"):
+            game.tell("You are on your own feet again.")
+            game.state.vehicle = None
+            game.remove(PLAYER_OBJECT)
+        else:
+            game.tell("You realize, just in time, that disembarking here would probably be\nfatal.")
+            game.state.parse_cont = None
+    else:
+        game.tell("You aren't in that!")
+        game.state.parse_cont = None
     return True
 
 

@@ -26,7 +26,9 @@ def print_contents(game: Game, object_ids: list[str]) -> str:
     return "".join(parts)
 
 
-def long_desc_obj(game: Game, object_id: str, full: int | None, fullq: bool, first: bool) -> bool:
+def long_desc_obj(
+    game: Game, object_id: str, full: int | None, fullq: bool, first: bool, tail: str = ""
+) -> bool:
     """LONG-DESC-OBJ: ODESCO while untouched, else ODESC1, else a generic line."""
     if not full and (game.flag("SUPER-BRIEF") or (not fullq and game.flag("BRIEF"))):
         raise MissingAction("brief object lists")
@@ -45,7 +47,7 @@ def long_desc_obj(game: Game, object_id: str, full: int | None, fullq: bool, fir
     if not text:
         return False
     assert isinstance(text, str)
-    game.tell(text)
+    game.tell(text + tail)
     return True
 
 
@@ -54,12 +56,15 @@ def print_cont(game: Game, object_id: str, indent: str, case: bool = True) -> No
     contents = game.contents_of(object_holder(object_id))
     if not contents:
         return
+    in_vehicle = game.state.vehicle is not None
     listed = False
     also = False
     if game.flag("SUPER-BRIEF") or object_id == TROPHY_CASE:
         listed = True
     else:
         for inner in contents:
+            if in_vehicle and inner == PLAYER_OBJECT:
+                continue
             if (
                 game.bit(inner, "OVISON")
                 and not game.bit(inner, "TOUCHBIT")
@@ -86,6 +91,8 @@ def print_cont(game: Game, object_id: str, indent: str, case: bool = True) -> No
 
     if listed:
         for inner in contents:
+            if in_vehicle and inner == PLAYER_OBJECT:
+                continue
             if game.bit(inner, "OVISON") and describable(game, inner) and game.obj(inner).name:
                 game.tell(f"{indent} A {game.obj(inner).name}")
             if game.see_inside(inner):
@@ -107,6 +114,7 @@ def room_info(game: Game, full: int | None = None, cmd: Command | None = None) -
     """ROOM-INFO. `full` is None for the automatic description on entering a room, and a bit
     set for the commands: 1 describes objects, 2 the room, 3 both (LOOK)."""
     room = game.room
+    vehicle = game.state.vehicle
     fullq = room.id not in game.state.seen_rooms
     describe_room = full is None or bool(full & 2)
 
@@ -130,6 +138,8 @@ def room_info(game: Game, full: int | None = None, cmd: Command | None = None) -
             assert room.description is not None
             game.tell(room.description)
         game.state.seen_rooms.add(room.id)
+        if vehicle is not None:
+            game.tell(f"You are in the {game.obj(vehicle).name}.")
 
     if not game.lit():
         game.tell("I can't see anything.")
@@ -140,7 +150,8 @@ def room_info(game: Game, full: int | None = None, cmd: Command | None = None) -
                 continue
             if not ((full is not None and full == 1) or describable(game, oid)):
                 continue
-            if long_desc_obj(game, oid, full, fullq, first):
+            tail = " [in the room]" if vehicle is not None else ""
+            if oid != vehicle and long_desc_obj(game, oid, full, fullq, first, tail):
                 first = False
             if game.bit(oid, "ACTORBIT"):
                 raise MissingAction("actors in room descriptions")

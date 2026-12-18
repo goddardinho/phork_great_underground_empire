@@ -62,6 +62,14 @@ def score(game: Game, ask: bool = True) -> int:
     return points
 
 
+def score_bless(game: Game) -> None:
+    """SCORE-BLESS: at full score (or within ten points of it after one death) the end game
+    begins, announced by a clock event that is not ingested yet."""
+    top = game.score_max
+    if game.state.score >= top or (game.state.deaths == 1 and game.state.score >= top - 10):
+        raise MissingAction("SCORE-BLESS: end game herald (EGHER)")
+
+
 def finish(game: Game) -> None:
     """FINISH without asking: show the score and leave the game."""
     score(game, ask=False)
@@ -76,6 +84,7 @@ def jigs_up(game: Game, desc: str) -> bool:
         raise MissingAction("JIGS-UP: the lamp is in the puzzle room (CPOBJS)")
     game.tell(desc)
     game.score_upd(DEATH_PENALTY)
+    state.vehicle = None
     game.remove(PLAYER_OBJECT)
     if state.deaths >= 2:
         game.tell(_string(game, "SUICIDAL"))

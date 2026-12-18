@@ -2,14 +2,14 @@
 
 A data-driven Python engine for Zork. Rooms, objects and vocabulary are ingested from the original MIT MDL source (`zork_mtl_source/`) into one committed JSON file; the engine runs on that data, and behaviour is checked against golden transcripts.
 
-> **Status:** v2, early. You can walk from West of House through the window to the living room, light the lamp (it burns down on a clock, as in the source), open the trap door and go down to the cellar. Dying works too: grues kill you, you wander the Land of the Living Dead as a ghost, and the third death ends the game with your score. The parser is the source's own (`parser.mud`, driven by the ingested syntax tables), but only 15 of the 129 verbs do anything yet. The legacy implementation is preserved at tag `v1.5.3-final` (branch `archive/v1.5.3`); the first rewrite is on `backup/pre-rewrite`. See [docs/LESSONS_LEARNED.md](docs/LESSONS_LEARNED.md) for why we restarted.
+> **Status:** v2, early. You can walk from West of House through the window to the living room, light the lamp (it burns down on a clock, as in the source), open the trap door and go down to the cellar. Dying works too: grues kill you, you wander the Land of the Living Dead as a ghost, and the third death ends the game with your score. The parser is the source's own (`parser.mud`, driven by the ingested syntax tables), and so are the foundations the verbs sit on (yes/no questions, save, restore and script, vehicles, fighting), but only 30 of the 136 verb ids do anything yet. The legacy implementation is preserved at tag `v1.5.3-final` (branch `archive/v1.5.3`); the first rewrite is on `backup/pre-rewrite`. See [docs/LESSONS_LEARNED.md](docs/LESSONS_LEARNED.md) for why we restarted.
 
 ## Quick start
 
 ```bash
 make setup    # venv + dev dependencies
 make check    # ruff, mypy, pytest
-make run      # play
+make run      # play (saves and scripts go to the current directory; see --files)
 ```
 
 Anything that is not ported yet fails loudly (`[not ported yet: ...]`) rather than guessing.
@@ -19,7 +19,7 @@ Anything that is not ported yet fails loudly (`[not ported yet: ...]`) rather th
 | Path | Purpose |
 | --- | --- |
 | `src/phork/model.py` | Immutable `World` data and serialisable `State` |
-| `src/phork/engine/` | Parser, game loop, descriptions (ROOM-INFO), verb routines, death and score, registries |
+| `src/phork/engine/` | Parser, game loop, descriptions (ROOM-INFO), verb routines, death and score, session, melee, registries |
 | `src/phork/actions/` | Hand-ported object and room action routines (`house.py`, `light.py`, `hades.py`) |
 | `src/phork/ingest/` | Build-time MDL → JSON: `mdl.py` reader, `rooms.py`, `objects.py`, `clocks.py`, `vocabulary.py`, `world.py` (assembler) |
 | `src/phork/data/world.json` | Generated and committed; regenerate with `python -m phork.ingest.world` |

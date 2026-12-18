@@ -10,6 +10,7 @@ import random
 
 from phork.engine import registry
 from phork.engine.parser import Command, Parser, lex
+from phork.engine.services import SCRIPT_FILE, FileStore, MemoryStore, Reader
 from phork.model import PLAYER, GameObject, Room, State, Syntax, World, object_holder, room_holder
 
 LIGHT_SHAFT_POINTS = 10  # <SETG SCORE-MAX <+ ,SCORE-MAX <SETG LIGHT-SHAFT 10>>> in act2.mud
@@ -23,14 +24,28 @@ SLOT_DEFAULTS: dict[str, object] = {
     "ODESCO": None,
     "ODESC1": "",
     "OREAD": None,
+    "OSTRENGTH": 0,
+    "OVTYPE": 0,
+    "OMATCH": 0,
 }
 
 
 class Game:
     def __init__(
-        self, world: World, state: State | None = None, rng: random.Random | None = None
+        self,
+        world: World,
+        state: State | None = None,
+        rng: random.Random | None = None,
+        store: FileStore | None = None,
+        reader: Reader | None = None,
+        user: str = "USER",
     ) -> None:
         self.world = world
+        self.store: FileStore = store or MemoryStore()
+        self.reader = reader  # asks the player a question; without one every answer is "no"
+        self.user = user  # XUNM, the name a script file is said to be written under
+        self.save_name = "SAVE"  # SAVNM: saves go to ZORK.<save_name>
+        self.scripting = False  # SCRIPT-CHANNEL: input and output are copied to a file
         self.state = state or State.initial(world)
         self.rng = rng or random.Random()
         self.finished = False
@@ -48,6 +63,20 @@ class Game:
         """TELL: `end` is "\\n" for POST-CRLF and "" for a call that continues the line."""
         self.told = True
         self._out.append(text + end)
+
+    def flush(self) -> str:
+        """The text printed so far, taken out of the output."""
+        text = "".join(self._out)
+        self._out = []
+        return text
+
+    def yes_no(self) -> bool:
+        """YES/NO: put the question to the player. Only a first letter of T or Y is a yes. With
+        no reader there is nobody to ask, which counts as no."""
+        if self.reader is None:
+            return False
+        answer = self.reader(self.flush())
+        return answer[:1] in ("T", "t", "Y", "y")
 
     def pick_one(self, name: str) -> str:
         """PICK-ONE from a named list of messages (YUKS, DUMMY, ...)."""
@@ -199,16 +228,37 @@ class Game:
 
     # ---- movement -----------------------------------------------------------------------
 
+    def vehicle_type(self, vehicle: str) -> str | None:
+        """OVTYPE: the room flag a vehicle needs (RWATERBIT for a boat); None if it has none."""
+        value = self.prop(vehicle, "OVTYPE")
+        return value["ref"] if isinstance(value, dict) and "ref" in value else None
+
     def goto(self, room_id: str) -> bool:
-        """GOTO: move the player, unless the room cannot be entered on foot."""
-        if not self.room_bit(room_id, "RLANDBIT"):
-            if not self.world.rooms[room_id].flags:
+        """GOTO: move the player, and the vehicle they are in, unless the room cannot be
+        entered like that."""
+        vehicle = self.state.vehicle
+        land = self.room_bit(room_id, "RLANDBIT")
+        needed = self.vehicle_type(vehicle) if vehicle is not None else None
+        suits = needed is not None and self.room_bit(room_id, needed)
+        if (not land and (vehicle is None or not suits)) or (
+            self.room_bit(self.state.location, "RLANDBIT")
+            and land
+            and vehicle is not None
+            and needed != "RLANDBIT"
+            and not suits
+        ):
+            if vehicle is not None:
+                self.tell(f"You can't go there in a {self.obj(vehicle).name}.")
+            elif not self.world.rooms[room_id].flags:
                 self.tell(
                     "\t\tHalt! Excavation in Progress!\n\t    Frobozz Magic Implementation Company"
                 )
             else:
                 self.tell("You can't go there without a vehicle.")
             return False
+        if vehicle is not None:
+            self.remove(vehicle)
+            self.insert(vehicle, room_holder(room_id))
         self.state.location = room_id
         self.score_room(room_id)
         return True
@@ -289,6 +339,17 @@ class Game:
         finally:
             self.cmd = saved
 
+    def perform_verb(self, verb: str, prso: str | None, prsi: str | None = None) -> bool:
+        """PERFORM with a verb routine: run another verb as if it had been typed."""
+        handler = registry.VERBS.get(verb)
+        if handler is None:
+            raise registry.MissingAction(f"verb {verb}")
+        saved, self.cmd = self.cmd, Command(verb=verb, prso=prso, prsi=prsi)
+        try:
+            return handler(self, self.cmd)
+        finally:
+            self.cmd = saved
+
     def clock_demon(self) -> bool:
         """CLOCK-DEMON: count down every enabled event and run those that reach zero. Like the
         source it only runs when the command parsed. Returns whether any event fired."""
@@ -338,7 +399,16 @@ class Game:
                 self.state.parse_cont = None
                 break
             tokens = self.state.parse_cont
-        return self._output()
+        output = self._output()
+        if self.scripting:
+            self.store.append(SCRIPT_FILE, f"> {line}\n{output}\n\n")
+        return output
+
+    def restart(self) -> None:
+        """Begin the dungeon again from the first room."""
+        self.state = State.initial(self.world)
+        self.cmd = None
+        self.parse_won = False
 
     def _command(self, tokens: list[tuple[str, str]]) -> None:
         self.state.moves += 1

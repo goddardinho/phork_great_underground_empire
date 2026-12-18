@@ -123,6 +123,24 @@ class ClockEvent:
 
 
 @dataclass(frozen=True)
+class Placeholder:
+    """A word in a fight remark that melee.mud's PRES fills in: A (attacker), D (defender) or
+    W (the defender's weapon)."""
+
+    name: str
+
+
+@dataclass(frozen=True)
+class Melee:
+    """The fight tables of dung.mud (see ingest/melee.py)."""
+
+    villains: tuple[str, ...]
+    best_weapons: tuple[tuple[str, str, int], ...]  # (villain, weapon, strength it takes off)
+    results: dict[str, tuple[tuple[str, ...], ...]]  # DEF1-RES, ...: outcome names by roll
+    messages: dict[str, tuple[tuple[tuple[str | Placeholder, ...], ...], ...]]  # by outcome
+
+
+@dataclass(frozen=True)
 class World:
     start: str
     globals: dict[str, bool]
@@ -134,6 +152,7 @@ class World:
     clocks: dict[str, ClockEvent]
     clock_order: tuple[str, ...]  # events registered at the start, in the order the demon runs them
     room_order: tuple[str, ...]  # the source's ROOMS list, newest room first
+    melee: Melee
 
 
 @dataclass(frozen=True)
@@ -186,6 +205,10 @@ class State:
     deaths: int = 0
     player_action: str | None = None  # the player's AACTION: DEAD-FUNCTION while dead
     vehicle: str | None = None  # AVEHICLE: the vehicle the player is in
+    strength: int = 0  # ASTRENGTH: how wounded the player is (zero or less)
+    staggered: bool = False  # ASTAGGERED: the player lost the next blow
+    ostrength: dict[str, int] = field(default_factory=dict)  # OSTRENGTH of the villains
+    villain_probs: dict[str, int] = field(default_factory=dict)  # VILLAIN-PROBS
     orphan: Orphan = field(default_factory=Orphan)
     last_it: str = "#####"  # what "it" refers to
     parse_cont: list[tuple[str, str]] | None = None  # the rest of a "THEN" command
@@ -209,6 +232,10 @@ class State:
             "deaths": self.deaths,
             "player_action": self.player_action,
             "vehicle": self.vehicle,
+            "strength": self.strength,
+            "staggered": self.staggered,
+            "ostrength": self.ostrength,
+            "villain_probs": self.villain_probs,
             "orphan": _orphan_to_dict(self.orphan),
             "last_it": self.last_it,
             "parse_cont": self.parse_cont,
@@ -234,6 +261,10 @@ class State:
             deaths=data["deaths"],
             player_action=data["player_action"],
             vehicle=data["vehicle"],
+            strength=data["strength"],
+            staggered=data["staggered"],
+            ostrength=dict(data["ostrength"]),
+            villain_probs=dict(data["villain_probs"]),
             orphan=_orphan_from_dict(data["orphan"]),
             last_it=data["last_it"],
             parse_cont=[(w, t) for w, t in data["parse_cont"]] if data["parse_cont"] else None,
@@ -255,6 +286,12 @@ class State:
             clocks={e.id: Clock(e.tick, e.enabled) for e in world.clocks.values()},
             clock_order=list(world.clock_order),
             light_counts={o.id: 0 for o in world.objects.values() if "OLINT" in o.props},
+            ostrength={
+                v: o.props["OSTRENGTH"]
+                for v in world.melee.villains
+                if isinstance((o := world.objects[v]).props.get("OSTRENGTH"), int)
+            },
+            villain_probs=dict.fromkeys(world.melee.villains, 0),
         )
 
 
@@ -338,6 +375,23 @@ def _vocabulary_from_dict(raw: dict[str, Any]) -> Vocabulary:
     )
 
 
+def _melee_from_dict(raw: dict[str, Any]) -> Melee:
+    def part(raw_part: Any) -> str | Placeholder:
+        return Placeholder(raw_part["var"]) if isinstance(raw_part, dict) else raw_part
+
+    return Melee(
+        villains=tuple(raw["villains"]),
+        best_weapons=tuple((v, w, n) for v, w, n in raw["best_weapons"]),
+        results={k: tuple(tuple(row) for row in rows) for k, rows in raw["results"].items()},
+        messages={
+            name: tuple(
+                tuple(tuple(part(p) for p in remark) for remark in group) for group in groups
+            )
+            for name, groups in raw["messages"].items()
+        },
+    )
+
+
 def world_from_dict(raw: dict[str, Any]) -> World:
     rooms = {
         r["id"]: Room(
@@ -378,6 +432,7 @@ def world_from_dict(raw: dict[str, Any]) -> World:
         clocks={e["id"]: ClockEvent(**e) for e in raw["clocks"]["events"]},
         clock_order=tuple(raw["clocks"]["order"]),
         room_order=tuple(raw["room_order"]),
+        melee=_melee_from_dict(raw["melee"]),
     )
 
 

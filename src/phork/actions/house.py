@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from phork.engine.death import score_bless
 from phork.engine.game import Game
 from phork.engine.parser import Command
 from phork.engine.registry import MissingAction, object_action, room_action
@@ -109,8 +110,7 @@ def living_room(game: Game, verb: str) -> bool:
     if verb == "TAKE" or (verb == "PUT" and cmd is not None and cmd.prsi == "TCASE"):
         trophies = otval_frob(game, game.contents_of(object_holder("TCASE")))
         game.state.score = game.state.raw_score + trophies
-        if game.state.score >= game.score_max:
-            raise MissingAction("SCORE-BLESS: end game herald")
+        score_bless(game)
         return True
     return False
 
