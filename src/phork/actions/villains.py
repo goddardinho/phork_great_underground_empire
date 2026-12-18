@@ -5,9 +5,10 @@ them. The thief's and the cyclops' routines are not ported."""
 from __future__ import annotations
 
 from phork.engine import melee as _melee  # noqa: F401  (the fight demon runs before the sword's)
+from phork.engine.death import jigs_up
 from phork.engine.game import Game
 from phork.engine.parser import Command
-from phork.engine.registry import daemon, object_action
+from phork.engine.registry import daemon, object_action, room_action
 from phork.model import PLAYER, object_holder, room_holder
 
 
@@ -147,3 +148,104 @@ def sword_glow(game: Game) -> bool:
         )
     state.otval["SWORD"] = glow
     return True
+
+
+# ---- the cyclops ------------------------------------------------------------------------
+
+
+def wrath_step(game: Game, wrath: int) -> int:
+    """AOS-SOS: the cyclops grows more agitated, in whichever direction he was going."""
+    wrath = wrath - 1 if wrath < 0 else wrath + 1
+    if not game.flag("CYCLOPS-FLAG"):
+        game.tell(game.world.strings["CYCLOMAD"][abs(wrath) - 1])
+    return wrath
+
+
+@object_action("CYCLOPS")
+def cyclops(game: Game, cmd: Command) -> bool:
+    """CYCLOPS: he sleeps, or wakes angry, or is fed the hot peppers and then the drink. The
+    clock event CYCIN counts how long he has been left agitated."""
+    state = game.state
+    wrath = state.counters.get("CYCLOWRATH", 0)
+    verb = cmd.verb
+    if game.flag("CYCLOPS-FLAG"):
+        if verb in ("WAKE", "KICK", "ATTAC", "BURN", "DESTR"):
+            game.tell("The cyclops yawns and stares at the thing that woke him up.")
+            game.set_flag("CYCLOPS-FLAG", False)
+            game.clear_bit("CYCLO", "SLEEPBIT")
+            game.set_bit("CYCLO", "FIGHTBIT")
+            state.counters["CYCLOWRATH"] = abs(wrath)
+            return True
+        return False
+    if verb == "GIVE":
+        if cmd.prso == "FOOD":
+            if wrath >= 0:
+                game.remove("FOOD")
+                game.tell(_string(game, "CYCLOFOOD"))
+                state.counters["CYCLOWRATH"] = min(-1, -wrath)
+            game.clock_int("CYCIN", -1)
+        elif cmd.prso == "WATER":
+            if wrath < 0:
+                game.remove("WATER")
+                game.set_bit("CYCLO", "SLEEPBIT")
+                game.clear_bit("CYCLO", "FIGHTBIT")
+                game.tell(
+                    "The cyclops looks tired and quickly falls fast asleep (what did you\n"
+                    "put in that drink, anyway?)."
+                )
+                game.set_flag("CYCLOPS-FLAG", True)
+            else:
+                game.tell("The cyclops apparently is not thirsty and refuses your generosity.")
+                return False
+        elif cmd.prso == "GARLI":
+            game.tell("The cyclops may be hungry, but there is a limit.")
+        else:
+            game.tell("The cyclops is not so stupid as to eat THAT!")
+        return True
+    if verb in ("KILL", "THROW", "ATTAC", "DESTR", "POKE"):
+        game.clock_int("CYCIN", -1)
+        if verb == "POKE":
+            game.tell("'Do you think I'm as stupid as my father was?', he says, dodging.")
+        else:
+            game.tell("The cyclops ignores all injury to his body with a shrug.")
+        return True
+    if verb == "TAKE":
+        game.tell("The cyclops doesn't take kindly to being grabbed.")
+        return True
+    if verb == "TIE":
+        game.tell("You cannot tie the cyclops, though he is fit to be tied.")
+        return True
+    if verb == "C-INT":
+        if state.location == "CYCLO":
+            if abs(wrath) > 5:
+                game.clock_disable("CYCIN")
+                return jigs_up(game, _string(game, "CYCLOKILL"))
+            state.counters["CYCLOWRATH"] = wrath_step(game, wrath)
+        else:
+            game.clock_disable("CYCIN")
+        return True
+    return False
+
+
+@room_action("CYCLOPS-ROOM")
+def cyclops_room(game: Game, verb: str) -> bool:
+    wrath = game.state.counters.get("CYCLOWRATH", 0)
+    if verb == "LOOK":
+        game.tell("This room has an exit on the west side, and a staircase leading up.")
+        if game.flag("MAGIC-FLAG"):
+            game.tell("The north wall, previously solid, now has a cyclops-sized hole in it.")
+        elif game.flag("CYCLOPS-FLAG") and game.bit("CYCLO", "SLEEPBIT"):
+            game.tell("The cyclops is sleeping blissfully at the foot of the stairs.")
+        elif wrath == 0:
+            game.tell(_string(game, "CYCLOLOOK"))
+        elif wrath > 0:
+            game.tell(_string(game, "CYCLOEYE"))
+        else:
+            game.tell(
+                "The cyclops, having eaten the hot peppers, appears to be gasping.\n"
+                "His enflamed tongue protrudes from his man-sized mouth."
+            )
+        return True
+    if verb == "GO-IN" and wrath != 0:
+        game.clock_enable("CYCIN")
+    return False

@@ -11,5 +11,6 @@ from phork.actions import forest as _forest  # noqa: F401
 from phork.actions import hades as _hades  # noqa: F401
 from phork.actions import house as _house  # noqa: F401
 from phork.actions import light as _light  # noqa: F401
+from phork.actions import thief as _thief  # noqa: F401
 from phork.actions import vehicles as _vehicles  # noqa: F401
 from phork.actions import villains as _villains  # noqa: F401

@@ -63,6 +63,7 @@ class Game:
         self.state = state or State.initial(world)
         self.rng = rng or random.Random()
         self.finished = False
+        self.restarted = False  # the game began again during this command: nothing else runs
         self.cmd: Command | None = None  # the current command: PRSA, PRSO and PRSI in the source
         self.parse_won = False  # PARSE-WON: the command parsed, which lets clocks run
         self.told = False  # TELL-FLAG: something was printed since the last input
@@ -464,6 +465,7 @@ class Game:
     def restart(self) -> None:
         """Begin the dungeon again from the first room."""
         self.state = State.initial(self.world)
+        self.restarted = True
         self.cmd = None
         self.parse_won = False
 
@@ -481,6 +483,9 @@ class Game:
             was_lit, here = self.lit(), self.state.location
             won = not self.vehicle_hook(cmd, "IN") and handler(self, cmd)
             if self.finished:
+                return
+            if self.restarted:
+                self.restarted = False
                 return
             if won:
                 if not was_lit and self.state.location == here and self.lit():
