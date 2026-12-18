@@ -559,3 +559,54 @@ def play_time(game: Game, cmd: Command) -> bool:
     game.tell("" if secs == 1 else "s", end="")
     game.tell(".")
     return True
+
+
+# ---- verbs that need a particular object or place ---------------------------------------
+
+
+@verb("PLAY")
+def play(game: Game, cmd: Command) -> bool:
+    """PLAY: only the violin and the villains have anything to say about it. (The source calls
+    JIGS-UP with the pieces of a TELL, which would fail in MDL; the pieces are joined here, with
+    the missing space it has.)"""
+    prso = _object(cmd)
+    if prso == "STRAD":
+        if cmd.prsi is not None and game.bit(cmd.prsi, "WEAPONBIT"):
+            game.tell("Very good. The violin is now worthless.")
+            game.state.otval[prso] = 0
+        else:
+            game.tell("An amazingly offensive noise issues from the violin.")
+    elif game.bit(prso, "VILLAIN"):
+        return jigs_up(
+            game,
+            f"You are so engrossed in the role of the {_name(game, prso)}"
+            "that\nyou kill yourself, just as he would have done!",
+        )
+    return True
+
+
+@verb("SEND")
+def sender(game: Game, cmd: Command) -> bool:
+    """SENDER"""
+    prso = _object(cmd)
+    if game.object_action(cmd):
+        return True
+    if game.bit(prso, "VILLAIN"):
+        game.tell(f"Why would you send for the {_name(game, prso)}?")
+    else:
+        game.tell("That doesn't make sends.")
+    return True
+
+
+@verb("BLAST")
+def blast(game: Game, cmd: Command) -> bool:
+    """BLAST: only in the safe does it do anything (and that is silence here)."""
+    if game.state.location != "SAFE":
+        game.tell("I don't really know how to do that.")
+    return True
+
+
+@verb("BLOIN")
+def breathe(game: Game, cmd: Command) -> bool:
+    """BREATHE: blowing into something is inflating it with your lungs."""
+    return game.perform_verb("INFLA", cmd.prso, "LUNGS")

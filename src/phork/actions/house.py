@@ -5,8 +5,8 @@ from __future__ import annotations
 from phork.engine.death import score_bless
 from phork.engine.game import Game
 from phork.engine.parser import Command
-from phork.engine.registry import MissingAction, object_action, room_action
-from phork.model import object_holder
+from phork.engine.registry import MissingAction, exit_action, object_action, room_action
+from phork.model import PLAYER, object_holder
 
 
 def _string(game: Game, name: str) -> str:
@@ -85,8 +85,7 @@ def kitchen(game: Game, verb: str) -> bool:
 def otval_frob(game: Game, object_ids: list[str]) -> int:
     """OTVAL-FROB: treasure value of a list of objects and everything inside them."""
     return sum(
-        game.int_prop(i, "OTVAL") + otval_frob(game, game.contents_of(object_holder(i)))
-        for i in object_ids
+        game.otval(i) + otval_frob(game, game.contents_of(object_holder(i))) for i in object_ids
     )
 
 
@@ -173,4 +172,26 @@ def rug(game: Game, cmd: Command) -> bool:
     if cmd.verb == "LKUND" and not game.flag("RUG-MOVED") and not game.bit("DOOR", "OPENBIT"):
         game.tell("Underneath the rug is a closed trap door.")
         return True
+    return False
+
+
+@exit_action("CHIMNEY-FUNCTION")
+def chimney_function(game: Game) -> str | bool:
+    carried = game.contents_of(PLAYER)
+    if len(carried) <= 2 and "LAMP" in carried:
+        game.set_flag("LIGHT-LOAD", True)
+        # the door will slam shut next time too, since this way up doesn't count
+        if not game.bit("DOOR", "OPENBIT"):
+            game.clear_bit("DOOR", "TOUCHBIT")
+        return False
+    if not carried:
+        game.tell("Going up empty-handed is a bad idead.")
+        return True
+    game.set_flag("LIGHT-LOAD", False)
+    return False
+
+
+@exit_action("COFFIN-CURE")
+def coffin_cure(game: Game) -> str | bool:
+    game.set_flag("EGYPT-FLAG", "COFFI" not in game.contents_of(PLAYER))
     return False

@@ -212,6 +212,7 @@ class State:
     omatch: dict[str, int] = field(default_factory=dict)  # OMATCH: matches left in a book
     room_flags: dict[str, set[str]] = field(default_factory=dict)  # RBITS, which puzzles change
     door_strings: dict[str, str] = field(default_factory=dict)  # DSTR of a door, by door@rooms
+    otval: dict[str, int] = field(default_factory=dict)  # treasure values a puzzle has changed
     hellos: int = 0  # HS: how often the player has greeted the sailor
     played: float = 0.0  # seconds spent playing, for the TIME verb
     orphan: Orphan = field(default_factory=Orphan)
@@ -244,6 +245,7 @@ class State:
             "omatch": self.omatch,
             "room_flags": {k: sorted(v) for k, v in self.room_flags.items()},
             "door_strings": self.door_strings,
+            "otval": self.otval,
             "hellos": self.hellos,
             "played": self.played,
             "orphan": _orphan_to_dict(self.orphan),
@@ -278,6 +280,7 @@ class State:
             omatch=dict(data["omatch"]),
             room_flags={k: set(v) for k, v in data["room_flags"].items()},
             door_strings=dict(data["door_strings"]),
+            otval=dict(data["otval"]),
             hellos=data["hellos"],
             played=data["played"],
             orphan=_orphan_from_dict(data["orphan"]),

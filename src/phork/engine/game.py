@@ -126,6 +126,10 @@ class Game:
         assert isinstance(value, int), f"{object_id} {name} is {value!r}"
         return value
 
+    def otval(self, object_id: str) -> int:
+        """OTVAL: the value of a treasure in the trophy case, which a puzzle can change."""
+        return self.state.otval.get(object_id, self.int_prop(object_id, "OTVAL"))
+
     def bit(self, object_id: str, name: str) -> bool:
         """TRNN: is the flag set on this object?"""
         return name in self.state.object_flags[object_id]

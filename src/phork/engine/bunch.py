@@ -31,7 +31,7 @@ def valchk(game: Game, mode: str, oid: str, but: list[str]) -> bool:
     wanted = (
         mode == "everything"
         or (mode == "possessions" and oid in game.contents_of(PLAYER))
-        or (mode == "valuables" and game.int_prop(oid, "OTVAL") != 0)
+        or (mode == "valuables" and game.otval(oid) != 0)
     )
     return wanted and oid not in but
 
@@ -195,7 +195,7 @@ def count(game: Game, cmd: Command) -> bool:
             game.tell(f"{matches}", end="")
             game.tell(" match" + ("." if matches == 1 else "es."))
         elif prso == "VALUA":
-            numtell(game, sum(1 for o in carried if game.int_prop(o, "OTVAL") != 0), "valuable")
+            numtell(game, sum(1 for o in carried if game.otval(o) != 0), "valuable")
             if game.state.location == "LROOM":
                 game.tell("Your adventure has netted ", end="")
                 numtell(game, len(game.contents_of("O:TCASE")), "treasure")

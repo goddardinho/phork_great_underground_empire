@@ -6,6 +6,7 @@ command "won", which lets the room action run afterwards.
 
 from __future__ import annotations
 
+from phork.engine import registry
 from phork.engine.death import jigs_up, score
 from phork.engine.describe import PLAYER_OBJECT, inventory, print_contents, room_info
 from phork.engine.game import Game
@@ -36,7 +37,7 @@ def _name(game: Game, object_id: str) -> str:
 # ---- movement ---------------------------------------------------------------------------
 
 
-def nogo(game: Game, message: str | None, direction: str) -> None:
+def nogo(game: Game, message: str | None, direction: str | None) -> None:
     """NOGO"""
     game.state.parse_cont = None
     if message:
@@ -54,31 +55,37 @@ def nogo(game: Game, message: str | None, direction: str) -> None:
 
 @verb("WALK")
 def walk(game: Game, cmd: Command) -> bool:
-    """WALK: leave by an exit. Exit action routines are not ported."""
-    if cmd.direction is None:
-        raise MissingAction("WALK to an object")
-    here = game.room
-    exit_ = here.exits.get(cmd.direction)
+    """WALK: leave by an exit. An exit action returns a room (go there), another true value
+    (it handled the move itself) or false (fall back on the exit's flag or door)."""
+    here = game.room  # "walk mailbox" names no direction, so there is no exit to take
+    exit_ = here.exits.get(cmd.direction or "")
     destination: str | None = None
     message: str | None = None
+    handled = False
 
     if exit_ is not None:
-        if exit_.action is not None:
-            raise MissingAction(f"exit action {exit_.action} ({here.id} {cmd.direction})")
-        if exit_.kind == "room":
+        if exit_.kind in ("conditional", "door"):
+            result: str | bool = False
+            if exit_.action is not None:
+                result = run_exit_action(game, exit_.action, here.id, cmd.direction)
+            if isinstance(result, str):
+                destination = result
+            elif result:
+                handled = True
+            elif exit_.kind == "conditional":
+                destination = exit_.to if game.flag(exit_.flag or "") else None
+            else:
+                assert exit_.door is not None
+                destination = exit_.to if game.bit(exit_.door, "OPENBIT") else None
+            if destination is None:
+                if exit_.kind == "door":
+                    assert exit_.door is not None
+                    key = game.door_key(exit_.door, here.id, exit_.to or "")
+                    message = game.state.door_strings.get(key, exit_.message)
+                else:
+                    message = exit_.message
+        elif exit_.kind == "room":
             destination = exit_.to
-        elif exit_.kind == "conditional":
-            if game.flag(exit_.flag or ""):
-                destination = exit_.to
-            else:
-                message = exit_.message
-        elif exit_.kind == "door":
-            assert exit_.door is not None
-            if game.bit(exit_.door, "OPENBIT"):
-                destination = exit_.to
-            else:
-                key = game.door_key(exit_.door, here.id, exit_.to or "")
-                message = game.state.door_strings.get(key, exit_.message)
         else:
             message = exit_.message
 
@@ -86,18 +93,33 @@ def walk(game: Game, cmd: Command) -> bool:
         return game.goto(destination) and room_info(game)
     dark = not game.lit()
     if dark and game.prob(25, 50):
-        if exit_ is not None:
-            nogo(game, message, cmd.direction)
-        else:
-            game.state.parse_cont = None
-            game.tell("You can't go that way.")
-    elif dark and exit_ is None:
-        return jigs_up(game, "Oh, no!  You walked into the slavering fangs of a lurking grue.")
+        told_where = handled or (
+            destination is not None and exit_ is not None and exit_.kind != "room"
+        )
+        if not told_where:
+            if exit_ is not None:
+                nogo(game, message, cmd.direction)
+            else:
+                game.state.parse_cont = None
+                game.tell("You can't go that way.")
+    elif exit_ is None:
+        if dark:
+            return jigs_up(game, "Oh, no!  You walked into the slavering fangs of a lurking grue.")
+        nogo(game, None, cmd.direction)
     elif dark:
         return jigs_up(game, "Oh, no!  A fearsome grue slithered into the room and devoured you.")
+    elif handled:
+        game.state.parse_cont = None
     else:
         nogo(game, message, cmd.direction)
     return True
+
+
+def run_exit_action(game: Game, name: str, room_id: str, direction: str | None) -> str | bool:
+    action = registry.EXIT_ACTIONS.get(name)
+    if action is None:
+        raise MissingAction(f"exit action {name} ({room_id} {direction})")
+    return action(game)
 
 
 # ---- looking ----------------------------------------------------------------------------

@@ -117,7 +117,7 @@ def jigs_up(game: Game, desc: str) -> bool:
     # ROB-ADV: treasures are taken from the player and scattered last
     treasures: list[str] = []
     for object_id in list(inventory):
-        if game.int_prop(object_id, "OTVAL") > 0 and not game.bit(object_id, "SACREDBIT"):
+        if game.otval(object_id) > 0 and not game.bit(object_id, "SACREDBIT"):
             inventory.remove(object_id)
             treasures.insert(0, object_id)
     if "COFFI" in inventory:
