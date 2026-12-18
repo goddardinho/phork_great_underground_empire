@@ -8,6 +8,12 @@ The names are the original MDL names, so a routine in the source maps to one fun
                        ("LOOK" when the room is described, "GO-IN" after entering, or the
                        verb that just succeeded).
 * `@exit_action(..)`   routines of conditional and door exits (CXACTION, DACTION).
+* `@vehicle_action(..)` a vehicle's routine, which the source calls with an extra argument:
+                       READ-IN before the player's verb runs and READ-OUT after the turn.
+                       It is also the vehicle's ordinary object action (no argument).
+* `@vehicle_action(..)` a vehicle's routine, which the source calls with an extra argument:
+                       READ-IN before the player's verb runs and READ-OUT after the turn
+                       (`"IN"` and `"OUT"` here). Without one it is the ordinary object action.
 * `@daemon`            functions run after every command. The clock demon is not one of
                        them: `Game.execute` runs it first, and only for a command that parsed.
 
@@ -31,11 +37,14 @@ Daemon = Callable[["Game"], object]
 # An exit's own routine (CXACTION, DACTION): a room id to go to, True when it dealt with the
 # move itself, False to let the exit's flag or door decide.
 ExitAction = Callable[["Game"], str | bool]
+# A vehicle's routine: the phase is "IN", "OUT" or None for an ordinary call.
+VehicleAction = Callable[["Game", "Command", str | None], bool]
 
 VERBS: dict[str, VerbHandler] = {}
 OBJECT_ACTIONS: dict[str, ObjectAction] = {}
 ROOM_ACTIONS: dict[str, RoomAction] = {}
 EXIT_ACTIONS: dict[str, ExitAction] = {}
+VEHICLE_ACTIONS: dict[str, VehicleAction] = {}
 DAEMONS: list[Daemon] = []
 
 
@@ -74,6 +83,15 @@ def room_action(name: str) -> Callable[[RoomAction], RoomAction]:
 def exit_action(name: str) -> Callable[[ExitAction], ExitAction]:
     def register(fn: ExitAction) -> ExitAction:
         EXIT_ACTIONS[name] = fn
+        return fn
+
+    return register
+
+
+def vehicle_action(name: str) -> Callable[[VehicleAction], VehicleAction]:
+    def register(fn: VehicleAction) -> VehicleAction:
+        VEHICLE_ACTIONS[name] = fn
+        OBJECT_ACTIONS[name] = lambda game, cmd: fn(game, cmd, None)
         return fn
 
     return register

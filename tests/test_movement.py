@@ -130,8 +130,8 @@ def test_the_coffin_decides_whether_the_way_is_open() -> None:
     assert game.execute("east") == "The passage is too narrow to accomodate coffins."
     assert not game.flag("EGYPT-FLAG")
     game.remove("COFFI")
-    # the crawlway has no room bits in the source, so GOTO refuses it as an excavation site
-    assert game.execute("east").startswith("\t\tHalt! Excavation in Progress!")
+    assert game.execute("east").startswith("Rocky Crawl\n")
+    assert game.state.location == "CRAW1"
     assert game.flag("EGYPT-FLAG")
 
 

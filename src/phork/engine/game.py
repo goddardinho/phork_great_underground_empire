@@ -6,12 +6,13 @@ lit, score_obj, ...), so ported routines read like the MDL they come from.
 
 from __future__ import annotations
 
+import datetime
 import random
 import time
 from collections.abc import Callable
 
 from phork.engine import registry
-from phork.engine.parser import Command, Parser, lex
+from phork.engine.parser import Command, Parser, Token, lex, quoted_parts
 from phork.engine.services import SCRIPT_FILE, FileStore, MemoryStore, Reader
 from phork.model import PLAYER, GameObject, Room, State, Syntax, World, object_holder, room_holder
 
@@ -43,6 +44,7 @@ class Game:
         reader: Reader | None = None,
         user: str = "USER",
         clock: Callable[[], float] = time.monotonic,
+        now: Callable[[], datetime.datetime] = datetime.datetime.now,
     ) -> None:
         self.world = world
         self.store: FileStore = store or MemoryStore()
@@ -50,6 +52,12 @@ class Game:
         self.user = user  # XUNM, the name a script file is said to be written under
         self.clock = clock  # seconds, for the TIME verb
         self._mark = clock()
+        self.now = now  # the date and time of day, for the version and for bug reports
+        stamp = now()
+        months = world.strings["MONTHS"]
+        assert isinstance(months, list)
+        # VERS, which the source builds when the dungeon is saved; here, when the game starts
+        self.version = f"This Zork created {months[stamp.month - 1]} {stamp.day}, {stamp.year}."
         self.save_name = "SAVE"  # SAVNM: saves go to ZORK.<save_name>
         self.scripting = False  # SCRIPT-CHANNEL: input and output are copied to a file
         self.state = state or State.initial(world)
@@ -58,6 +66,7 @@ class Game:
         self.cmd: Command | None = None  # the current command: PRSA, PRSO and PRSI in the source
         self.parse_won = False  # PARSE-WON: the command parsed, which lets clocks run
         self.told = False  # TELL-FLAG: something was printed since the last input
+        self.quoted: tuple[list[Token], list[Token]] = ([], [])  # the words LEX kept past a quote
         self.bunch: list[str] = []  # BUNCH: the objects of the current "x, y and z"
         self.bunch_verb: str | None = None  # OBVERB of *BUN*: the verb applied to each
         self.bunch_syn: Syntax | None = None  # BUNCH-SYN
@@ -116,6 +125,8 @@ class Game:
         return self.world.objects[object_id]
 
     def prop(self, object_id: str, name: str) -> object:
+        if name == "ODESC1" and object_id in self.state.odesc1:
+            return self.state.odesc1[object_id]
         props = self.world.objects[object_id].props
         return props[name] if name in props else SLOT_DEFAULTS.get(name)
 
@@ -304,6 +315,20 @@ class Game:
             return True
         return cmd.prso is not None and self.apply_object(cmd.prso, cmd)
 
+    def vehicle_hook(self, cmd: Command, phase: str) -> bool:
+        """READ-IN and READ-OUT: the vehicle the player is in gets to see the command before
+        its verb runs ("IN": true means it dealt with it) and after the turn ("OUT")."""
+        vehicle = self.state.vehicle
+        if vehicle is None:
+            return False
+        action = self.obj(vehicle).action
+        if action is None:
+            return False
+        routine = registry.VEHICLE_ACTIONS.get(action)
+        if routine is None:
+            raise registry.MissingAction(f"vehicle action {action} (on {vehicle})")
+        return routine(self, cmd, phase)
+
     def apply_player_action(self, cmd: Command) -> bool:
         """The player's own action routine (AACTION), which gets the command before any verb.
         When it returns true the turn ends there, without the clocks."""
@@ -415,6 +440,7 @@ class Game:
         self.state.played += now - self._mark
         self._mark = now
         tokens, note = lex(line)
+        self.quoted = quoted_parts(line)
         if note is not None:
             self.tell(note)
         while True:
@@ -429,6 +455,7 @@ class Game:
                 self.state.parse_cont = None
                 break
             tokens = self.state.parse_cont
+            self.quoted = ([], [])
         output = self._output()
         if self.scripting:
             self.store.append(SCRIPT_FILE, f"> {line}\n{output}\n\n")
@@ -452,7 +479,7 @@ class Game:
             if handler is None:
                 raise registry.MissingAction(f"verb {cmd.verb}")
             was_lit, here = self.lit(), self.state.location
-            won = handler(self, cmd)
+            won = not self.vehicle_hook(cmd, "IN") and handler(self, cmd)
             if self.finished:
                 return
             if won:
@@ -466,3 +493,5 @@ class Game:
         self.clock_demon()
         for daemon in registry.DAEMONS:
             daemon(self)
+        if self.parse_won:
+            self.vehicle_hook(cmd, "OUT")

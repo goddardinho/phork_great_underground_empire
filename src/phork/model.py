@@ -213,6 +213,14 @@ class State:
     room_flags: dict[str, set[str]] = field(default_factory=dict)  # RBITS, which puzzles change
     door_strings: dict[str, str] = field(default_factory=dict)  # DSTR of a door, by door@rooms
     otval: dict[str, int] = field(default_factory=dict)  # treasure values a puzzle has changed
+    odesc1: dict[str, str] = field(default_factory=dict)  # ODESC1 of objects a puzzle has changed
+    bloc: str = "VLBOT"  # BLOC: the room the balloon is in
+    binf: str | None = None  # BINF!-FLAG: the object burning in the balloon's receptacle
+    btie: str | None = None  # BTIE!-FLAG: the hook the balloon is tied to
+    timber_tie: str | None = None  # TIMBER-TIE!-FLAG: what the rope in the dome is tied to
+    matobj: str | None = None  # MATOBJ: what lies on the mat in front of the palantir's door
+    counters: dict[str, int] = field(default_factory=dict)  # BEACH-DIG and GUANO-DIG
+    sword_demon: bool = False  # the sword's demon is watching (it is switched on by taking it)
     hellos: int = 0  # HS: how often the player has greeted the sailor
     played: float = 0.0  # seconds spent playing, for the TIME verb
     orphan: Orphan = field(default_factory=Orphan)
@@ -246,6 +254,14 @@ class State:
             "room_flags": {k: sorted(v) for k, v in self.room_flags.items()},
             "door_strings": self.door_strings,
             "otval": self.otval,
+            "odesc1": self.odesc1,
+            "bloc": self.bloc,
+            "binf": self.binf,
+            "btie": self.btie,
+            "timber_tie": self.timber_tie,
+            "matobj": self.matobj,
+            "sword_demon": self.sword_demon,
+            "counters": self.counters,
             "hellos": self.hellos,
             "played": self.played,
             "orphan": _orphan_to_dict(self.orphan),
@@ -281,6 +297,14 @@ class State:
             room_flags={k: set(v) for k, v in data["room_flags"].items()},
             door_strings=dict(data["door_strings"]),
             otval=dict(data["otval"]),
+            odesc1=dict(data["odesc1"]),
+            bloc=data["bloc"],
+            binf=data["binf"],
+            btie=data["btie"],
+            timber_tie=data["timber_tie"],
+            matobj=data["matobj"],
+            sword_demon=data["sword_demon"],
+            counters=dict(data["counters"]),
             hellos=data["hellos"],
             played=data["played"],
             orphan=_orphan_from_dict(data["orphan"]),

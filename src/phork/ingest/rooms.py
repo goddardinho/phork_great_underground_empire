@@ -114,7 +114,8 @@ def convert_room(form: Form, consts: dict[str, Value]) -> Json:
         raise IngestError(f"malformed ROOM: {form!r}")
     room_id = args[0]
     description = text(args[1], consts, f"{room_id} description")
-    flags = bit_names(args[6], consts) if len(args) > 6 else []
+    # <DEFINE ROOM ... (BIT ,RLANDBIT) ...>: a room that names no bits is a land room
+    flags = bit_names(args[6], consts) if len(args) > 6 else ["RLANDBIT"]
     props = _convert_props(args[7], room_id, consts) if len(args) > 7 else {}
     return {
         "id": room_id,
