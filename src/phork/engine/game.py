@@ -263,6 +263,18 @@ class Game:
 
     # ---- movement -----------------------------------------------------------------------
 
+    def mung_room(self, room_id: str, text: str) -> None:
+        """MUNG-ROOM: the room is wrecked; entering it only shows `text`."""
+        self.set_room_bit(room_id, "RMUNGBIT")
+        self.state.room_desc[room_id] = text
+
+    def room_of(self, object_id: str) -> str | None:
+        """OROOM, followed through containers: the room an object lies in, if it is in one."""
+        holder = self.holder_of(object_id)
+        while holder is not None and holder.startswith("O:"):
+            holder = self.holder_of(holder[2:])
+        return holder[2:] if holder is not None and holder.startswith("R:") else None
+
     def vehicle_type(self, vehicle: str) -> str | None:
         """OVTYPE: the room flag a vehicle needs (RWATERBIT for a boat); None if it has none."""
         value = self.prop(vehicle, "OVTYPE")
@@ -290,6 +302,11 @@ class Game:
                 )
             else:
                 self.tell("You can't go there without a vehicle.")
+            return False
+        if self.room_bit(room_id, "RMUNGBIT"):
+            self.tell(
+                self.state.room_desc.get(room_id) or self.world.rooms[room_id].description or ""
+            )
             return False
         if vehicle is not None:
             self.remove(vehicle)

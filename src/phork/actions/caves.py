@@ -7,7 +7,7 @@ from phork.engine.death import jigs_up
 from phork.engine.describe import room_info
 from phork.engine.game import Game
 from phork.engine.parser import Command
-from phork.engine.registry import exit_action, object_action, room_action
+from phork.engine.registry import exit_action, object_action, room_action, verb
 from phork.model import room_holder
 
 
@@ -152,4 +152,197 @@ def sledg_room(game: Game, verb: str) -> bool:
     if verb == "GO-IN":
         game.set_flag("SLIDE-SOLVE", True)
         game.clock_disable("SLDIN")
+    return False
+
+
+# ---- the rope and the dome ----------------------------------------------------------------
+
+
+def in_room(game: Game, object_id: str) -> bool:
+    """IN-ROOM?: lying here, or in a container that does or that can be searched from here."""
+    holder = game.holder_of(object_id)
+    if holder is None or not holder.startswith("O:"):
+        return holder == room_holder(game.state.location)
+    container = holder[2:]
+    if game.holder_of(container) == room_holder(game.state.location):
+        return True
+    return game.bit(container, "SEARCHBIT") and in_room(game, container)
+
+
+def rope_away(game: Game, room: str) -> None:
+    """ROPE-AWAY: the rope hangs where it was tied; if it was carried it is put down there."""
+    game.set_bit("ROPE", "CLIMBBIT")
+    game.set_bit("ROPE", "NDESCBIT")
+    holder = game.holder_of("ROPE") or ""
+    if not holder.startswith("R:"):
+        game.remove("ROPE")
+        game.insert("ROPE", room_holder(room))
+
+
+@object_action("ROPE-FUNCTION")
+def rope_function(game: Game, cmd: Command) -> bool:
+    state = game.state
+    here = state.location
+    tied_to = state.timber_tie
+    verb = cmd.verb
+    prsi = cmd.prsi
+    if here != "DOME" and prsi is not None and prsi not in ("OTIMB", "COFFI") and here != "SLIDE":
+        game.set_flag("DOME-FLAG", False)
+        state.timber_tie = None
+        game.clear_bit("OTIMB", "NDESCBIT")
+        game.clear_bit("COFFI", "NDESCBIT")
+        if verb == "TIE":
+            game.tell("There is nothing it can be tied to.")
+            return True
+        return False
+    if verb == "CLDN" and here == "CPANT":
+        if tied_to is not None:
+            game.tell(
+                f"The {game.obj(tied_to).name} was not well braced and falls through the\n"
+                "hole after you, nearly cracking your skull."
+            )
+            game.remove(tied_to)
+            game.insert(tied_to, room_holder("CP"))
+            if cmd.prso is not None:
+                game.remove(cmd.prso)
+                game.insert(cmd.prso, room_holder("CP"))
+        else:
+            game.tell("It's not really tied, but....")
+        return False
+    if verb == "TIE":
+        if prsi == "RAILI":
+            if game.flag("DOME-FLAG"):
+                game.tell("The rope is already attached.")
+            else:
+                game.tell("The rope drops over the side and comes within ten feet of the floor.")
+                game.set_flag("DOME-FLAG", True)
+                rope_away(game, "DOME")
+            return True
+        if prsi in ("OTIMB", "COFFI"):
+            if tied_to is not None:
+                game.tell("The rope is already attached.")
+            elif in_room(game, prsi):
+                game.tell(f"The rope is fastened to a {game.obj(prsi).name}.")
+                rope_away(game, here)
+                state.timber_tie = prsi
+                if prsi == "COFFI":
+                    state.odesc1["COFFI"] = _string(game, "COFFIN-TIED")
+                else:
+                    state.odesc1["OTIMB"] = _string(game, "TIMBER-TIED")
+                if here == "SLIDE":
+                    game.tell("The rope dangles down the slide.")
+                    game.set_bit(prsi, "NDESCBIT")
+                elif here == "CPANT":
+                    game.tell("The rope dangles down into the darkness.")
+            else:
+                game.tell("It is too clumsy when you are carrying it.")
+            return True
+        return False
+    if verb == "UNTIE":
+        if tied_to is not None or game.flag("DOME-FLAG"):
+            if tied_to is not None:
+                game.clear_bit(tied_to, "NDESCBIT")
+                if tied_to == "COFFI":
+                    state.odesc1["COFFI"] = _string(game, "COFFIN-UNTIED")
+                else:
+                    state.odesc1["OTIMB"] = _string(game, "TIMBER-UNTIED")
+            game.set_flag("DOME-FLAG", False)
+            state.timber_tie = None
+            game.clear_bit("ROPE", "CLIMBBIT")
+            game.clear_bit("ROPE", "NDESCBIT")
+            game.tell("The rope is now untied.")
+        else:
+            game.tell("It is not tied to anything.")
+        return True
+    if verb == "DROP" and here == "DOME" and not game.flag("DOME-FLAG"):
+        game.remove("ROPE")
+        game.insert("ROPE", room_holder("MTORC"))
+        game.tell("The rope drops gently to the floor below.")
+        return True
+    if verb == "TAKE":
+        if game.flag("DOME-FLAG"):
+            game.tell("The rope is tied to the railing.")
+            return True
+        if tied_to is not None:
+            game.tell(f"The rope is tied to a {game.obj(tied_to).name}.")
+            return True
+    return False
+
+
+@object_action("TIMBERS")
+def timbers(game: Game, cmd: Command) -> bool:
+    """TIMBERS: taking what the rope is tied to unties it."""
+    if cmd.verb == "TAKE" and cmd.prso is not None and cmd.prso == game.state.timber_tie:
+        game.tell(f"The rope comes loose as you take the {game.obj(cmd.prso).name}.")
+        game.perform_verb("UNTIE", "ROPE")
+    return False
+
+
+@object_action("SLIDE-ROPE")
+def slide_rope(game: Game, cmd: Command) -> bool:
+    """SLIDE-ROPE: the piece of rope that hangs down the slide."""
+    if cmd.verb == "TAKE":
+        game.tell("What do you think is suspending you in midair?")
+    elif cmd.verb == "DROP":
+        game.tell("You tumble down the chute to the cellar.")
+        go_and_look(game, "CELLA")
+    elif cmd.verb in ("CLDN", "CLUP", "CLUDG"):
+        return False
+    else:
+        game.tell("It's not easy to play with the rope in your position.")
+    return True
+
+
+@verb("UTFRM")
+def untie_from(game: Game, cmd: Command) -> bool:
+    """UNTIE-FROM: only what is tied can be untied from what it is tied to."""
+    state = game.state
+    if (
+        cmd.prso == "ROPE"
+        and ((game.flag("DOME-FLAG") and cmd.prsi == "RAILI") or cmd.prsi == state.timber_tie)
+    ) or (cmd.prso == "BROPE" and state.btie is not None):
+        assert cmd.prso is not None
+        game.perform_verb("UNTIE", cmd.prso)
+    else:
+        game.tell("It's not attached to that!")
+    return True
+
+
+@room_action("TORCH-ROOM")
+def torch_room(game: Game, verb: str) -> bool:
+    if verb == "LOOK":
+        game.tell(_string(game, "TORCH-DESC"))
+        if game.flag("DOME-FLAG"):
+            game.tell(
+                "A large piece of rope descends from the railing above, ending some\n"
+                "five feet above your head."
+            )
+        return True
+    return False
+
+
+@room_action("DOME-ROOM")
+def dome_room(game: Game, verb: str) -> bool:
+    if verb == "LOOK":
+        game.tell(_string(game, "DOME-DESC"))
+        if game.flag("DOME-FLAG"):
+            game.tell(
+                "Hanging down from the railing is a rope which ends about ten feet\n"
+                "from the floor below."
+            )
+        return True
+    if verb == "JUMP":
+        return jigs_up(game, "I'm afraid that the leap you attempted has done you in.")
+    return False
+
+
+@room_action("NO-OBJS")
+def no_objs(game: Game, verb: str) -> bool:
+    """NO-OBJS: the timber room and the shaft: they note whether you came empty-handed, and the
+    bottom of the shaft pays ten points once, for reaching it with a light."""
+    game.set_flag("EMPTY-HANDED", not game.contents_of("PLAYER"))
+    if game.state.location == "BSHAF" and game.lit():
+        points = game.state.counters.get("LIGHT-SHAFT", 10)
+        game.score_upd(points)
+        game.state.counters["LIGHT-SHAFT"] = 0
     return False

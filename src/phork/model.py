@@ -226,6 +226,8 @@ class State:
     thief_room: str = ""  # HROOM: where the thief is, whether or not he can be seen
     thief_index: int = 0  # where HROOMS stands in the source's list of rooms
     thief_flag: bool = False  # HFLAG: he has already done his business in this room
+    room_desc: dict[str, str] = field(default_factory=dict)  # RDESC1 of rooms a puzzle has wrecked
+    munged_room: str = ""  # MUNGED-ROOM: the room the next explosion collapses
     hellos: int = 0  # HS: how often the player has greeted the sailor
     played: float = 0.0  # seconds spent playing, for the TIME verb
     orphan: Orphan = field(default_factory=Orphan)
@@ -266,6 +268,8 @@ class State:
             "timber_tie": self.timber_tie,
             "matobj": self.matobj,
             "sword_demon": self.sword_demon,
+            "room_desc": self.room_desc,
+            "munged_room": self.munged_room,
             "thief_active": self.thief_active,
             "thief_bag": self.thief_bag,
             "thief_room": self.thief_room,
@@ -314,6 +318,8 @@ class State:
             timber_tie=data["timber_tie"],
             matobj=data["matobj"],
             sword_demon=data["sword_demon"],
+            room_desc=dict(data["room_desc"]),
+            munged_room=data["munged_room"],
             thief_active=data["thief_active"],
             thief_bag=list(data["thief_bag"]),
             thief_room=data["thief_room"],
