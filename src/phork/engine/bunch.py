@@ -50,6 +50,7 @@ def frob_lots(game: Game, cmd: Command, objects: list[str]) -> None:
             if game.bit(oid, "TAKEBIT") or game.bit(oid, "TRYTAKEBIT"):
                 game.tell(f"{game.obj(oid).name}:\n  ", end="")
                 found = True
+                cmd.prso = oid  # the source leaves PRSO at the last object it applied the verb to
                 game.perform_verb(verb_id, oid, prsi)
                 if game.state.location != here:
                     break
@@ -64,6 +65,7 @@ def frob_lots(game: Game, cmd: Command, objects: list[str]) -> None:
             return
         for oid in objects:
             game.tell(f"{game.obj(oid).name}:\n  ", end="")
+            cmd.prso = oid
             game.perform_verb(verb_id, oid, prsi)
             if game.state.location != here:
                 break
@@ -109,15 +111,20 @@ def valuables_and_co(
             if valchk(game, mode, oid, but):
                 collected.insert(0, oid)
     elif verb_id == "PUT":
+        full = False
         for source in (room_list, game.contents_of(PLAYER)):
             for oid in source:
                 if len(collected) == LIST_LENGTH and oid != cmd.prsi:
+                    # <RETURN T .RP> only leaves the collecting: what was found is still used
                     game.tell(_string(game, "LOSSTR"))
-                    return True
+                    full = True
+                    break
                 if (source is not room_list or game.bit(oid, "OVISON")) and valchk(
                     game, mode, oid, but
                 ):
                     collected.insert(0, oid)
+            if full:
+                break
     else:
         wrong_verb = True
     if wrong_verb:
@@ -199,6 +206,8 @@ def count(game: Game, cmd: Command) -> bool:
             if game.state.location == "LROOM":
                 game.tell("Your adventure has netted ", end="")
                 numtell(game, len(game.contents_of("O:TCASE")), "treasure")
+            else:
+                return False  # the closing AND of the clause is false away from the living room
         elif prso == "POSSE":
             numtell(game, len(carried), "possession")
         else:

@@ -63,6 +63,8 @@ class Game:
         self.state = state or State.initial(world)
         self.rng = rng or random.Random()
         self.finished = False
+        self.skip_demons = False  # BUGFLAG: a bug report was written, so no demon runs this turn
+        self.restarted = False  # the game began again during this command: nothing else runs
         self.cmd: Command | None = None  # the current command: PRSA, PRSO and PRSI in the source
         self.parse_won = False  # PARSE-WON: the command parsed, which lets clocks run
         self.told = False  # TELL-FLAG: something was printed since the last input
@@ -262,6 +264,28 @@ class Game:
 
     # ---- movement -----------------------------------------------------------------------
 
+    def mung_room(self, room_id: str, text: str) -> None:
+        """MUNG-ROOM: the room is wrecked; entering it only shows `text`."""
+        self.set_room_bit(room_id, "RMUNGBIT")
+        self.state.room_desc[room_id] = text
+
+    def in_room(self, object_id: str) -> bool:
+        """IN-ROOM?: lying here, or in a container that does or that can be searched from here."""
+        holder = self.holder_of(object_id)
+        if holder is None or not holder.startswith("O:"):
+            return holder == room_holder(self.state.location)
+        container = holder[2:]
+        if self.holder_of(container) == room_holder(self.state.location):
+            return True
+        return self.bit(container, "SEARCHBIT") and self.in_room(container)
+
+    def room_of(self, object_id: str) -> str | None:
+        """OROOM, followed through containers: the room an object lies in, if it is in one."""
+        holder = self.holder_of(object_id)
+        while holder is not None and holder.startswith("O:"):
+            holder = self.holder_of(holder[2:])
+        return holder[2:] if holder is not None and holder.startswith("R:") else None
+
     def vehicle_type(self, vehicle: str) -> str | None:
         """OVTYPE: the room flag a vehicle needs (RWATERBIT for a boat); None if it has none."""
         value = self.prop(vehicle, "OVTYPE")
@@ -290,6 +314,11 @@ class Game:
             else:
                 self.tell("You can't go there without a vehicle.")
             return False
+        if self.room_bit(room_id, "RMUNGBIT"):
+            self.tell(
+                self.state.room_desc.get(room_id) or self.world.rooms[room_id].description or ""
+            )
+            return True  # GOTO returns TELL's value: the caller describes the room you are in
         if vehicle is not None:
             self.remove(vehicle)
             self.insert(vehicle, room_holder(room_id))
@@ -349,12 +378,14 @@ class Game:
             raise registry.MissingAction(f"room action {action} (in {room_id})")
         return handler(self, verb)
 
-    def perform_done(self) -> None:
+    def perform_done(self, clear_object: bool = True) -> None:
         """After ROOM-INFO runs a room action it replaces the verb with a no-op (FOO), so the
-        room action is not run a second time for the same command."""
+        room action is not run a second time for the same command. Only the LOOK branch also
+        clears PRSO."""
         if self.cmd is not None:
             self.cmd.verb = "FOO"
-            self.cmd.prso = None
+            if clear_object:
+                self.cmd.prso = None
 
     # ---- clocks ---------------------------------------------------------------------------
 
@@ -464,6 +495,7 @@ class Game:
     def restart(self) -> None:
         """Begin the dungeon again from the first room."""
         self.state = State.initial(self.world)
+        self.restarted = True
         self.cmd = None
         self.parse_won = False
 
@@ -482,16 +514,25 @@ class Game:
             won = not self.vehicle_hook(cmd, "IN") and handler(self, cmd)
             if self.finished:
                 return
+            if self.restarted:
+                self.restarted = False
+                return
             if won:
                 if not was_lit and self.state.location == here and self.lit():
                     from phork.engine.describe import room_info
 
+                    # PERFORM ROOM-INFO LOOK puts the command back as it was typed afterwards
+                    typed = (cmd.verb, cmd.prso, cmd.prsi)
                     room_info(self)
+                    cmd.verb, cmd.prso, cmd.prsi = typed
                 self.apply_room_action(self.state.location, cmd.verb or "")
         if not self.told:
             self.tell("Nothing happens.")
-        self.clock_demon()
-        for daemon in registry.DAEMONS:
-            daemon(self)
+        if self.skip_demons:
+            self.skip_demons = False
+        else:
+            self.clock_demon()
+            for daemon in registry.DAEMONS:
+                daemon(self)
         if self.parse_won:
             self.vehicle_hook(cmd, "OUT")

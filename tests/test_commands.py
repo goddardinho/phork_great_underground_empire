@@ -453,3 +453,34 @@ def test_the_riddle_is_answered_in_quotes() -> None:
     assert game.flag("RIDDLE-FLAG")
     assert game.execute('answer "well"') == "No one seems to be listening."
     assert game.execute("east").startswith("Pearl Room")
+
+
+def test_jumping_where_the_way_down_is_conditional_is_not_fatal() -> None:
+    game = make_game()
+    game.state.location = "DOME"
+    game.set_flag("ALWAYS-LIT", True)
+    assert game.execute("jump") == "Nothing happens."
+    assert game.state.deaths == 0
+
+
+def test_a_pump_in_a_container_lying_here_can_be_used() -> None:
+    game = make_game()
+    game.state.location = "WHOUS"
+    give(game, "LAMP")
+    game.remove("PUMP")
+    game.insert("PUMP", "O:MAILB")
+    game.set_bit("MAILB", "OPENBIT")
+    assert game.execute("pump up lamp") == "How can you inflate that?"
+
+
+def test_a_bug_report_holds_the_demons_for_a_turn() -> None:
+    game = make_game()
+    game.state.location = "WHOUS"
+    game.set_flag("ALWAYS-LIT", True)
+    give(game, "LAMP")
+    game.execute("turn on lamp")
+    before = game.state.clocks["LNTIN"].tick
+    game.execute("bug")
+    assert game.state.clocks["LNTIN"].tick == before
+    game.execute("look")
+    assert game.state.clocks["LNTIN"].tick == before - 1

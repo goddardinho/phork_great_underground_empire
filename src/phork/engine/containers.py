@@ -121,7 +121,7 @@ def fill(game: Game, cmd: Command) -> bool:
         return True
     if cmd.prsi != "WATER":
         return game.perform_verb("PUT", cmd.prsi, prso)
-    return True
+    return False  # filling from water with no routine of its own says nothing
 
 
 @verb("EAT", "DRINK")
@@ -150,6 +150,8 @@ def eat(game: Game, cmd: Command) -> bool:
             )
             if container is not None:
                 game.remove(prso)
+            else:
+                return False  # drinking from a global (a stream): the COND has no value
         else:
             game.tell("I'd like to, but I can't get to it.")
     elif not (food or drink):
@@ -252,8 +254,7 @@ def deflater(game: Game, cmd: Command) -> bool:
 @verb("PMPUP")
 def pumper(game: Game, cmd: Command) -> bool:
     """PUMPER: pumping up means inflating with the pump, which has to be at hand."""
-    here = room_holder(game.state.location)
-    if "PUMP" in game.contents_of(here) or "PUMP" in game.contents_of(PLAYER):
+    if game.in_room("PUMP") or "PUMP" in game.contents_of(PLAYER):
         cmd.prsi, cmd.verb = "PUMP", "INFLA"
         return inflater(game, cmd)
     game.tell("I really don't see how.")

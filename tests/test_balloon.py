@@ -141,7 +141,7 @@ def test_the_parts_of_the_basket_cannot_be_taken() -> None:
     game = flying(burning=False)
     assert game.execute("take wire") == (
         "The braided wire is an integral part of the basket and cannot\n"
-        "be removed.\n The wire might possibly be tied, though."
+        "be removed. The wire might possibly be tied, though."
     )
     assert game.execute("examine wire") == (
         "The braided wire is part of the basket.  It may be manipulated\n"

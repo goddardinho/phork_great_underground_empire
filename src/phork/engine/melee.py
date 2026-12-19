@@ -367,7 +367,8 @@ def diagnose(game: Game, cmd: Command) -> bool:
         game.tell("You are strong enough to take several wounds.")
     if state.deaths != 0:
         game.tell("You have been killed " + ("once." if state.deaths == 1 else "twice."))
-    return True
+        return True
+    return False  # with no deaths the last COND has no value
 
 
 # ---- the verbs that start a fight -------------------------------------------------------

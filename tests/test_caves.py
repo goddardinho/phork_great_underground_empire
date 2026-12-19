@@ -113,3 +113,96 @@ def test_the_slide_room_names_what_the_rope_is_tied_to() -> None:
     assert "A broken timber is lying on the ground here.  Tied to it is a piece\n" in game.execute(
         "look"
     )
+
+
+def test_the_rope_ties_to_the_railing_and_hangs_in_the_dome() -> None:
+    game = at("DOME")
+    game.remove("ROPE")
+    game.state.contents[PLAYER] = ["ROPE"]
+    assert game.execute("tie rope to railing") == (
+        "The rope drops over the side and comes within ten feet of the floor."
+    )
+    assert game.flag("DOME-FLAG") and game.holder_of("ROPE") == "R:DOME"
+    assert game.bit("ROPE", "CLIMBBIT")
+    assert game.execute("tie rope to railing") == "The rope is already attached."
+    assert game.execute("take rope") == "The rope is tied to the railing."
+    assert "Hanging down from the railing is a rope which ends about ten feet" in game.execute(
+        "look"
+    )
+    assert game.execute("untie rope") == "The rope is now untied."
+    assert not game.flag("DOME-FLAG") and not game.bit("ROPE", "CLIMBBIT")
+    assert game.execute("untie rope") == "It is not tied to anything."
+
+
+def test_a_rope_dropped_in_the_dome_falls_to_the_torch_room() -> None:
+    game = at("DOME")
+    game.remove("ROPE")
+    game.state.contents[PLAYER] = ["ROPE"]
+    assert game.execute("drop rope") == "The rope drops gently to the floor below."
+    assert game.holder_of("ROPE") == "R:MTORC"
+
+
+def test_the_leap_from_the_dome_is_fatal() -> None:
+    game = at("DOME")
+    game.apply_room_action("DOME", "JUMP")
+    assert game.flush().startswith("I'm afraid that the leap you attempted has done you in.")
+    assert game.state.deaths == 1
+
+
+def test_the_rope_ties_to_a_timber_in_the_room_only() -> None:
+    game = at("TIMBE")
+    game.remove("ROPE")
+    game.state.contents[PLAYER] = ["ROPE"]
+    assert (
+        game.execute("tie rope to timber")
+        == ("The rope is fastened to a broken timber.\n")[:-1] + ""
+    )
+    assert game.state.timber_tie == "OTIMB" and game.holder_of("ROPE") == "R:TIMBE"
+    assert game.execute("tie rope to timber") == "The rope is already attached."
+    assert game.execute("take rope") == "The rope is tied to a broken timber."
+    out = game.execute("take timber")
+    assert out.startswith(
+        "The rope comes loose as you take the broken timber.\nThe rope is now untied."
+    )
+    assert game.state.timber_tie is None
+    assert game.world.strings["TIMBER-UNTIED"] == game.prop("OTIMB", "ODESC1")
+
+
+def test_tying_the_rope_to_something_else() -> None:
+    game = at("TIMBE")
+    game.remove("ROPE")
+    game.state.contents[PLAYER] = ["ROPE", "LAMP"]
+    assert game.execute("tie rope to lamp") == "There is nothing it can be tied to."
+    game.state.contents[PLAYER] = ["OTIMB", "ROPE"]
+    game.remove("OTIMB")
+    game.state.contents[PLAYER] = ["OTIMB", "ROPE"]
+    assert game.execute("tie rope to timber") == "It is too clumsy when you are carrying it."
+
+
+def test_untying_from_what_it_is_tied_to() -> None:
+    game = at("DOME")
+    game.remove("ROPE")
+    game.insert("ROPE", "R:DOME")
+    assert game.execute("untie rope from railing") == "It's not attached to that!"
+    game.remove("ROPE")
+    game.state.contents[PLAYER] = ["ROPE"]
+    game.execute("tie rope to railing")
+    assert game.execute("untie rope from railing") == "The rope is now untied."
+
+
+def test_the_slide_rope() -> None:
+    game = at("WHOUS")
+    game.insert("SROPE", "R:WHOUS")
+    game.perform_verb("TAKE", "SROPE")
+    assert game.flush() == "What do you think is suspending you in midair?\n"
+    game.perform_verb("EXAMI", "SROPE")
+    assert game.flush() == "It's not easy to play with the rope in your position.\n"
+
+
+def test_the_shaft_pays_once_for_a_light() -> None:
+    game = at("BSHAF")
+    before = game.state.score
+    game.apply_room_action("BSHAF", "GO-IN")
+    assert game.state.score == before + 10 and game.flag("EMPTY-HANDED")
+    game.apply_room_action("BSHAF", "GO-IN")
+    assert game.state.score == before + 10

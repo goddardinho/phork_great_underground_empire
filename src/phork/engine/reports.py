@@ -143,6 +143,7 @@ def report_header(game: Game, feature: bool) -> str:
 def bugger(game: Game, feature: bool) -> None:
     """BUGGER: ask for the text and append it to the bug file."""
     kind = "Feature" if feature else "Bug"
+    game.skip_demons = True  # <SETG BUGFLAG T>: the demons wait while the report is written
     game.tell("Hold on...")
     if not game.store.append(BUG_FILE, ""):
         game.tell("Bug report not possible?")

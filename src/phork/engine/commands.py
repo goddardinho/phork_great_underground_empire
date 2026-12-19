@@ -71,10 +71,11 @@ def leaper(game: Game, cmd: Command) -> bool:
         else:
             game.tell("That would be a good trick.")
     elif (down := here.exits.get("DOWN")) is not None:
-        if down.kind == "blocked" or (
-            down.kind == "conditional" and not game.flag(down.flag or "")
-        ):
+        # only a blocked exit is fatal: the source tests `<NOT <CXFLAG ...>>` of a conditional
+        # exit, but CXFLAG is the flag's atom, which is never false
+        if down.kind == "blocked":
             return jigs_up(game, game.pick_one("JUMPLOSS"))
+        return False
     else:
         game.tell(game.pick_one("WHEEEEE"))
     return True
@@ -224,7 +225,8 @@ def maker(game: Game, cmd: Command) -> bool:
             game.remove(coins)
         else:
             game.tell("No one is listening.")
-    return True
+        return True
+    return False  # making anything else says nothing
 
 
 # ---- waiting ----------------------------------------------------------------------------
@@ -322,6 +324,8 @@ def shaker(game: Game, cmd: Command) -> bool:
             game.remove(oid)
             game.insert(oid, room_holder(game.state.location))
         game.tell("All of the objects spill onto the floor.")
+    else:
+        return False  # nothing to say: the COND has no value, so no room action
     return True
 
 
@@ -374,9 +378,8 @@ def alarm(game: Game, cmd: Command) -> bool:
     """ALARM"""
     prso = _object(cmd)
     if game.bit(prso, "SLEEPBIT"):
-        game.object_action(cmd)
-    else:
-        game.tell(f"The {_name(game, prso)} isn't sleeping.")
+        return game.object_action(cmd)
+    game.tell(f"The {_name(game, prso)} isn't sleeping.")
     return True
 
 
@@ -530,7 +533,8 @@ def room_obj(game: Game, cmd: Command) -> bool:
     room_info(game, 1)
     if not game.told:
         game.tell("I see no objects here.")
-    return True
+        return True
+    return False  # the COND has no value when something was listed, so no room action runs
 
 
 # ---- time -------------------------------------------------------------------------------
@@ -605,6 +609,8 @@ def answer(game: Game, cmd: Command) -> bool:
         if correct(game, quoted, ("WELL",)):
             game.set_flag("RIDDLE-FLAG", True)
             game.tell("There is a clap of thunder and the east door opens.")
+        else:
+            return False  # a wrong answer says nothing
     elif game.state.location == END_GAME_DOOR:
         raise MissingAction("the Inquisitor's questions (INQUISITOR)")
     else:
@@ -630,6 +636,8 @@ def play(game: Game, cmd: Command) -> bool:
             f"You are so engrossed in the role of the {_name(game, prso)}"
             "that\nyou kill yourself, just as he would have done!",
         )
+    else:
+        return False
     return True
 
 
