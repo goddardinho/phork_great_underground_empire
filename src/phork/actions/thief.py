@@ -194,10 +194,12 @@ def _hack_room(game: Game, room: str, here_room: str) -> None:
         # the player is in the maze too: he is heard rather than seen
         for item in list(game.contents_of(room_holder(room))):
             if game.bit(item, "TAKEBIT") and game.bit(item, "OVISON") and game.prob(40):
+                # a flag of 3 is a line break before and after, and <TELL "" 1> adds another
                 game.tell(
-                    'You hear, off in the distance, someone saying "My, I wonder what\nthis fine '
+                    '\nYou hear, off in the distance, someone saying "My, I wonder what\nthis fine '
                     f'{_name(game, item)} is doing here."'
                 )
+                game.tell("")
                 if game.prob(60, 80):
                     game.remove(item)
                     game.set_bit(item, "TOUCHBIT")
@@ -322,17 +324,19 @@ def robber_function(game: Game, cmd: Command) -> bool:
                 if item in ("CHALI", THIEF):
                     continue
                 game.set_bit(item, "OVISON")
+                # a flag of 2 is a line break before the text and none after it
                 if not announced:
                     announced = True
                     game.tell(
-                        "As the thief dies, the power of his magic decreases, and his\n"
-                        "treasures reappear:"
+                        "\nAs the thief dies, the power of his magic decreases, and his\n"
+                        "treasures reappear:",
+                        end="",
                     )
-                line = f"  A {_name(game, item)}"
+                game.tell(f"\n  A {_name(game, item)}", end="")
                 inside = game.contents_of(object_holder(item))
                 if inside and game.see_inside(item):
-                    line += f", with {print_contents(game, inside)}"
-                game.tell(line)
+                    game.tell(", with ")
+                    game.tell(print_contents(game, inside), end="")
         state.thief_active = False
         return True
     if verb == "1ST?":

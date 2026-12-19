@@ -51,8 +51,11 @@ def test_the_burning_fuse_blows_up_the_brick_where_you_stand() -> None:
     assert "Now you've done it." in out and game.state.deaths == 1
     assert game.room_bit("ATTIC", "RMUNGBIT") and game.holder_of("FUSE") is None
     assert game.state.location != "ATTIC"
-    assert game.goto("ATTIC") is False
-    assert game.flush().endswith("The way is blocked by debris from an explosion.\n")
+    here = game.state.location
+    game.flush()
+    # GOTO returns TELL's value: the player stays and the caller describes where they are
+    assert game.goto("ATTIC") is True and game.state.location == here
+    assert game.flush() == "The way is blocked by debris from an explosion.\n"
 
 
 def test_a_fuse_that_burns_alone_burns_into_nothingness() -> None:

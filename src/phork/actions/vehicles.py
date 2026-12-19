@@ -354,7 +354,8 @@ def basket_part(game: Game, cmd: Command) -> bool:
     assert cmd.prso is not None
     name = _name(game, cmd.prso)
     if cmd.verb == "TAKE":
-        game.tell(f"The {name} is an integral part of the basket and cannot\nbe removed.")
+        # the flag 0 of the first TELL keeps the line open for the second
+        game.tell(f"The {name} is an integral part of the basket and cannot\nbe removed.", end="")
         if cmd.prso == "BROPE":
             game.tell(" The wire might possibly be tied, though.")
         else:

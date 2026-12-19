@@ -165,7 +165,7 @@ def room_info(game: Game, full: int | None = None, cmd: Command | None = None) -
 
     if full is None and room.action is not None:
         game.apply_room_action(room.id, "GO-IN")
-        game.perform_done()
+        game.perform_done(clear_object=False)
     return True
 
 

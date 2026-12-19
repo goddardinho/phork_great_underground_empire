@@ -9,7 +9,8 @@ from __future__ import annotations
 
 from phork.engine.game import Game
 from phork.engine.parser import Command
-from phork.engine.registry import MissingAction, object_action, room_action
+from phork.engine.registry import object_action, room_action
+from phork.engine.reports import bugger
 from phork.model import room_holder
 
 TEMPLE_ALTAR = "TEMP2"
@@ -76,7 +77,8 @@ def dead_function(game: Game, cmd: Command) -> bool:
             game.tell("Although there is no light, the room seems dimly illuminated.")
         return False
     if verb in ("BUG", "FEATU"):
-        raise MissingAction(f"bug reports: {verb}")
+        bugger(game, verb == "FEATU")
+        return True
     if verb == "PRAY":
         if game.state.location == TEMPLE_ALTAR:
             game.set_bit("LAMP", "OVISON")

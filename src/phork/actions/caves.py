@@ -158,17 +158,6 @@ def sledg_room(game: Game, verb: str) -> bool:
 # ---- the rope and the dome ----------------------------------------------------------------
 
 
-def in_room(game: Game, object_id: str) -> bool:
-    """IN-ROOM?: lying here, or in a container that does or that can be searched from here."""
-    holder = game.holder_of(object_id)
-    if holder is None or not holder.startswith("O:"):
-        return holder == room_holder(game.state.location)
-    container = holder[2:]
-    if game.holder_of(container) == room_holder(game.state.location):
-        return True
-    return game.bit(container, "SEARCHBIT") and in_room(game, container)
-
-
 def rope_away(game: Game, room: str) -> None:
     """ROPE-AWAY: the rope hangs where it was tied; if it was carried it is put down there."""
     game.set_bit("ROPE", "CLIMBBIT")
@@ -221,7 +210,7 @@ def rope_function(game: Game, cmd: Command) -> bool:
         if prsi in ("OTIMB", "COFFI"):
             if tied_to is not None:
                 game.tell("The rope is already attached.")
-            elif in_room(game, prsi):
+            elif game.in_room(prsi):
                 game.tell(f"The rope is fastened to a {game.obj(prsi).name}.")
                 rope_away(game, here)
                 state.timber_tie = prsi
@@ -302,7 +291,7 @@ def untie_from(game: Game, cmd: Command) -> bool:
         and ((game.flag("DOME-FLAG") and cmd.prsi == "RAILI") or cmd.prsi == state.timber_tie)
     ) or (cmd.prso == "BROPE" and state.btie is not None):
         assert cmd.prso is not None
-        game.perform_verb("UNTIE", cmd.prso)
+        return game.perform_verb("UNTIE", cmd.prso)
     else:
         game.tell("It's not attached to that!")
     return True

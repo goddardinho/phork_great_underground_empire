@@ -102,6 +102,7 @@ def walk(game: Game, cmd: Command) -> bool:
             else:
                 game.state.parse_cont = None
                 game.tell("You can't go that way.")
+        return not told_where  # with NL set the COND has no value: no room action
     elif exit_ is None:
         if dark:
             return jigs_up(game, "Oh, no!  You walked into the slavering fangs of a lurking grue.")
@@ -251,14 +252,17 @@ def dropper(game: Game, cmd: Command) -> bool:
         assert container is not None
         if not game.bit(container, "OPENBIT"):
             game.tell(f"The {_name(game, container)} is closed.")
-            return False
+            return True  # a bare <RETURN> returns T
     game.remove(prso)
     game.insert(prso, room_holder(game.state.location))
-    if not game.object_action(cmd):
-        if cmd.verb == "DROP":
-            game.tell("Dropped.")
-        elif cmd.verb == "THROW":
-            game.tell("Thrown.")
+    if game.object_action(cmd):
+        return True
+    if cmd.verb == "DROP":
+        game.tell("Dropped.")
+    elif cmd.verb == "THROW":
+        game.tell("Thrown.")
+    else:
+        return False  # giving or pouring with nothing to say: the final COND has no value
     return True
 
 
