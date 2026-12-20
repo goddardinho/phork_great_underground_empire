@@ -110,7 +110,7 @@ def fill(game: Game, cmd: Command) -> bool:
     """FILL: with water where there is some, else it asks with what."""
     prso = _object(cmd)
     if cmd.prsi is None:
-        if "RGWATER" in game.room.global_bits:
+        if "RGWATER" in game.room_gbits():
             cmd.prsi = "GWATE"
         else:
             game.tell("With what?")

@@ -264,6 +264,12 @@ class Game:
 
     # ---- movement -----------------------------------------------------------------------
 
+    def room_gbits(self, room_id: str | None = None) -> frozenset[str]:
+        """RGLOBAL of a room: the global objects (water, the house, ...) that can be named in it,
+        including those a puzzle has added."""
+        room_id = room_id or self.state.location
+        return self.world.rooms[room_id].global_bits | self.state.room_gbits.get(room_id, set())
+
     def mung_room(self, room_id: str, text: str) -> None:
         """MUNG-ROOM: the room is wrecked; entering it only shows `text`."""
         self.set_room_bit(room_id, "RMUNGBIT")
