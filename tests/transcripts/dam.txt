@@ -1,0 +1,62 @@
+# Flood Control Dam #3: the bolt, the gates, the leak in the maintenance room.
+# Expected text is derived from the MDL source (act1.mud DAM-ROOM, BOLT-FUNCTION, DBUTTONS,
+# MAINT-ROOM, LEAK-FUNCTION, TUBE-FUNCTION, RESERVOIR-*), not from the engine. The first lines
+# set the scene: the way to the dam goes through the troll, the maze and the round room.
+#@ goto DAM
+#@ give WRENC
+#@ give PUTTY
+#@ give LAMP
+Dam
+You are standing on the top of the Flood Control Dam #3, which was
+quite a tourist attraction in times far distant.  There are paths to
+the north, south, east, and down.
+The sluice gates on the dam are closed.  Behind the dam, there can be
+seen a wide lake.  A small stream is formed by the runoff from the
+lake.
+There is a control panel here.  There is a large metal bolt on the 
+panel. Above the bolt is a small green plastic bubble.
+
+# The maintenance room is dark.
+> turn on lamp
+The lamp is now on.
+
+# The bolt will not turn until the gates have been enabled with the yellow button.
+> turn bolt with wrench
+The bolt won't turn with your best effort.
+> turn bolt with putty
+The bolt won't turn using the viscous material.
+#@ goto MAINT
+> push yellow button
+Click.
+#@ goto DAM
+> look
+Dam
+You are standing on the top of the Flood Control Dam #3, which was
+quite a tourist attraction in times far distant.  There are paths to
+the north, south, east, and down.
+The sluice gates on the dam are closed.  Behind the dam, there can be
+seen a wide lake.  A small stream is formed by the runoff from the
+lake.
+There is a control panel here.  There is a large metal bolt on the 
+panel. Above the bolt is a small green plastic bubble.
+The green bubble is glowing.
+> turn bolt with wrench
+The sluice gates open and water pours through the dam.
+> turn bolt with wrench
+The sluice gates close and water starts to collect behind the dam.
+
+# The blue button springs a leak; the water rises each turn until the putty stops it.
+#@ goto MAINT
+> push blue button
+There is a rumbling sound and a stream of water appears to burst
+from the east wall of the room (apparently, a leak has occurred in a
+pipe.)
+The water level here is now up to your shin.
+> push blue button
+The blue button appears to be jammed.
+The water level here is now up to your shin.
+> plug leak with putty
+By some miracle of elven technology, you have managed to stop the
+leak in the dam.
+> push blue button
+The blue button appears to be jammed.

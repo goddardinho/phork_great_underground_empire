@@ -483,7 +483,7 @@ class Parser:
     def this_it(self, name: str, oid: str, adj: str | None, glob: bool) -> bool:
         """THIS-IT?: does the word (and adjective) describe this object?"""
         obj = self.g.obj(oid)
-        if glob and not (obj.global_bit is None or obj.global_bit in self.g.room.global_bits):
+        if glob and not (obj.global_bit is None or obj.global_bit in self.g.room_gbits()):
             return False
         if not self.g.bit(oid, "OVISON") or name not in obj.names:
             return False
@@ -578,7 +578,7 @@ class Parser:
             candidate = self.vocab.objects.get(name)
             if candidate is not None:
                 obj = g.obj(candidate)
-                if obj.global_bit is not None and obj.global_bit in g.room.global_bits:
+                if obj.global_bit is not None and obj.global_bit in g.room_gbits():
                     return candidate
         return None
 

@@ -7,6 +7,7 @@ source, and tests/test_provenance.py checks that every message here occurs there
 
 from phork.actions import caves as _caves  # noqa: F401
 from phork.actions import containers as _containers  # noqa: F401
+from phork.actions import dam as _dam  # noqa: F401
 from phork.actions import explosives as _explosives  # noqa: F401
 from phork.actions import forest as _forest  # noqa: F401
 from phork.actions import hades as _hades  # noqa: F401
