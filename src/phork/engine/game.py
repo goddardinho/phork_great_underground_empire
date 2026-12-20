@@ -12,6 +12,7 @@ import time
 from collections.abc import Callable
 
 from phork.engine import registry
+from phork.engine.actors import Slots, move_actor
 from phork.engine.parser import Command, Parser, Token, lex, quoted_parts
 from phork.engine.services import SCRIPT_FILE, EndOfInput, FileStore, MemoryStore, Reader
 from phork.model import PLAYER, GameObject, Room, State, Syntax, World, object_holder, room_holder
@@ -72,7 +73,15 @@ class Game:
         self.bunch: list[str] = []  # BUNCH: the objects of the current "x, y and z"
         self.bunch_verb: str | None = None  # OBVERB of *BUN*: the verb applied to each
         self.bunch_syn: Syntax | None = None  # BUNCH-SYN
+        self.fromdir: str | None = None  # FROMDIR: the direction the player last arrived by
+        self.winner: str | None = None  # WINNER: the actor being told what to do, or None
+        self.parked: Slots | None = None  # the player's room, inventory... while an actor acts
         self._out: list[str] = []
+
+    @property
+    def player_room(self) -> str:
+        """AROOM of the player, which is not the room being acted in while an actor acts."""
+        return self.parked.location if self.parked is not None else self.state.location
 
     # ---- output -------------------------------------------------------------------------
 
@@ -332,6 +341,8 @@ class Game:
                 self.state.room_desc.get(room_id) or self.world.rooms[room_id].description or ""
             )
             return True  # GOTO returns TELL's value: the caller describes the room you are in
+        if self.winner is not None:
+            move_actor(self, self.winner, room_id)
         if vehicle is not None:
             self.remove(vehicle)
             self.insert(vehicle, room_holder(room_id))
@@ -530,6 +541,8 @@ class Game:
             if self.restarted:
                 self.restarted = False
                 return
+            if self.cmd is not None:
+                cmd = self.cmd  # telling an actor leaves the actor's command behind
             if won:
                 if not was_lit and self.state.location == here and self.lit():
                     from phork.engine.describe import room_info

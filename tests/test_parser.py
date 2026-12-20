@@ -1,6 +1,8 @@
 from __future__ import annotations
 
-from phork.engine import Game
+import pytest
+
+from phork.engine import Game, registry
 from phork.engine.parser import Command, Parser, lex
 from phork.model import PLAYER, State
 from tests.helpers import make_game
@@ -152,14 +154,12 @@ def test_blank_and_comment_lines_do_nothing() -> None:
     assert game.state.moves == 0
 
 
-def test_a_command_that_says_nothing_prints_nothing_happens() -> None:
+def test_a_command_that_says_nothing_prints_nothing_happens(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     game = make_game()
-    registry_verbs = __import__("phork.engine.registry", fromlist=["VERBS"]).VERBS
-    registry_verbs["WAIT"] = lambda g, c: True
-    try:
-        assert game.execute("wait") == "Nothing happens."
-    finally:
-        del registry_verbs["WAIT"]
+    monkeypatch.setitem(registry.VERBS, "WAIT", lambda g, c: True)
+    assert game.execute("wait") == "Nothing happens."
 
 
 def test_parser_state_survives_a_save_round_trip() -> None:

@@ -6,6 +6,7 @@ what a ghost can do) and scatter what was carried; the third ends the game.
 
 from __future__ import annotations
 
+from phork.engine.actors import GRAVE
 from phork.engine.describe import PLAYER_OBJECT
 from phork.engine.game import Game
 from phork.engine.registry import MissingAction
@@ -76,10 +77,16 @@ def finish(game: Game) -> None:
     game.finished = True
 
 
-def jigs_up(game: Game, desc: str) -> bool:
-    """JIGS-UP: the player dies. The source also handles actors dying and the end game;
-    neither exists yet."""
+def jigs_up(game: Game, desc: str, player: bool = False) -> bool:
+    """JIGS-UP: the player dies, or the actor being told what to do (unless `player`). The
+    source also handles the end game, which does not exist yet."""
     state = game.state
+    if game.winner is not None and not player:
+        game.tell(desc)
+        game.tell(f"The {game.name(game.winner)} has died.")
+        game.remove(game.winner)
+        state.location = GRAVE
+        return True
     if game.holder_of("LAMP") == room_holder(PUZZLE_ROOM):
         raise MissingAction("JIGS-UP: the lamp is in the puzzle room (CPOBJS)")
     game.tell(desc)

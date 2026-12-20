@@ -219,6 +219,8 @@ class State:
     btie: str | None = None  # BTIE!-FLAG: the hook the balloon is tied to
     timber_tie: str | None = None  # TIMBER-TIE!-FLAG: what the rope in the dome is tied to
     matobj: str | None = None  # MATOBJ: what lies on the mat in front of the palantir's door
+    scol_room: str | None = "BKVW"  # SCOL-ROOM: where the bank's curtain of light leads
+    scol_active: str = "FCHMP"  # SCOL-ACTIVE: the room whose walls you can pass through
     counters: dict[str, int] = field(default_factory=dict)  # BEACH-DIG and GUANO-DIG
     sword_demon: bool = False  # the sword's demon is watching (it is switched on by taking it)
     thief_active: bool = True  # HACTION of the thief's demon: false while he is out or dead
@@ -269,6 +271,8 @@ class State:
             "btie": self.btie,
             "timber_tie": self.timber_tie,
             "matobj": self.matobj,
+            "scol_room": self.scol_room,
+            "scol_active": self.scol_active,
             "sword_demon": self.sword_demon,
             "room_desc": self.room_desc,
             "odesc2": self.odesc2,
@@ -321,6 +325,8 @@ class State:
             btie=data["btie"],
             timber_tie=data["timber_tie"],
             matobj=data["matobj"],
+            scol_room=data["scol_room"],
+            scol_active=data["scol_active"],
             sword_demon=data["sword_demon"],
             room_desc=dict(data["room_desc"]),
             odesc2=dict(data["odesc2"]),

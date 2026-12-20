@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+from phork.engine.actors import actor_holder
 from phork.engine.game import Game
 from phork.engine.parser import Command
-from phork.engine.registry import MissingAction
 from phork.model import PLAYER, object_holder, room_holder
 
 INDENT = ""  # INDENTSTR: the top-level indent is empty; nested containers add one space each
@@ -121,8 +121,16 @@ def room_info(game: Game, full: int | None = None, cmd: Command | None = None) -
     vehicle = game.state.vehicle
     fullq = room.id not in game.state.seen_rooms
     describe_room = full is None or bool(full & 2)
+    if game.cmd is not None and game.cmd.direction is not None:
+        game.fromdir = game.cmd.direction
 
     if describe_room:
+        if game.state.location != game.player_room:
+            # an actor walked somewhere the player is not
+            game.tell("Done.")
+            if game.cmd is not None:
+                game.cmd.verb = "GO-IN"
+            return True
         if cmd is not None and cmd.prso is not None:
             _examine(game, cmd.prso, cmd)
             return True
@@ -158,8 +166,8 @@ def room_info(game: Game, full: int | None = None, cmd: Command | None = None) -
             if oid != vehicle and long_desc_obj(game, oid, full, fullq, first, tail):
                 first = False
             if game.bit(oid, "ACTORBIT"):
-                raise MissingAction("actors in room descriptions")
-            if game.see_inside(oid):
+                inventory(game, actor=oid)
+            elif game.see_inside(oid):
                 brief = game.flag("SUPER-BRIEF") or game.flag("BRIEF")
                 print_cont(game, oid, INDENT, True if full else not brief)
 
@@ -169,14 +177,19 @@ def room_info(game: Game, full: int | None = None, cmd: Command | None = None) -
     return True
 
 
-def inventory(game: Game) -> bool:
-    """INVENT"""
+def inventory(game: Game, actor: str | None = None) -> bool:
+    """INVENT: what the player, or an actor (by default the one acting), carries."""
+    actor = actor or game.winner
+    holder = PLAYER if actor is None or actor == game.winner else actor_holder(actor)
     listed = False
-    for oid in game.contents_of(PLAYER):
+    for oid in game.contents_of(holder):
         if not game.bit(oid, "OVISON"):
             continue
         if not listed:
-            game.tell("You are carrying:")
+            if actor is None:
+                game.tell("You are carrying:")
+            else:
+                game.tell(f"The {game.name(actor)} is carrying:")
             listed = True
         game.tell(f"A {game.name(oid)}", end="")
         inner = game.contents_of(object_holder(oid))
@@ -184,6 +197,6 @@ def inventory(game: Game) -> bool:
             game.tell(" with ", end="")
             game.tell(print_contents(game, inner), end="")
         game.tell("")
-    if not listed:
+    if not listed and actor is None:
         game.tell("You are empty handed.")
     return True

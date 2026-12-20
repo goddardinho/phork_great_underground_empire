@@ -3,8 +3,9 @@ lead to one place (act1.mud, act3.mud, act4.mud). Importing this module register
 
 from __future__ import annotations
 
+from phork.engine.bunch import valuables_and_co
 from phork.engine.death import jigs_up
-from phork.engine.describe import room_info
+from phork.engine.describe import PLAYER_OBJECT, room_info
 from phork.engine.game import Game
 from phork.engine.parser import Command
 from phork.engine.registry import exit_action, object_action, room_action, verb
@@ -57,7 +58,7 @@ def magnet_room(game: Game, verb: str) -> bool:
         return True
     if verb == "GO-IN" and game.flag("CAROUSEL-FLIP"):
         if game.flag("CAROUSEL-ZOOM"):
-            return jigs_up(game, _string(game, "SPINDIZZY"))
+            return jigs_up(game, _string(game, "SPINROBOT" if game.winner else "SPINDIZZY"))
         game.tell("As you enter, your compass starts spinning wildly.")
     return False
 
@@ -136,6 +137,24 @@ def slider(game: Game, object_id: str) -> None:
     game.remove(object_id)
     if object_id != "WATER":
         game.insert(object_id, room_holder("CELLA"))
+
+
+@object_action("SLIDE-FUNCTION")
+def slide_function(game: Game, cmd: Command) -> bool:
+    """SLIDE-FUNCTION: the chute itself; you, or anything you put in it, ends up in the cellar."""
+    if cmd.verb == "GTHRO" or (cmd.verb == "PUT" and cmd.prso == PLAYER_OBJECT):
+        game.tell("You tumble down the slide....")
+        go_and_look(game, "CELLA")
+        return True
+    if cmd.verb == "PUT":
+        assert cmd.prso is not None
+        if cmd.prso == game.state.timber_tie:
+            game.state.timber_tie = None
+        if game.bit(cmd.prso, "TAKEBIT") and cmd.prso in ("VALUA", "EVERY"):
+            return valuables_and_co(game, cmd)
+        slider(game, cmd.prso)
+        return True
+    return False
 
 
 @room_action("INSLIDE")

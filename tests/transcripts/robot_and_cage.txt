@@ -1,0 +1,74 @@
+# The robot and the cage: telling the robot to push the carousel's buttons, and the steel cage
+# that falls when the crystal sphere is taken. Expected text is derived from the MDL source
+# (act3.mud ROBOT-ACTOR, BUTTONS, SPHERE-FUNCTION, CAGED-ROOM; rooms.mud COMMAND), the scene is
+# set because the way here is long.
+#@ goto MAGNE
+#@ flag ALWAYS-LIT
+Low Room
+You are in a room with a low ceiling which is circular in shape. 
+There are exits to the east and the southeast.
+There is a green piece of paper here.
+There is a robot here.
+
+> tell robot "yell"
+"I am only a stupid robot and cannot perform that command."
+
+> tell robot "east"
+"Whirr, buzz, click!"
+Done.
+
+> east
+Machine Room
+This is a large room full of assorted heavy machinery.  The room
+smells of burned resistors. The room is noisy from the whirring
+sounds of the machines. Along one wall of the room are three buttons
+which are, respectively, round, triangular, and square.  Naturally,
+above these buttons are instructions written in EBCDIC.  A large sign
+in English above all the buttons says
+		'DANGER -- HIGH VOLTAGE '.
+There are exits to the west and the south.
+There is a robot here.
+
+> tell robot "push square button"
+"Whirr, buzz, click!"
+The whirring increases in intensity slightly.
+
+> tell robot "push round button"
+"Whirr, buzz, click!"
+The whirring decreases in intensity slightly.
+
+> tell robot "south"
+"Whirr, buzz, click!"
+Done.
+
+> south
+Dingy Closet
+This is a dingy closet adjacent to the machine room.  On one wall
+is a small sticker which says
+		Protected by
+		  FROBOZZ
+	     Magic Alarm Company
+	      (Hello, footpad!)
+
+There is a robot here.
+There is a beautiful white crystal sphere here.
+
+> take sphere
+As you reach for the sphere, a steel cage falls from the ceiling
+to entrap you.  To make matters worse, poisonous gas starts coming
+into the room.
+A 'lean and hungry' gentleman just wandered through, carrying a
+large bag.  Finding nothing of value, he left disgruntled.
+
+> look
+Cage
+You are trapped inside a steel cage.
+
+> tell robot "raise cage"
+The cage shakes and is hurled across the room.
+
+> take sphere
+Taken.
+
+> push square button
+I can't see any square button here.
