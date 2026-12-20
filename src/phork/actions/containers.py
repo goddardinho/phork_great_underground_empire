@@ -72,13 +72,13 @@ def water_function(game: Game, cmd: Command) -> bool:
         if vehicle is not None and (
             vehicle == cmd.prsi or (cmd.prsi is None and game.holder_of(water) != f"O:{vehicle}")
         ):
-            game.tell(f"There is now a puddle in the bottom of the {game.obj(vehicle).name}.")
+            game.tell(f"There is now a puddle in the bottom of the {game.name(vehicle)}.")
             assert cmd.prso is not None
             game.remove(cmd.prso)  # (which leaves it in no container, so it is always put in)
             game.insert(cmd.prso, object_holder(vehicle))
         elif cmd.prsi is not None and cmd.prsi != BOTTLE:
             game.tell(
-                f"The water leaks out of the {game.obj(cmd.prsi).name} and evaporates immediately."
+                f"The water leaks out of the {game.name(cmd.prsi)} and evaporates immediately."
             )
             game.remove(water)
         elif BOTTLE in game.contents_of(PLAYER):
@@ -101,7 +101,7 @@ def water_function(game: Game, cmd: Command) -> bool:
     elif cmd.verb in ("DROP", "POUR", "GIVE"):
         game.remove(WATER)
         if vehicle is not None:
-            game.tell(f"There is now a puddle in the bottom of the {game.obj(vehicle).name}.")
+            game.tell(f"There is now a puddle in the bottom of the {game.name(vehicle)}.")
             game.insert(WATER, object_holder(vehicle))
         else:
             game.tell("The water spills to the floor and evaporates immediately.")

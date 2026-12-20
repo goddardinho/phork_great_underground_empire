@@ -59,7 +59,7 @@ def test_dark_room_hides_objects_and_blocks_naming() -> None:
     for command in ("north", "east", "open window", "west", "up"):
         game.execute(command)
     assert game.state.location == "ATTIC" and not game.lit()
-    assert game.execute("take torch") == "It is too dark in here to see."
+    assert game.execute("take gnome") == "It is too dark in here to see."
 
 
 def test_carried_lit_lamp_lights_a_dark_room() -> None:
@@ -73,9 +73,9 @@ def test_carried_lit_lamp_lights_a_dark_room() -> None:
 
 def test_unported_behaviour_fails_loudly() -> None:
     game = make_game()
-    game.insert("TORCH", "R:WHOUS")
-    with pytest.raises(MissingAction, match="TORCH-OBJECT"):
-        game.execute("take torch")
+    game.insert("GNOME", "R:WHOUS")
+    with pytest.raises(MissingAction, match="GNOME-FUNCTION"):
+        game.execute("take gnome")
     with pytest.raises(MissingAction, match="verb INCAN"):
         game.execute("incant")
 

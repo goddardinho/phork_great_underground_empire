@@ -43,7 +43,7 @@ def through(game: Game, cmd: Command) -> bool:
     if prso == SCOL or (game.state.location == "BKBOX" and prso == SCOL_WALL):
         raise MissingAction("the curtain of light (SCOL-THROUGH)")
     if not game.bit(prso, "TAKEBIT"):
-        game.tell(f"You hit your head against the {game.obj(prso).name} as you attempt this feat.")
+        game.tell(f"You hit your head against the {game.name(prso)} as you attempt this feat.")
     elif prso not in game.contents_of(room_holder(game.state.location)):
         game.tell("That would involve quite a contortion!")
     else:
@@ -90,7 +90,7 @@ def follow(game: Game, cmd: Command) -> bool:
     told to; that needs the end game.)"""
     if cmd.prso is not None:
         if game.bit(cmd.prso, "VILLAIN"):
-            game.tell(f"The {game.obj(cmd.prso).name} eludes you.")
+            game.tell(f"The {game.name(cmd.prso)} eludes you.")
         else:
             game.tell("I don't enjoy leading crazies through the dungeon.")
     else:
@@ -117,7 +117,7 @@ def command(game: Game, cmd: Command) -> bool:
     if game.bit(prso, "ACTORBIT"):
         raise MissingAction(f"commands to {prso} (an actor)")
     if game.bit(prso, "VICBIT"):
-        game.tell(f"The {game.obj(prso).name} pays no attention.")
+        game.tell(f"The {game.name(prso)} pays no attention.")
     else:
         game.tell("You cannot talk to that!")
     return True

@@ -13,6 +13,7 @@ from phork.engine.commands import played_for
 from phork.engine.game import Game
 from phork.engine.parser import Command
 from phork.engine.registry import verb
+from phork.engine.services import EndOfInput
 
 BUG_FILE = "ZORK.BUG"
 BUFFER = 3000  # <ISTRING 3000>
@@ -101,7 +102,10 @@ def read_report(game: Game) -> str | None:
         return None
     prompt = game.flush()
     while True:
-        line = reader(prompt)
+        try:
+            line = reader(prompt)
+        except EndOfInput:
+            break
         prompt = ""
         if ALTMODE in line:
             lines.append(line.split(ALTMODE, 1)[0])

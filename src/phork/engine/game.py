@@ -13,7 +13,7 @@ from collections.abc import Callable
 
 from phork.engine import registry
 from phork.engine.parser import Command, Parser, Token, lex, quoted_parts
-from phork.engine.services import SCRIPT_FILE, FileStore, MemoryStore, Reader
+from phork.engine.services import SCRIPT_FILE, EndOfInput, FileStore, MemoryStore, Reader
 from phork.model import PLAYER, GameObject, Room, State, Syntax, World, object_holder, room_holder
 
 BIGFIX = (2**35 - 1) // 2  # <SETG BIGFIX </ <CHTYPE <MIN> FIX> 2>> on a 36-bit machine
@@ -92,7 +92,10 @@ class Game:
         no reader there is nobody to ask, which counts as no."""
         if self.reader is None:
             return False
-        answer = self.reader(self.flush())
+        try:
+            answer = self.reader(self.flush())
+        except EndOfInput:
+            return False
         return answer[:1] in ("T", "t", "Y", "y")
 
     def pick_one(self, name: str) -> str:
@@ -125,6 +128,10 @@ class Game:
 
     def obj(self, object_id: str) -> GameObject:
         return self.world.objects[object_id]
+
+    def name(self, object_id: str) -> str:
+        """ODESC2: what the object is called in messages, which a puzzle can change."""
+        return self.state.odesc2.get(object_id) or self.world.objects[object_id].name
 
     def prop(self, object_id: str, name: str) -> object:
         if name == "ODESC1" and object_id in self.state.odesc1:
@@ -312,7 +319,7 @@ class Game:
             and not suits
         ):
             if vehicle is not None:
-                self.tell(f"You can't go there in a {self.obj(vehicle).name}.")
+                self.tell(f"You can't go there in a {self.name(vehicle)}.")
             elif not self.state.room_flags[room_id]:
                 self.tell(
                     "\t\tHalt! Excavation in Progress!\n\t    Frobozz Magic Implementation Company"

@@ -113,7 +113,7 @@ def blow(game: Game, villain: str, hero: bool, remarks: str, out: int | None) ->
     remarks are given), false when the villain strikes the player. `out` is set while the player
     lies unconscious. Returns the outcome, or None when the fight must stop."""
     state = game.state
-    name = game.obj(villain).name
+    name = game.name(villain)
     if hero:
         game.set_bit(villain, "FIGHTBIT")
         if state.staggered:
@@ -167,7 +167,7 @@ def blow(game: Game, villain: str, hero: bool, remarks: str, out: int | None) ->
             outcome = HESITATE if outcome == STAGGER else SITTING_DUCK
         if outcome == STAGGER and weapon and game.prob(25, 10 if hero else 50):
             outcome = LOSE_WEAPON
-        weapon_name = game.obj(weapon).name if weapon else None
+        weapon_name = game.name(weapon) if weapon else None
         pres(
             game,
             remarks,
@@ -199,7 +199,7 @@ def blow(game: Game, villain: str, hero: bool, remarks: str, out: int | None) ->
         if not hero:
             spare = Parser(game).fwim(frozenset({"WEAPONBIT"}), game.contents_of(PLAYER), True)
             if isinstance(spare, str):
-                game.tell(f"Fortunately, you still have a {game.obj(spare).name}.")
+                game.tell(f"Fortunately, you still have a {game.name(spare)}.")
     else:
         raise RuntimeError(f"melee: no such outcome {outcome} (hero={hero})")
 
@@ -383,14 +383,14 @@ def killer(game: Game, cmd: Command, word: str = "kill") -> bool:
         game.tell(f"There is nothing here to {word}.")
     elif not game.bit(prso, "VILLAIN"):
         if not game.bit(prso, "VICBIT"):
-            game.tell(f"I've known strange people, but fighting a {game.obj(prso).name}?")
+            game.tell(f"I've known strange people, but fighting a {game.name(prso)}?")
     elif prsi is None:
         game.tell(f"Trying to {word}", end="")
-        game.tell(f" a {game.obj(prso).name} with your bare hands is suicidal.")
+        game.tell(f" a {game.name(prso)} with your bare hands is suicidal.")
     elif not game.bit(prsi, "WEAPONBIT"):
         game.tell(f"Trying to {word}", end="")
-        game.tell(f" a {game.obj(prso).name} with a ", end="")
-        game.tell(f"{game.obj(prsi).name} is suicidal.")
+        game.tell(f" a {game.name(prso)} with a ", end="")
+        game.tell(f"{game.name(prsi)} is suicidal.")
     else:
         blow(game, prso, True, remarks_of(game, prsi), None)
     return True

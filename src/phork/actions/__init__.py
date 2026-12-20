@@ -5,6 +5,7 @@ the original wrote by hand, ported one routine at a time. Message text is copied
 source, and tests/test_provenance.py checks that every message here occurs there verbatim.
 """
 
+from phork.actions import caverns as _caverns  # noqa: F401
 from phork.actions import caves as _caves  # noqa: F401
 from phork.actions import containers as _containers  # noqa: F401
 from phork.actions import dam as _dam  # noqa: F401

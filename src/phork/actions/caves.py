@@ -120,7 +120,7 @@ def slide_room(game: Game, verb: str) -> bool:
         game.tell(_string(game, "SLIDE-DESC"))
         if (tie := game.state.timber_tie) is not None:
             game.tell(
-                f"A {game.obj(tie).name} is lying on the ground here.  Tied to it is a piece\n"
+                f"A {game.name(tie)} is lying on the ground here.  Tied to it is a piece\n"
                 "of rope, which is dangling down the slide."
             )
         return True
@@ -132,7 +132,7 @@ def slider(game: Game, object_id: str) -> None:
     if not game.bit(object_id, "TAKEBIT"):
         game.tell(game.pick_one("YUKS"))
         return
-    game.tell(f"The {game.obj(object_id).name} falls through the slide and is gone.")
+    game.tell(f"The {game.name(object_id)} falls through the slide and is gone.")
     game.remove(object_id)
     if object_id != "WATER":
         game.insert(object_id, room_holder("CELLA"))
@@ -187,7 +187,7 @@ def rope_function(game: Game, cmd: Command) -> bool:
     if verb == "CLDN" and here == "CPANT":
         if tied_to is not None:
             game.tell(
-                f"The {game.obj(tied_to).name} was not well braced and falls through the\n"
+                f"The {game.name(tied_to)} was not well braced and falls through the\n"
                 "hole after you, nearly cracking your skull."
             )
             game.remove(tied_to)
@@ -211,7 +211,7 @@ def rope_function(game: Game, cmd: Command) -> bool:
             if tied_to is not None:
                 game.tell("The rope is already attached.")
             elif game.in_room(prsi):
-                game.tell(f"The rope is fastened to a {game.obj(prsi).name}.")
+                game.tell(f"The rope is fastened to a {game.name(prsi)}.")
                 rope_away(game, here)
                 state.timber_tie = prsi
                 if prsi == "COFFI":
@@ -253,7 +253,7 @@ def rope_function(game: Game, cmd: Command) -> bool:
             game.tell("The rope is tied to the railing.")
             return True
         if tied_to is not None:
-            game.tell(f"The rope is tied to a {game.obj(tied_to).name}.")
+            game.tell(f"The rope is tied to a {game.name(tied_to)}.")
             return True
     return False
 
@@ -262,7 +262,7 @@ def rope_function(game: Game, cmd: Command) -> bool:
 def timbers(game: Game, cmd: Command) -> bool:
     """TIMBERS: taking what the rope is tied to unties it."""
     if cmd.verb == "TAKE" and cmd.prso is not None and cmd.prso == game.state.timber_tie:
-        game.tell(f"The rope comes loose as you take the {game.obj(cmd.prso).name}.")
+        game.tell(f"The rope comes loose as you take the {game.name(cmd.prso)}.")
         game.perform_verb("UNTIE", "ROPE")
     return False
 

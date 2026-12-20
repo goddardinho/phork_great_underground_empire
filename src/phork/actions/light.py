@@ -31,7 +31,7 @@ def light_int(
     )
     if ticks[count - 1] == 0:
         if near:
-            game.tell(f"I hope you have more light than from a {game.obj(object_id).name}.")
+            game.tell(f"I hope you have more light than from a {game.name(object_id)}.")
         game.clear_bit(object_id, "LIGHTBIT")
         game.clear_bit(object_id, "ONBIT")
     elif near:

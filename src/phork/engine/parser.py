@@ -157,7 +157,7 @@ class Parser:
         return self.g.contents_of(f"R:{self.here}")
 
     def name_of(self, oid: str) -> str:
-        return self.g.obj(oid).name
+        return self.g.name(oid)
 
     def has_adjectives(self, oid: str) -> bool:
         return bool(self.g.obj(oid).adjectives)

@@ -16,7 +16,7 @@ OPENABLE = ("DOORBIT", "CONTBIT")
 
 
 def _name(game: Game, object_id: str) -> str:
-    return game.obj(object_id).name
+    return game.name(object_id)
 
 
 def _object(cmd: Command) -> str:

@@ -14,6 +14,11 @@ from typing import Protocol
 
 SCRIPT_FILE = "ZORK.SCRIPT"
 
+
+class EndOfInput(Exception):
+    """The player's input has run out (the end of a file, a closed terminal)."""
+
+
 # Called with the text printed so far (ending with the question); returns what the player typed.
 Reader = Callable[[str], str]
 

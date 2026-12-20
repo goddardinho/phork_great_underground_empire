@@ -31,7 +31,7 @@ def _container_of(game: Game, object_id: str) -> str | None:
 
 
 def _name(game: Game, object_id: str) -> str:
-    return game.obj(object_id).name
+    return game.name(object_id)
 
 
 # ---- movement ---------------------------------------------------------------------------

@@ -185,7 +185,7 @@ def boom_room(game: Game, verb: str) -> bool:
     carried = game.contents_of(PLAYER)
     for flame in ("CANDL", "TORCH", "MATCH"):
         if flame in carried and game.bit(flame, "ONBIT"):
-            name = game.obj(flame).name
+            name = game.name(flame)
             if dummy:
                 game.tell(
                     "I didn't realize that adventurers are stupid enough to light a \n"

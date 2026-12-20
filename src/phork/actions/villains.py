@@ -79,8 +79,7 @@ def troll(game: Game, cmd: Command) -> bool:
             assert cmd.prso is not None
             if verb == "THROW":
                 game.tell(
-                    f"The troll, who is remarkably coordinated, catches the "
-                    f"{game.obj(cmd.prso).name}"
+                    f"The troll, who is remarkably coordinated, catches the {game.name(cmd.prso)}"
                 )
             else:
                 game.tell("The troll, who is not overly proud, graciously accepts the gift")
