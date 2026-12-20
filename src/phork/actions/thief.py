@@ -33,8 +33,10 @@ def thief_room(game: Game) -> str | None:
     return holder[2:] if holder is not None and holder.startswith("R:") else None
 
 
-def rob_room(game: Game, room: str, chance: int) -> None:
-    """ROB-ROOM: take valuables from the room, each with the given chance."""
+def lift_from_room(game: Game, room: str, chance: int) -> list[str]:
+    """ROB-ROOM: valuables lying in the room, each taken with the given chance. Returned the way
+    the source builds its list: the last one taken comes first."""
+    taken: list[str] = []
     for item in list(game.contents_of(room_holder(room))):
         if (
             game.otval(item) > 0
@@ -44,15 +46,28 @@ def rob_room(game: Game, room: str, chance: int) -> None:
         ):
             game.remove(item)
             game.set_bit(item, "TOUCHBIT")
-            game.state.thief_bag.insert(0, item)
+            taken.insert(0, item)
+    return taken
 
 
-def rob_adv(game: Game) -> None:
-    """ROB-ADV: take the valuables the player is carrying."""
+def lift_from_player(game: Game) -> list[str]:
+    """ROB-ADV: the valuables the player is carrying (the last one taken first)."""
+    taken: list[str] = []
     for item in list(game.contents_of(PLAYER)):
         if game.otval(item) > 0 and not game.bit(item, "SACREDBIT"):
             game.remove(item)
-            game.state.thief_bag.insert(0, item)
+            taken.insert(0, item)
+    return taken
+
+
+def rob_room(game: Game, room: str, chance: int) -> None:
+    """ROB-ROOM into the thief's bag."""
+    game.state.thief_bag[0:0] = lift_from_room(game, room, chance)
+
+
+def rob_adv(game: Game) -> None:
+    """ROB-ADV into the thief's bag."""
+    game.state.thief_bag[0:0] = lift_from_player(game)
 
 
 def drop_bag(game: Game, room: str) -> None:

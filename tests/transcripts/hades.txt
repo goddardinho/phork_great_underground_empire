@@ -1,0 +1,66 @@
+# The exorcism at the Entrance to Hades.
+# Expected text is the MDL source's (act1.mud LLD-ROOM, XB-CINT, EXOR1-EXOR4, XORCST2, BLACK-BOOK),
+# checked against the message strings; the scene is set because the way here is long.
+#@ goto LLD1
+#@ give BELL
+#@ give BOOK
+#@ give CANDL
+#@ give MATCH
+Entrance to Hades
+You are outside a large gateway, on which is inscribed 
+	"Abandon every hope, all ye who enter here."  
+The gate is open; through it you can see a desolation, with a pile of
+mangled corpses in one corner.  Thousands of voices, lamenting some
+hideous fate, can be heard.
+The way through the gate is barred by evil spirits, who jeer at your
+attempts to pass.
+
+> exorcise
+You must perform the ceremony.
+
+> ring bell
+Ding, dong.
+The bell suddenly becomes red hot and falls to the ground. The
+wraiths, as if paralyzed, stop their jeering and slowly turn to face
+you.  On their ashen faces, the expression of a long-forgotten terror
+takes shape.
+In your confusion, the candles drop to the ground (and they are out).
+
+> take candles
+Taken.
+
+> light match
+One of the matches starts to burn.
+
+> light candles with match
+The candles are lighted.
+The flames flicker wildly and appear to dance.  The earth beneath
+your feet trembles, and your legs nearly buckle beneath you.
+The spirits cower at your unearthly power.
+The match has gone out.
+
+> read book
+		COMMANDMENT #12592
+Oh ye who go about saying unto each:   "Hello sailor":
+dost thou know the magnitude of thy sin before the gods?
+Yea, verily, thou shalt be ground between two stones.
+Shall the angry gods cast thy body into the whirlpool?
+Surely, thy eye shall be put out with a sharp stick!
+Even unto the ends of the earth shalt thou wander and
+unto the land of the dead shalt thou be sent at last.
+Surely thou shalt repent of thy cunning.
+Each word of the prayer reverberates through the hall in a deafening
+confusion.  As the last word fades, a voice, loud and commanding,
+speaks: 'Begone, fiends!'.  A heart-stopping scream fills the cavern, 
+and the spirits, sensing a greater power, flee through the walls.
+
+> exorcise
+There is a clap of thunder, and a voice echoes through the
+cavern: "Begone, chomper!"  Apparently, the voice thinks you
+are an evil spirit, and dismisses you from the realm of the living.
+
+As you take your last breath, you feel relieved of your burdens. The
+feeling passes as you find yourself before the gates of Hell, where
+the spirits jeer at you and deny you entry.  Your senses are
+disturbed.  The objects in the dungeon appear indistinct, bleached of
+color, even unreal.
