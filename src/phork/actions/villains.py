@@ -106,8 +106,10 @@ def troll(game: Game, cmd: Command) -> bool:
 
 
 def infested(game: Game, room: str) -> bool:
-    """INFESTED?: is a villain in the room? (The thief's own demon is not ported.)"""
+    """INFESTED?: is a villain in the room, or the thief's demon (even where he cannot be seen)?"""
     if game.flag("END-GAME") and eg_infested(game, room):
+        return True
+    if room == game.state.thief_room and game.state.thief_active:
         return True
     return any(game.holder_of(v) == room_holder(room) for v in game.world.melee.villains)
 
