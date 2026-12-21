@@ -1,0 +1,84 @@
+# The Tea Room: the cakes (act3.mud EATME-FUNCTION, CAKE-FUNCTION, FLASK-FUNCTION).
+# Expected text was recorded from the engine and then checked against the MDL source
+# (act3.mud, dung.mud). The flask and the bottle are carried in, because the pool room that has the flask can only be
+# reached once the Eat-Me cake has made the tea room large. Every roll is 99, so rooms you come
+# back to are described in full.
+#@ goto ALICE
+#@ thief off
+#@ roll 99
+#@ flag ALWAYS-LIT
+#@ give FLASK
+#@ give BOTTL
+Tea Room
+This is a small square room, in the center of which is a large
+oblong table, no doubt set for afternoon tea.  It is clear from the
+objects on the table that the users were indeed mad.  In the eastern
+corner of the room is a small hole (no more than four inches high). 
+There are passageways leading away to the west and the northwest.
+There is a piece of cake here with the words 'Eat-Me' on it.
+There is a piece of cake with orange icing here.
+There is a piece of cake with red icing here.
+There is a piece of cake with blue (ecch) icing here.
+
+# The icing is too small to read, unless seen through the flask.
+> read red cake with bottle
+Taken.
+The letters appear larger, but still are too small to be read.
+> read red cake with flask
+The icing, now visible, says 'Evaporate'.
+> read orange cake with flask
+Taken.
+The icing, now visible, says 'Explode'.
+> read blue cake with flask
+Taken.
+The icing, now visible, says 'Enlarge'.
+> read blue cake
+The only writing legible is a capital E.  The rest is too small to
+be clearly visible.
+# The Eat-Me cake makes the room very large, and the room beyond it can be reached.
+> eat eat-me cake
+Taken.
+Suddenly, the room appears to have become very large.
+> look
+Posts Room
+This is an enormous room, in the center of which are four wooden
+posts delineating a rectangular area, above which is what appears to
+be a wooden roof.  In fact, all objects in this room appear to be
+abnormally large. To the east is a passageway.  There is a large
+chasm on the west and the northwest.
+> east
+Pool Room
+This is a large room, one half of which is depressed.  There is a
+large leak in the ceiling through which brown colored goop is
+falling.  The only exit to this room is to the west.
+The leak has submerged the depressed area in a pool of sewage.
+# The red cake evaporates the pool.
+> throw red cake at pool
+The pool of water evaporates, revealing a tin of rare spices.
+> take spices
+Taken.
+> west
+Posts Room
+This is an enormous room, in the center of which are four wooden
+posts delineating a rectangular area, above which is what appears to
+be a wooden roof.  In fact, all objects in this room appear to be
+abnormally large. To the east is a passageway.  There is a large
+chasm on the west and the northwest.
+# The blue cake brings the room back, and the orange one blasts it.
+> eat blue cake
+The room around you seems to be getting smaller.
+> look
+Tea Room
+This is a small square room, in the center of which is a large
+oblong table, no doubt set for afternoon tea.  It is clear from the
+objects on the table that the users were indeed mad.  In the eastern
+corner of the room is a small hole (no more than four inches high). 
+There are passageways leading away to the west and the northwest.
+> eat orange cake
+You have been blasted to smithereens (wherever they are).
+
+As you take your last breath, you feel relieved of your burdens. The
+feeling passes as you find yourself before the gates of Hell, where
+the spirits jeer at you and deny you entry.  Your senses are
+disturbed.  The objects in the dungeon appear indistinct, bleached of
+color, even unreal.

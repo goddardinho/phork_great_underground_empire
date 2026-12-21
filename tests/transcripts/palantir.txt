@@ -1,0 +1,111 @@
+# The palantir rooms: the oak door, its keyhole and lid, the mat, the rusty key and the crystal
+# spheres (act3.mud PRM-ROOM, PALANTIR-ROOM, PCHECK, PDOOR-FUNCTION, PKH-FUNCTION, PLID-FUNCTION,
+# PWIND-FUNCTION, PKEY-FUNCTION, PALANTIR). Expected text was recorded from the engine and then
+# checked against the MDL source. The mat and the screwdriver are carried in; the thief is kept away
+# and every roll is 99, so rooms you come back to are described in full.
+#@ goto PRM
+#@ thief off
+#@ roll 99
+#@ flag ALWAYS-LIT
+#@ give MAT
+#@ give SCREW
+Tiny Room
+This is a tiny room, which has an exit to the east.
+On the north side of the room is a massive wooden door, near
+the top of which, in the center, is a window barred with iron.
+A formidable bolt lock is set within the door frame.  A keyhole
+covered by a thin metal lid lies within the lock.
+
+# The window shows the other room, without the door.
+> look through window
+Dreary Room
+This is a small and rather dreary room, which is eerily illuminated
+by a red glow emanating from a crack in one of the walls.  The light 
+appears to focus on a dusty wooden table in the center of the room.
+In the center of the table sits a blue crystal sphere.
+> look through keyhole
+No light can be seen through the keyhole.
+# The key is on the far side: push it out of the keyhole with something small, onto the mat.
+> open lid
+The lid is open.
+> put mat under door
+The mat fits easily under the door.
+> put screwdriver in keyhole
+There is a faint noise from behind the door and a small cloud of
+dust rises from beneath it.
+Done.
+> look
+Tiny Room
+This is a tiny room, which has an exit to the east.
+On the north side of the room is a massive wooden door, near
+the top of which, in the center, is a window barred with iron.
+A formidable bolt lock is set within the door frame.  A keyhole
+lies within the lock.
+A screwdriver is in place within the keyhole.
+The edge of a welcome mat is visible under the door.
+Lying on the mat is a rusty iron key.
+> take screwdriver
+Taken.
+> take mat
+As the mat is moved, a rusty iron key falls from it and onto the floor.
+Taken.
+# The lid falls on the second take of a tool, as in PCHECK.
+> take rusty key
+Taken.
+The lid falls to cover the keyhole.
+> open door
+The door is locked.
+# Only the rusty key unlocks the oak door.
+> unlock door with rusty key
+The door is now unlocked.
+> open door
+The door is now open.
+> north
+Dreary Room
+This is a small and rather dreary room, which is eerily illuminated
+by a red glow emanating from a crack in one of the walls.  The light 
+appears to focus on a dusty wooden table in the center of the room.
+On the south side of the room is a massive wooden door, near
+the top of which, in the center, is a window barred with iron.
+A formidable bolt lock is set within the door frame.  A keyhole
+lies within the lock.
+In the center of the table sits a blue crystal sphere.
+# The blue sphere shows the red one's room.
+> look in sphere
+As you peer into the sphere, a strange vision takes shape of
+a distant room, which can be described clearly....
+Sooty Room
+This is a small room with rough walls, and a ceiling which is steeply
+sloping from north to south. There is coal dust covering almost
+everything, and little bits of coal are scattered around the only exit
+(which is a narrow passage to the north). In one corner of the room is
+an old coal stove which lights the room with a cheery red glow.  There
+is a very narrow crack in the north wall.
+The vision fades, revealing only an ordinary crystal sphere.
+> look through window
+The door is open, dummy.
+> take sphere
+Taken.
+> look in sphere
+As you peer into the sphere, a strange vision takes shape of
+a distant room, which can be described clearly....
+Sooty Room
+This is a small room with rough walls, and a ceiling which is steeply
+sloping from north to south. There is coal dust covering almost
+everything, and little bits of coal are scattered around the only exit
+(which is a narrow passage to the north). In one corner of the room is
+an old coal stove which lights the room with a cheery red glow.  There
+is a very narrow crack in the north wall.
+The vision fades, revealing only an ordinary crystal sphere.
+> south
+Tiny Room
+This is a tiny room, which has an exit to the east.
+On the north side of the room is a massive wooden door, near
+the top of which, in the center, is a window barred with iron.
+A formidable bolt lock is set within the door frame.  A keyhole
+covered by a thin metal lid lies within the lock.
+> close door
+The door is now closed.
+# PKEY-FUNCTION: turning the key locks what it has unlocked.
+> turn rusty key with rusty key
+The door is locked.

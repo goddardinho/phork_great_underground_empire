@@ -129,7 +129,7 @@ def test_clocks_do_not_run_when_the_command_did_not_parse() -> None:
     game = carrying_lamp()
     game.execute("turn on lamp")
     assert game.execute("foobarbaz") == "I don't know the word 'foobarbaz'."
-    assert game.execute("take sword wand") != ""
+    assert game.execute("take sword wand") == "I don't know the word 'wand'."
     assert game.state.clocks["LNTIN"].tick == 349
 
 

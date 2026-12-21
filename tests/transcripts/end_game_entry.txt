@@ -1,0 +1,122 @@
+# Getting into the end game (rooms.mud SCORE-BLESS and END-GAME-HERALD, act4.mud CRYPT-OBJECT,
+# START-END, ENTER-END-GAME, INCANT). Expected text was recorded from the engine and then checked against the MDL source, except the partner of the word in `incant "plugh"`, which is what
+# the port's PW gives for the name USER. The score starts at full marks (the herald comes fifteen
+# moves later), the lamp is carried and the player is moved to the crypt; every roll is 99 and the
+# thief is away.
+#@ goto LROOM
+#@ thief off
+#@ roll 99
+#@ give LAMP
+#@ score 616
+#@ user USER
+Living Room
+You are in the living room.  There is a door to the east, a wooden
+door with strange gothic lettering to the west, which appears to be
+nailed shut, and a large oriental rug in the center of the room.
+There is a trophy case here.
+There is an issue of US NEWS & DUNGEON REPORT dated 7/22/81 here.
+On hooks above the mantelpiece hangs an elvish sword of great
+antiquity.
+
+> wait
+Time passes...
+> wait
+Time passes...
+> wait
+Time passes...
+> wait
+Time passes...
+Suddenly a sinister wraithlike figure, cloaked and hooded, appears
+seeming to float in the air before you.  In a low, almost inaudible
+voice he says, "I welcome you to the ranks of the chosen of Zork. You
+have persisted through many trials and tests, and have overcome them
+all, dispelling the darkness of ignorance and danger.  One such as
+yourself is fit to join even the Implementers!"  He then raises his
+oaken staff, and chuckling, drifts away like a wisp of smoke, his
+laughter fading in the distance.
+# The end game keeps a score of its own.
+> score
+
+Your score in the end game would be 0 [total of 100 points], in 5 moves.
+This score gives you the rank of Cheater.
+#@ goto CRYPT
+> turn on lamp
+The lamp is now on.
+Crypt
+Though large and esthetically pleasing the marble crypt is empty; the
+sarcophagi, bodies, and rich treasure to be expected in a tomb of
+this magnificence are missing. Inscribed on one wall is the motto of
+the implementers, "Feel Free".  There is a door leading out of the
+crypt to the south.  The door is closed.
+> look
+Crypt
+Though large and esthetically pleasing the marble crypt is empty; the
+sarcophagi, bodies, and rich treasure to be expected in a tomb of
+this magnificence are missing. Inscribed on one wall is the motto of
+the implementers, "Feel Free".  There is a door leading out of the
+crypt to the south.  The door is closed.
+> open tomb
+The door of the crypt is extremely heavy, but it opens easily.
+> open tomb
+The crypt is already open.
+> look
+Crypt
+Though large and esthetically pleasing the marble crypt is empty; the
+sarcophagi, bodies, and rich treasure to be expected in a tomb of
+this magnificence are missing. Inscribed on one wall is the motto of
+the implementers, "Feel Free".  There is a door leading out of the
+crypt to the south.  The door is open.
+# Closing the door from inside, and then darkness, starts the wait.
+> close tomb
+The crypt is closed.
+> turn off lamp
+The lamp is now off.
+It is now pitch black.
+> wait
+Time passes...
+Suddenly, as you wait in the dark, you begin to feel somewhat
+disoriented.  The feeling passes, but something seems different.
+As you regain your composure, the cloaked figure appears before you,
+and says, "You are now ready to face the ultimate challenge of
+Zork.  Should you wish to do this somewhat more quickly in the
+future, you will be given a magic phrase which will at any time
+transport you by magic to this point.  To select the phrase, say
+	INCANT "<word>"
+and you will be told your own magic phrase to use by saying
+	INCANT "... <phrase> ..."
+Good luck, and choose wisely!"
+
+Top of Stairs
+You are standing at the top of a flight of stairs that lead down to
+a passage below.  Dim light, as from torches, can be seen in the
+passage.  Behind you the stairs lead into untouched rock.
+> look
+Top of Stairs
+You are standing at the top of a flight of stairs that lead down to
+a passage below.  Dim light, as from torches, can be seen in the
+passage.  Behind you the stairs lead into untouched rock.
+> inventory
+You are carrying:
+A lamp
+A sword
+> score
+
+Your score in the end game would be 15 [total of 100 points], in 16 moves.
+This score gives you the rank of Cheater.
+> incant
+That incantation seems to have been a failure.
+# Said once the crypt wait has happened, a word is answered with its partner.
+> incant "plugh"
+A hollow voice replies: "PLUGH AZVRU".
+> down
+Stone Room
+You are standing near one end of a long, dimly lit hall.  At the
+south stone stairs ascend.  To the north the corridor is illuminated
+by torches set high in the walls, out of reach.  On one wall is a red
+button.
+> look
+Stone Room
+You are standing near one end of a long, dimly lit hall.  At the
+south stone stairs ascend.  To the north the corridor is illuminated
+by torches set high in the walls, out of reach.  On one wall is a red
+button.

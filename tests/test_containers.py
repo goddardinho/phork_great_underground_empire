@@ -4,6 +4,7 @@ import pytest
 
 from phork.engine import Game, registry
 from phork.engine.containers import digger, dput, eat
+from phork.engine.describe import print_cont
 from phork.engine.parser import Command
 from phork.model import PLAYER
 from tests.helpers import make_game
@@ -303,3 +304,13 @@ def test_oiling() -> None:
     assert (
         game.execute("oil lamp with leaflet") == "You probably put spinach in your gas tank, too."
     )
+
+
+def test_an_object_with_an_empty_first_description_is_listed_as_a_blank_line() -> None:
+    """In MDL "" is a value, so PRINT-CONT prints the rusty key's empty ODESCO as a line of its
+    own and does not list it again."""
+    game = make_game()
+    game.set_bit("MAILB", "OPENBIT")
+    game.state.contents["O:MAILB"] = ["PKEY"]
+    print_cont(game, "MAILB", "")
+    assert game.flush() == "\n"

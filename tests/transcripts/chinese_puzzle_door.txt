@@ -1,0 +1,118 @@
+# The Chinese puzzle: the gold card is taken to the slit by the steel door (act3.mud CPSLT-OBJECT,
+# CPEXIT, CPOUT-ROOM), which opens the door and confiscates the card. Expected text was recorded
+# from the engine and then checked against the MDL source. The lamp is carried in (the
+# side room beyond the door is dark). Every roll is 99 and the thief is kept away.
+#@ goto CPANT
+#@ thief off
+#@ roll 99
+#@ give LAMP
+Small Square Room
+This is a small square room, in the middle of which is a recently 
+created hole through which you can barely discern the floor some ten
+feet below.  It doesn't seem likely you could climb back up.  There
+are exits to the west and south.
+There is a piece of paper on the ground here.
+
+> turn on lamp
+The lamp is now on.
+> down
+Room in a Puzzle
+You are in a small square room bounded to the north and west with
+marble walls and to the east and south with sandstone walls.
+# The diagrams show the eight cells around you: MM marble, SS sandstone, ?? unknown.
+> push south wall
+The wall slides forward and you follow it
+....
+The architecture of this region is getting complex, so that further
+descriptions will be diagrams of the immediate vicinity in a 3x3
+grid. The walls here are rock, but of two different types - sandstone
+and marble. The following notations will be used:
+			..  = current position (middle of grid)
+		        MM  = marble wall
+		        SS  = sandstone wall
+		        ??  = unknown (blocked by walls)
+Room in a Puzzle
+      |MM    SS|
+West  |MM ..   |  East
+      |?? SS   |
+> east
+Room in a Puzzle
+      |   SS ??|
+West  |   .. MM|  East
+      |SS      |
+> se
+Room in a Puzzle
+      |   MM   |
+West  |   ..   |  East
+      |      SS|
+> east
+Room in a Puzzle
+      |MM    SS|
+West  |   .. MM|  East
+      |   SS ??|
+# The diagrams show the eight cells around you: MM marble, SS sandstone, ?? unknown.
+> push south wall
+The wall slides forward and you follow it
+ to this position:
+Room in a Puzzle
+      |      MM|
+West  |   .. SS|  East
+      |SS SS ??|
+The center of the floor here is noticeably depressed.
+Nestled inside the niche is an engraved gold card.
+> take card
+Taken.
+# The diagrams show the eight cells around you: MM marble, SS sandstone, ?? unknown.
+> push south wall
+The wall slides forward and you follow it
+ to this position:
+Room in a Puzzle
+      |      SS|
+West  |SS ..   |  East
+      |?? SS   |
+> push west wall
+The wall slides forward and you follow it
+ to this position:
+Room in a Puzzle
+      |        |
+West  |SS ..   |  East
+      |MM    SS|
+> south
+Room in a Puzzle
+      |SS      |
+West  |MM .. SS|  East
+      |?? MM ??|
+The west wall here has a large steel door at its center.  On one
+side of the door is a small slit.
+> look
+Room in a Puzzle
+      |SS      |
+West  |MM .. SS|  East
+      |?? MM ??|
+The west wall here has a large steel door at its center.  On one
+side of the door is a small slit.
+> put card in slit
+The card slides easily into the slot and vanishes and the metal door
+slides open revealing a passageway to the west.  A moment later, a
+previously unseen sign flashes: 
+     'Unauthorized/Illegal Use of Pass Card -- Card Confiscated'
+> look
+Room in a Puzzle
+      |SS      |
+West  |MM .. SS|  East
+      |?? MM ??|
+The west wall here has a large opening at its center.  On one
+side of the door is a small slit.
+> west
+Side Room
+You are in a room with an exit to the north and a passage to the east.
+> look
+Side Room
+You are in a room with an exit to the north and a passage to the east.
+> east
+Room in a Puzzle
+      |SS      |
+West  |MM .. SS|  East
+      |?? MM ??|
+The west wall here has a large opening at its center.  On one
+side of the door is a small slit.

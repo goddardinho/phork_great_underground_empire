@@ -1,0 +1,60 @@
+# The Inquisitor when the answers are wrong (act4.mud INQUISITOR): five wrong answers and he
+# departs. Expected text was recorded from the engine and then checked against the MDL source. The
+# question is the port's choice for the name RANDY. Every roll is 99 and the thief is away.
+#@ goto FDOOR
+#@ thief off
+#@ roll 99
+#@ flag END-GAME
+#@ user RANDY
+#@ give LAMP
+#@ give SWORD
+#@ bit LAMP TOUCHBIT
+#@ bit SWORD TOUCHBIT
+Dungeon Entrance
+You are in a north-south hallway which ends in a large wooden door.
+The wooden door has a barred panel in it at about head height.  The
+panel is closed and the door is closed.
+
+> knock on door
+The knock reverberates along the hall.  For a time it seems there
+will be no answer.  Then you hear someone unlatching the small wooden
+panel.  Through the bars of the great door, the wrinkled face of an
+old man appears.  He gazes down at you and intones as follows:
+
+     "I am the Master of the Dungeon, whose task it is to insure
+that none but the most scholarly and masterful adventurers are
+admitted into the secret realms of the Dungeon.  To ascertain whether
+you meet the stringent requirements laid down by the Great
+Implementers, I will ask three questions which should be easy for one
+of your reputed excellence to answer.  You have undoubtedly
+discovered their answers during your travels through the Dungeon. 
+Should you answer each of these questions correctly within five
+attempts, then I am obliged to acknowledge your skill and daring and
+admit you to these regions.
+     "All answers should be in the form 'ANSWER "<answer>"'"
+The booming voice asks:
+'What can be done to the Mirror that is useful?'
+> answer "xyz"
+The dungeon master says 'You are wrong. You have four more chances.'
+The booming voice asks:
+'What can be done to the Mirror that is useful?'
+> answer "xyz"
+The dungeon master says 'You are wrong. You have three more chances.'
+> answer "xyz"
+The dungeon master says 'You are wrong. You have two more chances.'
+The booming voice asks:
+'What can be done to the Mirror that is useful?'
+> answer "xyz"
+The dungeon master says 'You are wrong. You have one more chance.'
+> answer "xyz"
+The dungeon master says 'You are wrong." The dungeon master,
+obviously disappointed in your lack of knowledge, shakes his head and
+mumbles "I guess they'll let anyone in the Dungeon these days".  With
+that, he departs.
+> answer "rub"
+There is no reply.
+> look
+Dungeon Entrance
+You are in a north-south hallway which ends in a large wooden door.
+The wooden door has a barred panel in it at about head height.  The
+panel is closed and the door is closed.

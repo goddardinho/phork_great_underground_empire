@@ -1,0 +1,151 @@
+# The mirror box (act4.mud MREYE-ROOM, BEAM-FUNCTION, MRSWITCH, MIRIN, MAGIC-MIRROR, MPANELS, MENDS,
+# SHORT-POLE, MIROUT, LOOK-TO): from the stone room, break the beam, open the mirror, get into the
+# box, turn it north, slide it past the Guardians, turn it south and leave by the pine door into the
+# dungeon entrance. Expected text was recorded from the engine and then checked against the MDL
+# source. The lamp and the sword are carried (as the end game leaves you), every roll is 99 and the
+# thief is away.
+#@ goto TSTRS
+#@ thief off
+#@ roll 99
+#@ flag END-GAME
+#@ give LAMP
+#@ give SWORD
+#@ bit LAMP TOUCHBIT
+#@ bit SWORD TOUCHBIT
+Top of Stairs
+You are standing at the top of a flight of stairs that lead down to
+a passage below.  Dim light, as from torches, can be seen in the
+passage.  Behind you the stairs lead into untouched rock.
+
+> down
+Stone Room
+You are standing near one end of a long, dimly lit hall.  At the
+south stone stairs ascend.  To the north the corridor is illuminated
+by torches set high in the walls, out of reach.  On one wall is a red
+button.
+> north
+Small Room
+You are in a small room, with narrow passages exiting to the north
+and south.  A narrow red beam of light crosses the room at the north
+end, inches above the floor.
+> look
+Small Room
+You are in a small room, with narrow passages exiting to the north
+and south.  A narrow red beam of light crosses the room at the north
+end, inches above the floor.
+# The beam, broken, lets the button open the mirror.
+> put sword in beam
+The beam is now interrupted by a sword lying on the floor.
+> look
+Small Room
+You are in a small room, with narrow passages exiting to the north
+and south.  A narrow red beam of light crosses the room at the north
+end, inches above the floor.  The beam is stopped halfway across the
+room by a sword lying on the floor.
+There is an elvish sword here.
+> south
+Stone Room
+You are standing near one end of a long, dimly lit hall.  At the
+south stone stairs ascend.  To the north the corridor is illuminated
+by torches set high in the walls, out of reach.  On one wall is a red
+button.
+> push button
+The button becomes depressed.
+> north
+Small Room
+You are in a small room, with narrow passages exiting to the north
+and south.  A narrow red beam of light crosses the room at the north
+end, inches above the floor.  The beam is stopped halfway across the
+room by a sword lying on the floor.
+There is an elvish sword here.
+> north
+Hallway
+This is a part of the long hallway.  The east and west walls are
+dressed stone.  In the center of the hall is a shallow stone channel.
+In the center of the room the channel widens into a large hole around
+which is engraved a compass rose.
+A passage enters from the south.
+A large mirror fills the north side of the hallway.
+The mirror is mounted on a panel which has been opened outward.
+> look in mirror
+A disheveled adventurer stares back at you.
+# The box faces west, which only rotates with the short pole out of its hole.
+> enter
+Inside Mirror
+You are inside a rectangular box of wood whose structure is rather
+complicated.  Four sides and the roof are filled in, and the floor is
+open.
+     As you face the side opposite the entrance, two short sides of
+carved and polished wood are to your left and right.  The left panel
+is mahogany, the right pine.  The wall you face is red on its left
+half and black on its right.  On the entrance side, the wall is white
+opposite the red part of the wall it faces, and yellow opposite the
+black section.  The painted walls are at least twice the length of
+the unpainted ones.  The ceiling is painted blue.
+     In the floor is a stone channel about six inches wide and a foot
+deep.  The channel is oriented in a north-south direction.  In the
+exact center of the room the channel widens into a circular
+depression perhaps two feet wide.  Incised in the stone around this
+area is a compass rose.
+     Running from one short wall to the other at about waist height
+is a wooden bar, carefully carved and drilled.  This bar is pierced
+in two places.  The first hole is in the center of the bar (and thus
+the center of the room).  The second is at the left end of the room
+(as you face opposite the entrance).  Through each hole runs a wooden
+pole.
+     The pole at the left end of the bar is short, extending about a foot
+above the bar, and ends in a hand grip.  The pole has been dropped
+into a hole carved in the stone floor.
+     The long pole at the center of the bar extends from the ceiling
+through the bar to the circular area in the stone channel.  This
+bottom end of the pole has a T-bar a bit less than two feet long
+attached to it, and on the T-bar is carved an arrow.  The arrow and
+T-bar are pointing west.
+> push mahogany wall
+The structure rocks back and forth slightly but doesn't move.
+> raise short pole
+The pole is now slightly above the floor.
+The mirror quietly swings shut.
+> push red panel
+The structure rotates clockwise.
+The arrow on the compass rose now indicates northwest.
+> push red panel
+The structure rotates clockwise.
+The arrow on the compass rose now indicates north.
+# With the pole down in the channel the box can slide along it.
+> push short pole
+The pole is lowered into the channel.
+> push mahogany wall
+The structure slides north and stops over another compass rose.
+> push mahogany wall
+The structure slides north and stops over another compass rose.
+> push mahogany wall
+The structure slides north and stops over another compass rose.
+> raise short pole
+The pole is now slightly above the floor.
+> push red panel
+The structure rotates clockwise.
+The arrow on the compass rose now indicates northeast.
+> push red panel
+The structure rotates clockwise.
+The arrow on the compass rose now indicates east.
+> push red panel
+The structure rotates clockwise.
+The arrow on the compass rose now indicates southeast.
+> push red panel
+The structure rotates clockwise.
+The arrow on the compass rose now indicates south.
+> push short pole
+The pole is lowered into the channel.
+# The pine door is on the side the box now faces, which is north of the hall's end.
+> push pine wall
+The pine wall swings open.
+# The door swings shut behind you.
+> exit
+As you leave, the door swings shut.
+Dungeon Entrance
+You are in a north-south hallway which ends in a large wooden door.
+The south side of the room is divided by a wooden wall into small
+hallways to the southeast and southwest.
+The wooden door has a barred panel in it at about head height.  The
+panel is closed and the door is closed.
