@@ -9,7 +9,7 @@ from phork.actions.thief import lift_from_player, lift_from_room
 from phork.engine.death import jigs_up
 from phork.engine.game import Game
 from phork.engine.parser import Command
-from phork.engine.registry import MissingAction, object_action, room_action
+from phork.engine.registry import object_action, room_action
 from phork.model import PLAYER, object_holder, room_holder
 
 
@@ -83,10 +83,27 @@ def crypt_function(game: Game, verb: str) -> bool:
 @object_action("CRYPT-OBJECT")
 def crypt_object(game: Game, cmd: Command) -> bool:
     """CRYPT-OBJECT: the crypt's door. Before the end game it is the implementers' heads that
-    answer to anything done to it."""
-    if game.flag("END-GAME"):
-        raise MissingAction("the crypt door in the end game")
-    return head_function(game, cmd)
+    answer to anything done to it. In the end game it opens and closes, and closing it from
+    inside starts the three-move wait in the dark that ends in the end game proper."""
+    if not game.flag("END-GAME"):
+        return head_function(game, cmd)
+    if cmd.verb == "OPEN":
+        if game.bit("TOMB", "OPENBIT"):
+            game.tell("The crypt is already open.")
+        else:
+            game.set_bit("TOMB", "OPENBIT")
+            game.tell("The door of the crypt is extremely heavy, but it opens easily.")
+        return True
+    if cmd.verb == "CLOSE":
+        if game.bit("TOMB", "OPENBIT"):
+            game.clear_bit("TOMB", "OPENBIT")
+            game.tell("The crypt is closed.")
+        else:
+            game.tell("The crypt is already closed.")
+        if game.state.location == "CRYPT":
+            game.clock_int("STRTE", 3)
+            return True
+    return False
 
 
 @object_action("FLASK-FUNCTION")

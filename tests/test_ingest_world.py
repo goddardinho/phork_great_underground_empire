@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from phork.ingest.common import DEFAULT_SOURCE, IngestError
+from phork.ingest.common import DEFAULT_SOURCE, ENDGAME_SOURCE, IngestError
 from phork.ingest.vocabulary import extract_vocabulary
 from phork.ingest.world import (
     DEFAULT_OUTPUT,
@@ -86,7 +86,9 @@ def test_an_object_cannot_start_in_two_containers() -> None:
 
 @real_source
 def test_committed_world_matches_a_fresh_assembly() -> None:
-    fresh = assemble(DEFAULT_SOURCE.read_text(encoding="utf-8"))
+    fresh = assemble(
+        DEFAULT_SOURCE.read_text(encoding="utf-8"), ENDGAME_SOURCE.read_text(encoding="utf-8")
+    )
     committed = json.loads(DEFAULT_OUTPUT.read_text(encoding="utf-8"))
     assert committed == fresh, "world.json is stale: run python -m phork.ingest.world"
 

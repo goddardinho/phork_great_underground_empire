@@ -10,6 +10,7 @@ chance, so an object whose routine is not ported still stops the verb with Missi
 from __future__ import annotations
 
 from phork.actions.vehicles import balloon_burn
+from phork.engine import registry
 from phork.engine.death import jigs_up
 from phork.engine.describe import room_info
 from phork.engine.game import Game
@@ -611,8 +612,11 @@ def answer(game: Game, cmd: Command) -> bool:
             game.tell("There is a clap of thunder and the east door opens.")
         else:
             return False  # a wrong answer says nothing
-    elif game.state.location == END_GAME_DOOR:
-        raise MissingAction("the Inquisitor's questions (INQUISITOR)")
+    elif game.state.location == END_GAME_DOOR and game.flag("END-GAME"):
+        inquisitor = registry.OBJECT_ACTIONS.get("INQUISITOR")
+        if inquisitor is None:
+            raise MissingAction("the Inquisitor's questions (INQUISITOR)")
+        inquisitor(game, cmd)
     else:
         game.tell("No one seems to be listening.")
     return True

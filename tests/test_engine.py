@@ -71,13 +71,12 @@ def test_carried_lit_lamp_lights_a_dark_room() -> None:
     assert game.lit()
 
 
-def test_unported_behaviour_fails_loudly() -> None:
+def test_unported_behaviour_fails_loudly(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delitem(registry.OBJECT_ACTIONS, "BEAM-FUNCTION")
     game = make_game()
-    game.insert("MASTE", "R:WHOUS")
-    with pytest.raises(MissingAction, match="MASTER-FUNCTION"):
-        game.execute("take master")
-    with pytest.raises(MissingAction, match="verb INCAN"):
-        game.execute("incant")
+    game.insert("RBEAM", "R:WHOUS")
+    with pytest.raises(MissingAction, match="BEAM-FUNCTION"):
+        game.execute("take beam")
 
 
 def test_committed_world_loads() -> None:

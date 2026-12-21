@@ -12743,6 +12743,41 @@
         "tick": 0,
         "enabled": true,
         "death": false
+      },
+      {
+        "id": "MRINT",
+        "action": "MRSWITCH",
+        "tick": 0,
+        "enabled": false,
+        "death": false
+      },
+      {
+        "id": "STRTE",
+        "action": "START-END",
+        "tick": 0,
+        "enabled": true,
+        "death": false
+      },
+      {
+        "id": "PININ",
+        "action": "MENDS",
+        "tick": 0,
+        "enabled": false,
+        "death": false
+      },
+      {
+        "id": "INQIN",
+        "action": "INQUISITOR",
+        "tick": 0,
+        "enabled": false,
+        "death": false
+      },
+      {
+        "id": "FOLIN",
+        "action": "FOLLOW",
+        "tick": 0,
+        "enabled": false,
+        "death": false
       }
     ],
     "order": [

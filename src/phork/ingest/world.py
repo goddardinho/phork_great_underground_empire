@@ -94,7 +94,7 @@ def canonical_exits(exits: dict[str, Json], directions: dict[str, str]) -> dict[
     return result
 
 
-def assemble(source: str) -> Json:
+def assemble(source: str, endgame: str = "") -> Json:
     rooms = extract_rooms(source)
     objects = extract_objects(source, rooms)
     if START_ROOM not in {r["id"] for r in rooms}:
@@ -118,7 +118,7 @@ def assemble(source: str) -> Json:
         "objects": [{k: v for k, v in o.items() if k != "contents"} for o in objects],
         "contents": initial_contents(rooms, objects),
         "room_order": room_order,
-        "clocks": extract_clocks(source, objects),
+        "clocks": extract_clocks(source + "\n" + endgame, objects),
         "melee": extract_melee(source),
         "vocabulary": vocabulary,
     }
@@ -130,7 +130,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     args = ap.parse_args(argv)
 
-    world = assemble(args.source.read_text(encoding="utf-8"))
+    endgame = args.source.with_name("act4.mud")
+    world = assemble(
+        args.source.read_text(encoding="utf-8"),
+        endgame.read_text(encoding="utf-8") if endgame.exists() else "",
+    )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(world, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(
