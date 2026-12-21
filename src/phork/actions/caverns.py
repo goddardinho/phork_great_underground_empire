@@ -195,18 +195,6 @@ def granite(game: Game, cmd: Command) -> bool:
     return True
 
 
-@object_action("WALL-FUNCTION")
-def wall_function(game: Game, cmd: Command) -> bool:
-    """WALL-FUNCTION: where there are no walls there is no wall to see. (The end game's walls of
-    the mirror box are not ported.)"""
-    if game.flag("END-GAME"):
-        raise registry.MissingAction("the walls of the end game's mirror box (WALL-FUNCTION)")
-    if game.room_bit(game.state.location, "RNWALLBIT"):
-        game.tell("I can't see any wall here.")
-        return True
-    return False
-
-
 @object_action("RUSTY-KNIFE")
 def rusty_knife(game: Game, cmd: Command) -> bool:
     """RUSTY-KNIFE: it pulses the sword when taken, and turns on whoever fights with it."""

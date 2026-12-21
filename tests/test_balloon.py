@@ -115,10 +115,7 @@ def test_looking_from_the_balloon_describes_the_bag() -> None:
 
 def test_the_balloon_cannot_be_steered() -> None:
     game = flying(burning=False)
-    assert (
-        game.execute("walk north") == "I'm afraid you can't control the balloon in this way."
-        or True
-    )
+    assert game.execute("walk north") == "You can't go there in a basket."
     game = flying("VAIR1", burning=False)
     assert game.execute("walk east") == "I'm afraid you can't control the balloon in this way."
 

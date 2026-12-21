@@ -63,9 +63,7 @@ def test_looking_under() -> None:
 def test_finding() -> None:
     game = make_game()
     game.execute("open mailbox")
-    assert (
-        game.execute("find mailbox") == "There is a mailbox here.\nIt is in the room."[:25] or True
-    )
+    assert game.execute("find mailbox") == "There is a mailbox here."
     assert game.execute("find leaflet") == (
         "There is a leaflet here.\nIt is in the mailbox, which is in the room."
     )

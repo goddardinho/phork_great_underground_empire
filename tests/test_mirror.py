@@ -117,15 +117,16 @@ def test_the_guardians_kill() -> None:
 
 
 def test_the_mirror_and_its_panel() -> None:
-    game = at("MRA")
+    game = at("MRA", "SWORD")
     assert game.execute("look in mirror") == "A disheveled adventurer stares back at you."
     assert game.execute("push mirror").startswith("The mirror is mounted on a wooden panel")
     assert game.execute("open mirror") == "I don't see a way to open the mirror here."
     assert game.execute("push panel") == (
         "The wooden panel moves slightly inward as you push, and back out\nwhen you let go."
     )
-    assert game.execute("break panel with sword") != ""
-    assert game.execute("hit mirror") != "" or True
+    assert game.execute("break panel with sword") == (
+        "To break the panel you would have to break the mirror first."
+    )
 
 
 def test_breaking_the_mirror() -> None:
@@ -343,9 +344,13 @@ def test_the_short_pole() -> None:
     assert game.execute("lower short pole") == "The pole is already resting on the floor."
 
 
-def test_the_walls_of_the_hall() -> None:
+def test_the_wall_of_a_box_lying_along_the_hall_cannot_be_pushed() -> None:
     game = at("MRA", mdir=0)
-    assert game.execute("push east wall") != ""
+    assert game.execute("push wall") == "The structure won't budge."
+    game.state.mdir = 270
+    assert game.execute("push wall") == "Pushing the wall doesn't appear worthwhile."
+    game = at("FORE1")
+    assert game.execute("push wall") == "I can't see any wall here."
 
 
 def test_the_sword_glows_near_the_guardians() -> None:

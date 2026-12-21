@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from phork.actions.villains import infested
 from phork.engine import Game
 from phork.model import PLAYER
 from tests.helpers import FixedRandom, ScriptedRandom, make_game
@@ -30,6 +31,17 @@ def test_the_sword_glows_near_the_troll_and_stops_when_it_is_left_behind() -> No
     assert "Your sword is glowing with a faint blue glow." in out
     assert game.execute("drop sword") == "Dropped."
     assert game.state.sword_demon is False  # the demon noticed at the end of that turn
+
+
+def test_a_room_is_infested_by_the_thiefs_demon_even_if_he_is_not_there_to_see() -> None:
+    game = at("CELLA")
+    game.state.thief_room = "CELLA"
+    game.state.thief_active = True
+    assert game.holder_of("THIEF") != "R:CELLA"
+    assert infested(game, "CELLA")
+    game.state.thief_active = False
+    assert not infested(game, "CELLA")
+    assert infested(game, "MTROL")  # the troll, lying there
 
 
 def test_the_axe_is_too_hot() -> None:
