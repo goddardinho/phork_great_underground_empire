@@ -1,5 +1,12 @@
 # Architecture
 
+**Which Zork is this?**
+
+Phork recreates the **original mainframe Zork** (also called *Dungeon*), written at MIT in MDL in the late 1970s, not the Infocom games *Zork I*, *II* or *III*. Infocom later split this one large game into the trilogy, so the source in `zork_mtl_source/` (the `historicalsource/zork` repository) contains the whole Great Underground Empire: the Zork I areas (house, forest, cellar, dam, Hades, coal mine, balloon, thief and cyclops) and, as far as we can tell, the material that became Zork II and III (the carousel, the robot and cage, the Bank of Zork, the Gnome of Zurich, the tea room, the dungeon master and the end game). Its own README says it "may be notably different than the original source as it appeared in the mainframe version" and that it "should be considered canonical, but not necessarily the exact source code arrangement for production". It is MDL, although that README calls it ZIL.
+
+So the oracle for this project is that source, and nothing else. Do not check behaviour, text or scoring against the Infocom Zork I-III releases or their walkthroughs: rooms, objects, messages and puzzles can differ from them, and many things in this game (the brick, the robot, the gnomes, the bank) are not in Zork I at all.
+
+
 ```
 zork_mtl_source/ --(phork.ingest.world, build time)--> src/phork/data/world.json
                                                               |

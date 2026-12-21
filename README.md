@@ -1,8 +1,14 @@
 # Phork
 
-A data-driven Python engine for Zork. Rooms, objects and vocabulary are ingested from the original MIT MDL source (`zork_mtl_source/`) into one committed JSON file; the engine runs on that data, and behaviour is checked against golden transcripts.
+A data-driven Python engine for the original MIT mainframe Zork (the full *Dungeon*, from which Infocom's Zork I, II and III were later cut). Rooms, objects and vocabulary are ingested from the original MIT MDL source (`zork_mtl_source/`) into one committed JSON file; the engine runs on that data, and behaviour is checked against golden transcripts.
 
 > **Status:** v2, early. You can walk from West of House through the window to the living room, light the lamp (it burns down on a clock, as in the source), open the trap door and go down to the cellar. Dying works too: grues kill you, you wander the Land of the Living Dead as a ghost, and the third death ends the game with your score. The parser is the source's own (`parser.mud`, driven by the ingested syntax tables), and so are the foundations the verbs sit on (yes/no questions, save, restore and script, vehicles, fighting), but only 127 of the 136 verb ids do anything yet. The legacy implementation is preserved at tag `v1.5.3-final` (branch `archive/v1.5.3`); the first rewrite is on `backup/pre-rewrite`. See [docs/LESSONS_LEARNED.md](docs/LESSONS_LEARNED.md) for why we restarted.
+
+## Which Zork is this?
+
+Phork recreates the **original mainframe Zork** (also called *Dungeon*), written at MIT in MDL in the late 1970s, not the Infocom games *Zork I*, *II* or *III*. Infocom later split this one large game into the trilogy, so the source in `zork_mtl_source/` (the `historicalsource/zork` repository) contains the whole Great Underground Empire: the Zork I areas (house, forest, cellar, dam, Hades, coal mine, balloon, thief and cyclops) and, as far as we can tell, the material that became Zork II and III (the carousel, the robot and cage, the Bank of Zork, the Gnome of Zurich, the tea room, the dungeon master and the end game). Its own README says it "may be notably different than the original source as it appeared in the mainframe version" and that it "should be considered canonical, but not necessarily the exact source code arrangement for production". It is MDL, although that README calls it ZIL.
+
+So the oracle for this project is that source, and nothing else. Do not check behaviour, text or scoring against the Infocom Zork I-III releases or their walkthroughs: rooms, objects, messages and puzzles can differ from them, and many things in this game (the brick, the robot, the gnomes, the bank) are not in Zork I at all.
 
 ## Quick start
 

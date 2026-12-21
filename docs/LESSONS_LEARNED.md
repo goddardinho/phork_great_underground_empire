@@ -1,5 +1,7 @@
 # Lessons Learned (pre-restart snapshot)
 
+> **Which Zork:** the target is the original MIT mainframe Zork (*Dungeon*) in `zork_mtl_source/`, not Infocom's Zork I; see the README. Where this snapshot says "Zork I" (for example option B below, the Zork I ZIL), it was written before that was clear.
+
 Captured before restarting the project. Snapshot: v1.5.3, branch `feature/canonical-npcs`, ~8.3k lines in `src/`, 148 commits (2025-11 → 2026-03). This repo was already rewritten once (`backup/pre-rewrite`).
 
 ## What worked (keep)
