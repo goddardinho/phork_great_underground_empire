@@ -214,6 +214,7 @@ class State:
     door_strings: dict[str, str] = field(default_factory=dict)  # DSTR of a door, by door@rooms
     otval: dict[str, int] = field(default_factory=dict)  # treasure values a puzzle has changed
     odesc1: dict[str, str] = field(default_factory=dict)  # ODESC1 of objects a puzzle has changed
+    osize: dict[str, int] = field(default_factory=dict)  # OSIZE the tea room's cakes changed
     bloc: str = "VLBOT"  # BLOC: the room the balloon is in
     binf: str | None = None  # BINF!-FLAG: the object burning in the balloon's receptacle
     btie: str | None = None  # BTIE!-FLAG: the hook the balloon is tied to
@@ -266,6 +267,7 @@ class State:
             "door_strings": self.door_strings,
             "otval": self.otval,
             "odesc1": self.odesc1,
+            "osize": self.osize,
             "bloc": self.bloc,
             "binf": self.binf,
             "btie": self.btie,
@@ -320,6 +322,7 @@ class State:
             door_strings=dict(data["door_strings"]),
             otval=dict(data["otval"]),
             odesc1=dict(data["odesc1"]),
+            osize=dict(data.get("osize", {})),
             bloc=data["bloc"],
             binf=data["binf"],
             btie=data["btie"],

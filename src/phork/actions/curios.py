@@ -1,5 +1,6 @@
 """Odds and ends of the underground (act3.mud): the Tomb of the Unknown Implementer, the flask,
-the old stove, the well and the brochure from the mailbox. Importing this module registers them.
+the old stove, the well, the cakes of the tea room and the brochure from the mailbox. Importing
+this module registers them.
 """
 
 from __future__ import annotations
@@ -100,6 +101,86 @@ def flask_function(game: Game, cmd: Command) -> bool:
         game.tell("The flask breaks into pieces.")
         game.clear_bit(cmd.prso, "OVISON")
         jigs_up(game, _string(game, "VAPORS"), True)
+        return True
+    return False
+
+
+def _rescale(game: Game, here: str, there: str, scale: int, grow: bool) -> None:
+    """The tea room's cakes: everything lying in the room moves to the other room, `scale`
+    times larger or smaller, and the player goes with it."""
+    things = game.contents_of(room_holder(here))
+    for thing in things:
+        size = game.int_prop(thing, "OSIZE")
+        game.state.osize[thing] = size * scale if grow else size // scale
+    game.state.contents[room_holder(there)] = things
+    game.state.contents[room_holder(here)] = []
+    game.goto(there)
+
+
+@object_action("EATME-FUNCTION")
+def eatme_function(game: Game, cmd: Command) -> bool:
+    """EATME-FUNCTION: the 'Eat-Me' cake makes the tea room very large. The source puts the
+    tea room's objects in the big room in place of its own (the posts are lost)."""
+    here = game.state.location
+    if cmd.verb != "EAT" or cmd.prso != "ECAKE" or here != "ALICE":
+        return False
+    game.tell("Suddenly, the room appears to have become very large.")
+    game.remove("ECAKE")
+    game.clear_bit("ROBOT", "OVISON")
+    _rescale(game, here, "ALISM", 64, True)
+    return True
+
+
+def _iceboom(game: Game) -> None:
+    game.mung_room(game.state.location, _string(game, "ICEMUNG"))
+    jigs_up(game, _string(game, "ICEBLAST"))
+
+
+@object_action("CAKE-FUNCTION")
+def cake_function(game: Game, cmd: Command) -> bool:
+    """CAKE-FUNCTION: the iced cakes. Red evaporates, orange explodes and blue shrinks; the
+    icing can only be read through the flask."""
+    prso, prsi = cmd.prso, cmd.prsi
+    here = game.state.location
+    if cmd.verb == "READ":
+        if prsi is None:
+            game.tell(
+                "The only writing legible is a capital E.  The rest is too small to\n"
+                "be clearly visible."
+            )
+        elif prsi == "BOTTL":
+            game.tell("The letters appear larger, but still are too small to be read.")
+        elif prsi == "FLASK":
+            word = {"RDICE": "Evaporate", "ORICE": "Explode"}.get(prso or "", "Enlarge")
+            game.tell(f"The icing, now visible, says '{word}'.")
+        else:
+            game.tell("You can't see through that!")
+        return True
+    if cmd.verb == "EAT" and "ALI" in here:
+        assert prso is not None
+        if prso == "ORICE":
+            game.remove(prso)
+            _iceboom(game)
+            return True
+        if prso == "BLICE":
+            game.remove(prso)
+            game.tell("The room around you seems to be getting smaller.")
+            if here == "ALISM":
+                game.set_bit("ROBOT", "OVISON")
+                game.clear_bit("POSTS", "OVISON")
+                _rescale(game, here, "ALICE", 64, False)
+            else:
+                jigs_up(game, _string(game, "CRUSHED"))
+            return True
+        return False
+    if cmd.verb == "THROW" and prso == "ORICE" and "ALI" in here:
+        game.remove(prso)
+        _iceboom(game)
+        return True
+    if cmd.verb == "THROW" and prso == "RDICE" and prsi == "POOL":
+        game.remove("POOL")
+        game.tell("The pool of water evaporates, revealing a tin of rare spices.")
+        game.set_bit("SAFFR", "OVISON")
         return True
     return False
 
