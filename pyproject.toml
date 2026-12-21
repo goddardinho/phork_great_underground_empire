@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "phork"
-version = "2.0.0.dev0"
+version = "2.0.0"
 description = "A data-driven Python engine for the original MIT mainframe Zork (Dungeon), validated against golden transcripts."
 readme = "README.md"
 license = { file = "LICENSE" }

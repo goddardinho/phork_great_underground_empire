@@ -2,7 +2,7 @@
 
 A data-driven Python engine for the original MIT mainframe Zork (the full *Dungeon*, from which Infocom's Zork I, II and III were later cut). Rooms, objects and vocabulary are ingested from the original MIT MDL source (`zork_mtl_source/`) into one committed JSON file; the engine runs on that data, and behaviour is checked against golden transcripts.
 
-> **Status:** v2. The whole of the source is ported, from West of House to the treasury of the end game: the house, the cellar, the dam, Hades, the thief and the cyclops, the balloon, the carousel, the robot and cage, the bank, the tea room, the palantir, the Chinese puzzle and the end game (the herald, the crypt, the mirror box, the Inquisitor, the dungeon master and the cells). The parser is the source's own (`parser.mud`, driven by the ingested syntax tables), and so are the foundations the verbs sit on (yes/no questions, save, restore and script, vehicles, fighting). 128 of the 136 verb ids have a routine; the other eight are internal. What is not ported is listed under "Next steps" in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). The legacy implementation is preserved at tag `v1.5.3-final` (branch `archive/v1.5.3`); the first rewrite is on `backup/pre-rewrite`. See [docs/LESSONS_LEARNED.md](docs/LESSONS_LEARNED.md) for why we restarted.
+> **Status:** v2.0.0 (see [CHANGELOG.md](CHANGELOG.md)). The whole of the source is ported, from West of House to the treasury of the end game: the house, the cellar, the dam, Hades, the thief and the cyclops, the balloon, the carousel, the robot and cage, the bank, the tea room, the palantir, the Chinese puzzle and the end game (the herald, the crypt, the mirror box, the Inquisitor, the dungeon master and the cells). The parser is the source's own (`parser.mud`, driven by the ingested syntax tables), and so are the foundations the verbs sit on (yes/no questions, save, restore and script, vehicles, fighting). 128 of the 136 verb ids have a routine; the other eight are internal. What is not ported is listed under "Next steps" in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): `RECORD` (the score log) and `WINNERS`. `help`, `info` and `doc` behave as in the source, which printed the host files `MADADV HELP`, `MADADV INFO` and `MADADV DOC` and said "File not found." when they were missing; those files were never part of the source, so put your own copies in the game's working directory if you want them (shipped help text is tracked in #53). The legacy implementation is preserved at tag `v1.5.3-final` (branch `archive/v1.5.3`); the first rewrite is on `backup/pre-rewrite`. See [docs/LESSONS_LEARNED.md](docs/LESSONS_LEARNED.md) for why we restarted.
 
 ## Which Zork is this?
 
@@ -30,7 +30,7 @@ Anything that is not ported yet fails loudly (`[not ported yet: ...]`) rather th
 | `src/phork/ingest/` | Build-time MDL → JSON: `mdl.py` reader, `rooms.py`, `objects.py`, `clocks.py`, `vocabulary.py`, `world.py` (assembler) |
 | `src/phork/data/world.json` | Generated and committed; regenerate with `python -m phork.ingest.world` |
 | `tests/transcripts/` | Golden transcripts: the oracle for behaviour |
-| `tests/walkthrough.txt` | The whole game from West of House to the end game, all 616 points, replayed by `tests/test_full_game.py` |
+| `tests/walkthrough.txt` | The whole game from West of House to the Treasury of Zork (616 points, then the end game), replayed by `tests/test_full_game.py` |
 | `docs/` | Architecture, ADRs, lessons learned |
 
 ## Principles
