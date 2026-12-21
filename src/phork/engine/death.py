@@ -15,7 +15,6 @@ from phork.model import PLAYER, room_holder
 DEATH_PENALTY = -10
 AFTERLIFE = "LLD1"
 EGYPT = "EGYPT"
-PUZZLE_ROOM = "CP"  # its objects are kept apart (CPOBJS), which is not ported
 
 # <SETG RANDOM-LIST ...> in dung.mud: where the first things a dead player carried end up
 RANDOM_LIST = ("LROOM", "KITCH", "CLEAR", "FORE3", "FORE2", "SHOUS", "FORE2", "KITCH", "EHOUS")
@@ -87,8 +86,6 @@ def jigs_up(game: Game, desc: str, player: bool = False) -> bool:
         game.remove(game.winner)
         state.location = GRAVE
         return True
-    if game.holder_of("LAMP") == room_holder(PUZZLE_ROOM):
-        raise MissingAction("JIGS-UP: the lamp is in the puzzle room (CPOBJS)")
     game.tell(desc)
     game.score_upd(DEATH_PENALTY)
     state.vehicle = None
@@ -113,6 +110,11 @@ def jigs_up(game: Game, desc: str, player: bool = False) -> bool:
     lamp_holder = game.holder_of("LAMP")
     if lamp_holder is not None and lamp_holder.startswith("R:"):
         game.remove("LAMP")
+        inventory.insert(0, "LAMP")
+    elif any("LAMP" in ids for ids in state.cp_objs.values()):  # lying in a cell of the puzzle
+        for ids in state.cp_objs.values():
+            if "LAMP" in ids:
+                ids.remove("LAMP")
         inventory.insert(0, "LAMP")
     elif "LAMP" in inventory:  # a lamp inside a carried container stays there
         inventory.insert(0, inventory.pop(inventory.index("LAMP")))

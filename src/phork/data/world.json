@@ -11559,7 +11559,8 @@
       "name": "small slit",
       "flags": [
         "OVISON",
-        "NDESCBIT"
+        "NDESCBIT",
+        "OPENBIT"
       ],
       "action": "CPSLT-OBJECT",
       "props": {

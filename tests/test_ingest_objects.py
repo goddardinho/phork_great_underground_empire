@@ -51,6 +51,15 @@ def test_later_definition_replaces_earlier_one() -> None:
     assert window["global_bit"] is None and window["action"] == "WINDOW-FUNCTION"
 
 
+def test_flags_set_after_a_definition_are_applied() -> None:
+    changes = '<TRO <FIND-OBJ "COIN"> ,TAKEBIT>\n<TRO <FIND-OBJ "COIN"> ,OPENBIT>\n'
+    changes += '<TRZ <FIND-OBJ "COIN"> ,OVISON>\n'
+    coin = by_id(extract_objects(SNIPPET + changes))["COIN"]
+    assert coin["flags"] == ["TAKEBIT", "OPENBIT"]
+    with pytest.raises(IngestError, match="undefined object"):
+        extract_objects(SNIPPET + '<TRO <FIND-OBJ "NOPE"> ,OPENBIT>')
+
+
 def test_undefined_reference_is_rejected() -> None:
     with pytest.raises(IngestError, match="undefined objects"):
         extract_objects(SNIPPET.replace('(<GET-OBJ "BOX">)', '(<GET-OBJ "NOPE">)'))
