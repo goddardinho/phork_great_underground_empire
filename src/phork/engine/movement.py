@@ -1,9 +1,9 @@
-"""Verbs about going somewhere: enter, climb, follow, stay, and telling someone
-to do something (act3.mud, act4.mud, rooms.mud). Importing this module registers them.
+"""Verbs about going somewhere: enter, climb, and telling someone to do something (act3.mud,
+rooms.mud). Importing this module registers them. (Follow and stay are the dungeon master's,
+in actions/master.py.)
 
 Most of them end by walking: the source rewrites the command into WALK with a direction and
-calls WALK, and so do these (`go`). The dungeon master's following is part of the end game
-and is not ported.
+calls WALK, and so do these (`go`).
 """
 
 from __future__ import annotations
@@ -58,27 +58,6 @@ def climb_down(game: Game, cmd: Command) -> bool:
 def climb_foo(game: Game, cmd: Command) -> bool:
     """CLIMB-FOO: "climb" and an object that can be climbed: up is the way."""
     return climb(game, cmd, "UP", no_object=True)
-
-
-@verb("FOLLO")
-def follow(game: Game, cmd: Command) -> bool:
-    """FOLLOW: said by the player, it does nothing. (The dungeon master follows the player when
-    told to; that needs the end game.)"""
-    if cmd.prso is not None:
-        if game.bit(cmd.prso, "VILLAIN"):
-            game.tell(f"The {game.name(cmd.prso)} eludes you.")
-        else:
-            game.tell("I don't enjoy leading crazies through the dungeon.")
-    else:
-        game.tell("Ok.")
-    return True
-
-
-@verb("STAY")
-def stay(game: Game, cmd: Command) -> bool:
-    """STAY: only the dungeon master can be told to stay."""
-    game.tell("You will be lost without me.")
-    return True
 
 
 @verb("TELL")

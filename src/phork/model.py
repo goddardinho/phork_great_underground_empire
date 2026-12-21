@@ -213,6 +213,8 @@ class State:
     moves: int = 0
     score: int = 0
     raw_score: int = 0
+    spell: str | None = None  # SPELL!-FLAG: the word of the incantation that was used
+    eg_score: int = 0  # EG-SCORE: the score of the end game, which counts apart from the rest
     clocks: dict[str, Clock] = field(default_factory=dict)
     clock_order: list[str] = field(default_factory=list)  # registered events, demon order
     light_counts: dict[str, int] = field(default_factory=dict)  # OLINT counter per object
@@ -234,6 +236,10 @@ class State:
     btie: str | None = None  # BTIE!-FLAG: the hook the balloon is tied to
     timber_tie: str | None = None  # TIMBER-TIE!-FLAG: what the rope in the dome is tied to
     matobj: str | None = None  # MATOBJ: what lies on the mat in front of the palantir's door
+    lcell: int = 1  # LCELL: the cell that is in the slot between the corridors
+    pnumb: int = 1  # PNUMB: the number the dial points at
+    cells: list[list[str]] = field(default_factory=lambda: [[] for _ in range(8)])  # CELLS
+    fol_flag: bool = True  # FOLFLAG: the dungeon master was seen to follow
     cp_here: int = 10  # CPHERE: the cell of the Chinese puzzle you are in (1 to 64)
     cp_grid: list[int] = field(default_factory=lambda: list(CP_GRID))  # CPUVEC
     # CPOBJS: what lies in the cells you are not in (the room "CP" holds the cell you are in)
@@ -272,6 +278,8 @@ class State:
             "moves": self.moves,
             "score": self.score,
             "raw_score": self.raw_score,
+            "eg_score": self.eg_score,
+            "spell": self.spell,
             "clocks": {k: {"tick": c.tick, "enabled": c.enabled} for k, c in self.clocks.items()},
             "clock_order": self.clock_order,
             "light_counts": self.light_counts,
@@ -293,6 +301,10 @@ class State:
             "btie": self.btie,
             "timber_tie": self.timber_tie,
             "matobj": self.matobj,
+            "lcell": self.lcell,
+            "pnumb": self.pnumb,
+            "cells": self.cells,
+            "fol_flag": self.fol_flag,
             "cp_here": self.cp_here,
             "cp_grid": self.cp_grid,
             "cp_objs": {str(k): v for k, v in self.cp_objs.items()},
@@ -330,6 +342,8 @@ class State:
             moves=data["moves"],
             score=data["score"],
             raw_score=data["raw_score"],
+            eg_score=data["eg_score"],
+            spell=data["spell"],
             clocks={k: Clock(c["tick"], c["enabled"]) for k, c in data["clocks"].items()},
             clock_order=list(data["clock_order"]),
             light_counts=dict(data["light_counts"]),
@@ -351,6 +365,10 @@ class State:
             btie=data["btie"],
             timber_tie=data["timber_tie"],
             matobj=data["matobj"],
+            lcell=data["lcell"],
+            pnumb=data["pnumb"],
+            cells=[list(c) for c in data["cells"]],
+            fol_flag=data["fol_flag"],
             cp_here=data["cp_here"],
             cp_grid=list(data["cp_grid"]),
             cp_objs={int(k): list(v) for k, v in data["cp_objs"].items()},

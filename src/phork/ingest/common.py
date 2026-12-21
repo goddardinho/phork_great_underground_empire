@@ -9,6 +9,7 @@ from phork.ingest.mdl import Atom, Form, Gref, Value
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_SOURCE = REPO_ROOT / "zork_mtl_source" / "dung.mud"
+ENDGAME_SOURCE = DEFAULT_SOURCE.with_name("act4.mud")  # where the end game adds its clock events
 DATA_DIR = REPO_ROOT / "src" / "phork" / "data"
 
 Json = dict[str, Any]

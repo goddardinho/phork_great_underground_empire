@@ -9,7 +9,6 @@ from __future__ import annotations
 from phork.engine.actors import GRAVE
 from phork.engine.describe import PLAYER_OBJECT
 from phork.engine.game import Game
-from phork.engine.registry import MissingAction
 from phork.model import PLAYER, room_holder
 
 DEATH_PENALTY = -10
@@ -48,26 +47,37 @@ def rank(fraction: float) -> str:
     return "Beginner" if fraction >= 0 else "Incompetent"
 
 
+def end_game_rank(fraction: float) -> str:
+    if fraction == 1:
+        return "Dungeon Master"
+    if fraction > 0.75:
+        return "Super Cheater"
+    if fraction > 0.5:
+        return "Master Cheater"
+    if fraction > 0.25:
+        return "Advanced Cheater"
+    return "Cheater"
+
+
 def score(game: Game, ask: bool = True) -> int:
-    """SCORE: `ask` is true for the verb, which says the score "would be"; FINISH says "is"."""
-    points = game.state.score
+    """SCORE: `ask` is true for the verb, which says the score "would be"; FINISH says "is". In
+    the end game it is the end game's own score, out of the value of its rooms."""
+    end_game = game.flag("END-GAME")
+    points = game.state.eg_score if end_game else game.state.score
+    top = game.eg_score_max if end_game else game.score_max
     moves = game.state.moves
     game.tell("")
     game.tell(
-        f"Your score {'would be' if ask else 'is'} {points} [total of {game.score_max} points], "
-        f"in {moves} {'move' if moves == 1 else 'moves'}."
+        f"Your score {'in the end game ' if end_game else ''}{'would be' if ask else 'is'} "
+        f"{points} [total of {top} points], in {moves} {'move' if moves == 1 else 'moves'}."
     )
     game.tell("This score gives you the rank of ", end="")
-    game.tell(rank(points / game.score_max) + ".")
+    game.tell((end_game_rank if end_game else rank)(points / top) + ".")
     return points
 
 
 def score_bless(game: Game) -> None:
-    """SCORE-BLESS: at full score (or within ten points of it after one death) the end game
-    begins, announced by a clock event that is not ingested yet."""
-    top = game.score_max
-    if game.state.score >= top or (game.state.deaths == 1 and game.state.score >= top - 10):
-        raise MissingAction("SCORE-BLESS: end game herald (EGHER)")
+    game.score_bless()
 
 
 def finish(game: Game) -> None:
@@ -77,8 +87,8 @@ def finish(game: Game) -> None:
 
 
 def jigs_up(game: Game, desc: str, player: bool = False) -> bool:
-    """JIGS-UP: the player dies, or the actor being told what to do (unless `player`). The
-    source also handles the end game, which does not exist yet."""
+    """JIGS-UP: the player dies, or the actor being told what to do (unless `player`). In the end
+    game there is no second chance."""
     state = game.state
     if game.winner is not None and not player:
         game.tell(desc)
@@ -90,6 +100,14 @@ def jigs_up(game: Game, desc: str, player: bool = False) -> bool:
     game.score_upd(DEATH_PENALTY)
     state.vehicle = None
     game.remove(PLAYER_OBJECT)
+    if game.flag("END-GAME"):
+        game.tell(
+            "Normally I could attempt to rectify your condition, but I'm ashamed\n"
+            "to say my abilities are not equal to dealing with your present state\n"
+            "of disrepair.  Permit me to express my profoundest regrets."
+        )
+        finish(game)
+        return True
     if state.deaths >= 2:
         game.tell(_string(game, "SUICIDAL"))
         finish(game)

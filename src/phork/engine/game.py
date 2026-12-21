@@ -264,9 +264,26 @@ class Game:
         total += sum(r.value for r in self.world.rooms.values() if "RENDGAME" not in r.flags)
         return total + LIGHT_SHAFT_POINTS
 
+    @property
+    def eg_score_max(self) -> int:
+        """EG-SCORE-MAX: the value of the end game's rooms."""
+        return sum(r.value for r in self.world.rooms.values() if "RENDGAME" in r.flags)
+
     def score_upd(self, points: int) -> None:
+        """SCORE-UPD: in the end game the points go to a score of their own."""
+        if self.flag("END-GAME"):
+            self.state.eg_score += points
+            return
         self.state.raw_score += points
         self.state.score += points
+        self.score_bless()
+
+    def score_bless(self) -> None:
+        """SCORE-BLESS: at full score (or within ten points of it after one death) the end game
+        will be announced in fifteen moves."""
+        top = self.score_max
+        if self.state.score >= top or (self.state.deaths == 1 and self.state.score >= top - 10):
+            self.clock_int("EGHER", 15, enable=True)
 
     def score_obj(self, object_id: str) -> None:
         value = self.int_prop(object_id, "OFVAL")
