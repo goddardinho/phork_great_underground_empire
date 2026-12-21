@@ -24,7 +24,7 @@ The player's own action (the dead player's DEAD-FUNCTION) is an object action to
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from phork.engine.game import Game
@@ -55,10 +55,18 @@ class MissingAction(NotImplementedError):
     output: str = ""
 
 
+def _claim(table: dict[str, Any], name: str, fn: Any) -> None:
+    """Register a routine under its source name. A name can only be taken once: a second
+    routine would silently replace the first, depending on the order the modules load in."""
+    if name in table:
+        raise ValueError(f"{name} is registered twice ({table[name].__module__}, {fn.__module__})")
+    table[name] = fn
+
+
 def verb(*names: str) -> Callable[[VerbHandler], VerbHandler]:
     def register(fn: VerbHandler) -> VerbHandler:
         for name in names:
-            VERBS[name] = fn
+            _claim(VERBS, name, fn)
         return fn
 
     return register
@@ -66,7 +74,7 @@ def verb(*names: str) -> Callable[[VerbHandler], VerbHandler]:
 
 def object_action(name: str) -> Callable[[ObjectAction], ObjectAction]:
     def register(fn: ObjectAction) -> ObjectAction:
-        OBJECT_ACTIONS[name] = fn
+        _claim(OBJECT_ACTIONS, name, fn)
         return fn
 
     return register
@@ -74,7 +82,7 @@ def object_action(name: str) -> Callable[[ObjectAction], ObjectAction]:
 
 def room_action(name: str) -> Callable[[RoomAction], RoomAction]:
     def register(fn: RoomAction) -> RoomAction:
-        ROOM_ACTIONS[name] = fn
+        _claim(ROOM_ACTIONS, name, fn)
         return fn
 
     return register
@@ -82,7 +90,7 @@ def room_action(name: str) -> Callable[[RoomAction], RoomAction]:
 
 def exit_action(name: str) -> Callable[[ExitAction], ExitAction]:
     def register(fn: ExitAction) -> ExitAction:
-        EXIT_ACTIONS[name] = fn
+        _claim(EXIT_ACTIONS, name, fn)
         return fn
 
     return register
@@ -90,8 +98,8 @@ def exit_action(name: str) -> Callable[[ExitAction], ExitAction]:
 
 def vehicle_action(name: str) -> Callable[[VehicleAction], VehicleAction]:
     def register(fn: VehicleAction) -> VehicleAction:
-        VEHICLE_ACTIONS[name] = fn
-        OBJECT_ACTIONS[name] = lambda game, cmd: fn(game, cmd, None)
+        _claim(VEHICLE_ACTIONS, name, fn)
+        _claim(OBJECT_ACTIONS, name, lambda game, cmd: fn(game, cmd, None))
         return fn
 
     return register

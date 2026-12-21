@@ -162,3 +162,12 @@ def test_walking_in_the_dark_is_blocked_or_fatal() -> None:
 def test_bad_luck_makes_the_dark_less_deadly() -> None:
     assert "fearsome grue" in dark_cellar(40).execute("east")
     assert dark_cellar(40, lucky=False).execute("east") == "There is a wall there."
+
+
+def test_a_routine_name_can_only_be_registered_once(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(registry, "OBJECT_ACTIONS", dict(registry.OBJECT_ACTIONS))
+    monkeypatch.setattr(registry, "VERBS", dict(registry.VERBS))
+    with pytest.raises(ValueError, match="WALL-FUNCTION is registered twice"):
+        registry.object_action("WALL-FUNCTION")(lambda game, cmd: False)
+    with pytest.raises(ValueError, match="TAKE is registered twice"):
+        registry.verb("TAKE")(lambda game, cmd: False)

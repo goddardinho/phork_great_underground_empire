@@ -32,7 +32,7 @@ def test_the_lid_must_be_open_and_only_small_tools_fit() -> None:
     game.execute("open lid")
     assert game.execute("put blue label in keyhole") == "The blue label doesn't fit."
     game.execute("put screwdriver in keyhole")
-    assert game.execute("put screwdriver in keyhole") != ""
+    assert game.execute("put screwdriver in keyhole") == "The screwdriver is already in the keyhole"
     assert game.holder_of("SCREW") == "O:PKH1"
     game.insert("STICK", PLAYER)
     assert game.execute("put stick in keyhole") == "The keyhole is blocked."
