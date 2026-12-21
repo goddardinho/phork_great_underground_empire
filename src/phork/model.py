@@ -14,6 +14,20 @@ from typing import Any
 PLAYER = "PLAYER"
 
 
+# CPUVEC in dung.mud: the Chinese puzzle, 8 cells to a row. 0 is no wall, 1 a fixed wall, -1 a
+# movable wall, -2 the ladder that works and -3 the one that does not.
+CP_GRID = (
+    (1, 1, 1, 1, 1, 1, 1, 1)
+    + (1, 0, -1, 0, 0, -1, 0, 1)
+    + (1, -1, 0, 1, 0, -2, 0, 1)
+    + (1, 0, 0, 0, 0, 1, 0, 1)
+    + (1, -3, 0, 0, -1, -1, 0, 1)
+    + (1, 0, 0, -1, 0, 0, 0, 1)
+    + (1, 1, 1, 0, 0, 0, 1, 1)
+    + (1, 1, 1, 1, 1, 1, 1, 1)
+)
+
+
 def room_holder(room_id: str) -> str:
     return f"R:{room_id}"
 
@@ -220,6 +234,12 @@ class State:
     btie: str | None = None  # BTIE!-FLAG: the hook the balloon is tied to
     timber_tie: str | None = None  # TIMBER-TIE!-FLAG: what the rope in the dome is tied to
     matobj: str | None = None  # MATOBJ: what lies on the mat in front of the palantir's door
+    cp_here: int = 10  # CPHERE: the cell of the Chinese puzzle you are in (1 to 64)
+    cp_grid: list[int] = field(default_factory=lambda: list(CP_GRID))  # CPUVEC
+    # CPOBJS: what lies in the cells you are not in (the room "CP" holds the cell you are in)
+    cp_objs: dict[int, list[str]] = field(
+        default_factory=lambda: {37: ["GCARD"], 52: ["CPSLT", "CPDOR"]}
+    )
     scol_room: str | None = "BKVW"  # SCOL-ROOM: where the bank's curtain of light leads
     scol_active: str = "FCHMP"  # SCOL-ACTIVE: the room whose walls you can pass through
     counters: dict[str, int] = field(default_factory=dict)  # BEACH-DIG and GUANO-DIG
@@ -273,6 +293,9 @@ class State:
             "btie": self.btie,
             "timber_tie": self.timber_tie,
             "matobj": self.matobj,
+            "cp_here": self.cp_here,
+            "cp_grid": self.cp_grid,
+            "cp_objs": {str(k): v for k, v in self.cp_objs.items()},
             "scol_room": self.scol_room,
             "scol_active": self.scol_active,
             "sword_demon": self.sword_demon,
@@ -328,6 +351,9 @@ class State:
             btie=data["btie"],
             timber_tie=data["timber_tie"],
             matobj=data["matobj"],
+            cp_here=data["cp_here"],
+            cp_grid=list(data["cp_grid"]),
+            cp_objs={int(k): list(v) for k, v in data["cp_objs"].items()},
             scol_room=data["scol_room"],
             scol_active=data["scol_active"],
             sword_demon=data["sword_demon"],

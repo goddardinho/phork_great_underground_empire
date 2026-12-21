@@ -117,6 +117,29 @@ def _object_forms(form: Value) -> list[Form]:
     return []
 
 
+def _change_flags(form: Value, objects: dict[str, Json], consts: dict[str, Value]) -> None:
+    """A top-level <TRO <FIND-OBJ "ID"> ,BIT> or <TRZ ...> after the definitions sets or clears
+    flags of an object (the Chinese puzzle's slit is opened that way)."""
+    if not (isinstance(form, Form) and form.head in {"TRO", "TRZ"} and len(form.items) == 3):
+        return
+    target = form.items[1]
+    if not (
+        isinstance(target, Form)
+        and target.head in {"FIND-OBJ", "GET-OBJ"}
+        and len(target.items) == 2
+        and isinstance(target.items[1], str)
+    ):
+        return
+    if target.items[1] not in objects:
+        raise IngestError(f"{form.head} of undefined object {target.items[1]}")
+    flags: list[str] = objects[target.items[1]]["flags"]
+    for name in bit_names(form.items[2], consts):
+        if form.head == "TRO" and name not in flags:
+            flags.append(name)
+        elif form.head == "TRZ" and name in flags:
+            flags.remove(name)
+
+
 def check_references(objects: list[Json], rooms: list[Json]) -> None:
     ids = {o["id"] for o in objects}
     missing: list[str] = []
@@ -139,6 +162,7 @@ def extract_objects(source: str, rooms: list[Json] | None = None) -> list[Json]:
             obj = convert_object(obj_form, consts)
             obj["redefined"] = obj["id"] in objects
             objects[obj["id"]] = obj
+        _change_flags(form, objects, consts)
     result = list(objects.values())
     check_references(result, rooms if rooms is not None else extract_rooms(source))
     return result
