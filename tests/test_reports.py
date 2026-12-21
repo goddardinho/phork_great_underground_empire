@@ -48,6 +48,12 @@ def test_help_files_are_printed_between_blank_lines() -> None:
     assert game.execute("doc") == "\nManual."
 
 
+def test_help_files_cannot_send_escape_sequences() -> None:
+    game, store, _ = game_with()
+    store.write("MADADV.HELP", "Hello\x1b[2J\x07 there\r\n\tIndented\x9b")
+    assert game.execute("help") == "\nHello[2J there\n\tIndented"
+
+
 def test_name_shows_and_sets_the_save_file() -> None:
     game, store, _ = game_with()
     assert game.execute("name") == "SAVE"

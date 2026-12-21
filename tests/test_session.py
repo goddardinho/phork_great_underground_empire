@@ -140,3 +140,33 @@ def test_a_directory_store_keeps_files_in_its_directory(tmp_path: Path) -> None:
     assert store.read("ZORK.SAVE") == "onetwo"
     assert not store.write("../escape", "x") and not (tmp_path / "escape").exists()
     assert store.read("../saves/../ZORK.SAVE") is None
+
+
+def test_a_directory_store_survives_odd_names_and_files(tmp_path: Path) -> None:
+    store = DirectoryStore(tmp_path)
+    assert not store.write("ZORK\0SAVE", "x") and store.read("ZORK\0SAVE") is None
+    (tmp_path / "ZORK.SAVE").write_bytes(b"\xff\xfe not utf-8")
+    assert store.read("ZORK.SAVE") is None
+
+
+def test_restoring_a_damaged_save_fails_without_crashing() -> None:
+    game, _ = game_with(store=MemoryStore())
+    for text in (
+        "[]",
+        '{"version": 1, "state": []}',
+        '{"version": 1, "state": {"location": "LROOM", "contents": []}}',
+    ):
+        game.store.write("ZORK.SAVE", text)
+        assert game.execute("restore").startswith("Restore failed.")
+
+
+def test_a_restored_save_cannot_carry_control_characters() -> None:
+    store = MemoryStore()
+    game = make_game()
+    game.store = store
+    game.state.odesc1["LAMP"] = "A lamp.\x1b[2J\x07"
+    game.execute("save")
+    other = make_game()
+    other.store = store
+    assert "Restored." in other.execute("restore")
+    assert other.state.odesc1["LAMP"] == "A lamp.[2J"
