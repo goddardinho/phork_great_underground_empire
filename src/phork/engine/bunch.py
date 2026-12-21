@@ -48,7 +48,7 @@ def frob_lots(game: Game, cmd: Command, objects: list[str]) -> None:
         found = False
         for oid in objects:
             if game.bit(oid, "TAKEBIT") or game.bit(oid, "TRYTAKEBIT"):
-                game.tell(f"{game.obj(oid).name}:\n  ", end="")
+                game.tell(f"{game.name(oid)}:\n  ", end="")
                 found = True
                 cmd.prso = oid  # the source leaves PRSO at the last object it applied the verb to
                 game.perform_verb(verb_id, oid, prsi)
@@ -64,7 +64,7 @@ def frob_lots(game: Game, cmd: Command, objects: list[str]) -> None:
             game.tell("It is too dark in here to see.")
             return
         for oid in objects:
-            game.tell(f"{game.obj(oid).name}:\n  ", end="")
+            game.tell(f"{game.name(oid)}:\n  ", end="")
             cmd.prso = oid
             game.perform_verb(verb_id, oid, prsi)
             if game.state.location != here:
@@ -161,7 +161,7 @@ def bunchem(game: Game, cmd: Command) -> bool:
     here = game.state.location
     parser = Parser(game)
     for oid in game.bunch:
-        game.tell(f"{game.obj(oid).name}:")
+        game.tell(f"{game.name(oid)}:")
         pv = _ParseVector(slots=[oid, cmd.prsi])
         if parser.take_it_or_leave_it(syntax, pv):
             game.perform_verb(verb_id, oid, cmd.prsi)

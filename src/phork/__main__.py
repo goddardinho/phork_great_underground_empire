@@ -8,7 +8,7 @@ from pathlib import Path
 
 from phork.engine import Game
 from phork.engine.registry import MissingAction
-from phork.engine.services import DirectoryStore
+from phork.engine.services import DirectoryStore, EndOfInput
 from phork.model import load_world
 
 DEFAULT_WORLD = Path(__file__).parent / "data" / "world.json"
@@ -28,7 +28,7 @@ def main(argv: list[str] | None = None) -> int:
         try:
             return input()
         except EOFError:
-            return ""
+            raise EndOfInput from None
 
     game = Game(
         load_world(args.world),

@@ -12,8 +12,9 @@ import time
 from collections.abc import Callable
 
 from phork.engine import registry
+from phork.engine.actors import Slots, move_actor
 from phork.engine.parser import Command, Parser, Token, lex, quoted_parts
-from phork.engine.services import SCRIPT_FILE, FileStore, MemoryStore, Reader
+from phork.engine.services import SCRIPT_FILE, EndOfInput, FileStore, MemoryStore, Reader
 from phork.model import PLAYER, GameObject, Room, State, Syntax, World, object_holder, room_holder
 
 BIGFIX = (2**35 - 1) // 2  # <SETG BIGFIX </ <CHTYPE <MIN> FIX> 2>> on a 36-bit machine
@@ -72,7 +73,15 @@ class Game:
         self.bunch: list[str] = []  # BUNCH: the objects of the current "x, y and z"
         self.bunch_verb: str | None = None  # OBVERB of *BUN*: the verb applied to each
         self.bunch_syn: Syntax | None = None  # BUNCH-SYN
+        self.fromdir: str | None = None  # FROMDIR: the direction the player last arrived by
+        self.winner: str | None = None  # WINNER: the actor being told what to do, or None
+        self.parked: Slots | None = None  # the player's room, inventory... while an actor acts
         self._out: list[str] = []
+
+    @property
+    def player_room(self) -> str:
+        """AROOM of the player, which is not the room being acted in while an actor acts."""
+        return self.parked.location if self.parked is not None else self.state.location
 
     # ---- output -------------------------------------------------------------------------
 
@@ -92,7 +101,10 @@ class Game:
         no reader there is nobody to ask, which counts as no."""
         if self.reader is None:
             return False
-        answer = self.reader(self.flush())
+        try:
+            answer = self.reader(self.flush())
+        except EndOfInput:
+            return False
         return answer[:1] in ("T", "t", "Y", "y")
 
     def pick_one(self, name: str) -> str:
@@ -125,6 +137,10 @@ class Game:
 
     def obj(self, object_id: str) -> GameObject:
         return self.world.objects[object_id]
+
+    def name(self, object_id: str) -> str:
+        """ODESC2: what the object is called in messages, which a puzzle can change."""
+        return self.state.odesc2.get(object_id) or self.world.objects[object_id].name
 
     def prop(self, object_id: str, name: str) -> object:
         if name == "ODESC1" and object_id in self.state.odesc1:
@@ -312,7 +328,7 @@ class Game:
             and not suits
         ):
             if vehicle is not None:
-                self.tell(f"You can't go there in a {self.obj(vehicle).name}.")
+                self.tell(f"You can't go there in a {self.name(vehicle)}.")
             elif not self.state.room_flags[room_id]:
                 self.tell(
                     "\t\tHalt! Excavation in Progress!\n\t    Frobozz Magic Implementation Company"
@@ -325,6 +341,8 @@ class Game:
                 self.state.room_desc.get(room_id) or self.world.rooms[room_id].description or ""
             )
             return True  # GOTO returns TELL's value: the caller describes the room you are in
+        if self.winner is not None:
+            move_actor(self, self.winner, room_id)
         if vehicle is not None:
             self.remove(vehicle)
             self.insert(vehicle, room_holder(room_id))
@@ -523,6 +541,8 @@ class Game:
             if self.restarted:
                 self.restarted = False
                 return
+            if self.cmd is not None:
+                cmd = self.cmd  # telling an actor leaves the actor's command behind
             if won:
                 if not was_lit and self.state.location == here and self.lit():
                     from phork.engine.describe import room_info

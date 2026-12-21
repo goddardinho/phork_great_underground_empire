@@ -23,7 +23,7 @@ from phork.model import PLAYER, room_holder
 
 
 def _name(game: Game, object_id: str) -> str:
-    return game.obj(object_id).name
+    return game.name(object_id)
 
 
 def _string(game: Game, name: str) -> str:

@@ -219,6 +219,8 @@ class State:
     btie: str | None = None  # BTIE!-FLAG: the hook the balloon is tied to
     timber_tie: str | None = None  # TIMBER-TIE!-FLAG: what the rope in the dome is tied to
     matobj: str | None = None  # MATOBJ: what lies on the mat in front of the palantir's door
+    scol_room: str | None = "BKVW"  # SCOL-ROOM: where the bank's curtain of light leads
+    scol_active: str = "FCHMP"  # SCOL-ACTIVE: the room whose walls you can pass through
     counters: dict[str, int] = field(default_factory=dict)  # BEACH-DIG and GUANO-DIG
     sword_demon: bool = False  # the sword's demon is watching (it is switched on by taking it)
     thief_active: bool = True  # HACTION of the thief's demon: false while he is out or dead
@@ -228,6 +230,7 @@ class State:
     thief_flag: bool = False  # HFLAG: he has already done his business in this room
     room_desc: dict[str, str] = field(default_factory=dict)  # RDESC1 of rooms a puzzle has wrecked
     munged_room: str = ""  # MUNGED-ROOM: the room the next explosion collapses
+    odesc2: dict[str, str] = field(default_factory=dict)  # ODESC2 (the name) a puzzle has changed
     room_gbits: dict[str, set[str]] = field(default_factory=dict)  # RGLOBAL bits a puzzle added
     hellos: int = 0  # HS: how often the player has greeted the sailor
     played: float = 0.0  # seconds spent playing, for the TIME verb
@@ -268,8 +271,11 @@ class State:
             "btie": self.btie,
             "timber_tie": self.timber_tie,
             "matobj": self.matobj,
+            "scol_room": self.scol_room,
+            "scol_active": self.scol_active,
             "sword_demon": self.sword_demon,
             "room_desc": self.room_desc,
+            "odesc2": self.odesc2,
             "room_gbits": {k: sorted(v) for k, v in self.room_gbits.items()},
             "munged_room": self.munged_room,
             "thief_active": self.thief_active,
@@ -319,8 +325,11 @@ class State:
             btie=data["btie"],
             timber_tie=data["timber_tie"],
             matobj=data["matobj"],
+            scol_room=data["scol_room"],
+            scol_active=data["scol_active"],
             sword_demon=data["sword_demon"],
             room_desc=dict(data["room_desc"]),
+            odesc2=dict(data["odesc2"]),
             room_gbits={k: set(v) for k, v in data["room_gbits"].items()},
             munged_room=data["munged_room"],
             thief_active=data["thief_active"],

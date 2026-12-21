@@ -1,0 +1,54 @@
+# The glacier and the mirror room.
+# Expected text is derived from the MDL source (act1.mud GLACIER, GLACIER-ROOM, TORCH-OFF,
+# MIRROR-ROOM, MIRROR-MIRROR), not from the engine. The way here is long, so the scene is set.
+#@ goto ICY
+#@ give TORCH
+#@ give LAMP
+#@ give ADVER
+Glacier Room
+This is a large room, with giant icicles hanging from the walls
+and ceiling.  There are passages to the north and east.
+A mass of ice fills the western half of the room.
+
+# The torch cannot be put out, and the glacier is unmoved by a leaflet.
+> turn off torch
+You burn your hand as you attempt to extinguish the flame.
+> throw leaflet at glacier
+The glacier is unmoved by your ridiculous attempt.
+Thrown.
+> take leaflet
+Taken.
+
+# (A room seen before is described in brief when the light comes back, 80% of the time.)
+# A thrown torch melts it, and takes the torch away with the water.
+> throw torch at glacier
+The torch hits the glacier and explodes into a great ball of flame,
+devouring the glacier.  The water from the melting glacier rushes
+downstream, carrying the torch with it.  In the place of the glacier,
+there is a passageway leading west.
+The melting glacier seems to have carried the torch away, leaving
+you in the dark.
+> turn on lamp
+The lamp is now on.
+Glacier Room
+> look
+Glacier Room
+This is a large room, with giant icicles hanging from the walls
+and ceiling.  There are passages to the north and east.
+There is a large passageway leading westward.
+
+# The mirror room: rubbing the mirror swaps the room with its twin; breaking it is unlucky.
+#@ goto MIRR1
+> rub mirror
+There is a rumble from deep within the earth and the room shakes.
+> examine mirror
+There is an ugly person staring back at you.
+> take mirror
+Nobody but a greedy surgeon would allow you to attempt that trick.
+> throw leaflet at mirror
+You have broken the mirror.  I hope you have a seven years supply of
+good luck handy.
+> examine mirror
+The mirror is broken into many pieces.
+> rub mirror
+Fiddling with a mirror doesn't appear worthwhile.

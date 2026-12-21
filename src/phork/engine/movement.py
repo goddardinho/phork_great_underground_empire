@@ -1,21 +1,18 @@
-"""Verbs about going somewhere: enter, go through, climb, follow, stay, and telling someone
+"""Verbs about going somewhere: enter, climb, follow, stay, and telling someone
 to do something (act3.mud, act4.mud, rooms.mud). Importing this module registers them.
 
 Most of them end by walking: the source rewrites the command into WALK with a direction and
-calls WALK, and so do these (`go`). The curtain in the Bank of Zork (SCOL) and the dungeon
-master's following are part of the end game and are not ported.
+calls WALK, and so do these (`go`). The dungeon master's following is part of the end game
+and is not ported.
 """
 
 from __future__ import annotations
 
+from phork.engine.actors import acting_as
 from phork.engine.game import Game
 from phork.engine.parser import Command
 from phork.engine.registry import MissingAction, verb
 from phork.engine.verbs import walk
-from phork.model import room_holder
-
-SCOL = "SCOL"  # the curtain of light
-SCOL_WALL = "WNORT"
 
 
 def go(game: Game, cmd: Command, direction: str) -> bool:
@@ -28,27 +25,6 @@ def go(game: Game, cmd: Command, direction: str) -> bool:
 def enter(game: Game, cmd: Command) -> bool:
     """ENTER: walking in."""
     return go(game, cmd, "ENTER")
-
-
-@verb("GTHRO")
-def through(game: Game, cmd: Command) -> bool:
-    """THROUGH: going through or into an object: a vehicle is boarded, the rest is refused."""
-    prso = cmd.prso
-    if prso is None:
-        raise MissingAction("go through without an object")
-    if game.object_action(cmd):
-        return True
-    if game.bit(prso, "VEHBIT"):
-        return game.perform_verb("BOARD", prso)
-    if prso == SCOL or (game.state.location == "BKBOX" and prso == SCOL_WALL):
-        raise MissingAction("the curtain of light (SCOL-THROUGH)")
-    if not game.bit(prso, "TAKEBIT"):
-        game.tell(f"You hit your head against the {game.obj(prso).name} as you attempt this feat.")
-    elif prso not in game.contents_of(room_holder(game.state.location)):
-        game.tell("That would involve quite a contortion!")
-    else:
-        game.tell(game.pick_one("YUKS"))
-    return True
 
 
 def climb(game: Game, cmd: Command, direction: str, no_object: bool = False) -> bool:
@@ -90,7 +66,7 @@ def follow(game: Game, cmd: Command) -> bool:
     told to; that needs the end game.)"""
     if cmd.prso is not None:
         if game.bit(cmd.prso, "VILLAIN"):
-            game.tell(f"The {game.obj(cmd.prso).name} eludes you.")
+            game.tell(f"The {game.name(cmd.prso)} eludes you.")
         else:
             game.tell("I don't enjoy leading crazies through the dungeon.")
     else:
@@ -107,17 +83,31 @@ def stay(game: Game, cmd: Command) -> bool:
 
 @verb("TELL")
 def command(game: Game, cmd: Command) -> bool:
-    """COMMAND: telling a person to do something. The people who obey (the robot, the dungeon
-    master) are not ported."""
+    """COMMAND: telling a person to do something. An actor (the robot, the dungeon master) runs
+    the words between the quotes as commands of its own, then the words after them go on as the
+    player's."""
     prso = cmd.prso
     if prso is None:
         raise MissingAction("tell without a person")
-    if game.object_action(cmd):
-        return True
-    if game.bit(prso, "ACTORBIT"):
-        raise MissingAction(f"commands to {prso} (an actor)")
-    if game.bit(prso, "VICBIT"):
-        game.tell(f"The {game.obj(prso).name} pays no attention.")
+    if game.winner is not None:
+        game.tell("You cannot talk through another person!")
+    elif game.object_action(cmd):
+        pass
+    elif game.bit(prso, "ACTORBIT"):
+        words, after = game.quoted
+        with acting_as(game, prso):
+            tokens = words
+            while True:
+                game.quoted = ([], [])
+                game._command(tokens)
+                if game.finished or game.state.parse_cont is None or not game.lit():
+                    game.state.parse_cont = None
+                    break
+                tokens = game.state.parse_cont
+        if after:
+            game.state.parse_cont = after
+    elif game.bit(prso, "VICBIT"):
+        game.tell(f"The {game.name(prso)} pays no attention.")
     else:
         game.tell("You cannot talk to that!")
     return True

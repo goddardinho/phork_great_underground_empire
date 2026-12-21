@@ -23,7 +23,7 @@ def _string(game: Game, name: str) -> str:
 
 
 def _name(game: Game, object_id: str) -> str:
-    return game.obj(object_id).name
+    return game.name(object_id)
 
 
 def water_level(game: Game) -> int:

@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+from phork.engine.actors import actor_holder
 from phork.engine.game import Game
 from phork.engine.parser import Command
-from phork.engine.registry import MissingAction
 from phork.model import PLAYER, object_holder, room_holder
 
 INDENT = ""  # INDENTSTR: the top-level indent is empty; nested containers add one space each
@@ -22,7 +22,7 @@ def print_contents(game: Game, object_ids: list[str]) -> str:
     for i, oid in enumerate(object_ids):
         remaining = len(object_ids) - i
         separator = ", " if remaining > 2 else ", and " if remaining == 2 else ""
-        parts.append(f"a {game.obj(oid).name}{separator}")
+        parts.append(f"a {game.name(oid)}{separator}")
     return "".join(parts)
 
 
@@ -34,7 +34,7 @@ def long_desc_obj(
         # brief: one line to introduce the list, then "a lamp" for each object
         if first:
             game.tell("You can see:")
-        game.tell("a " + game.obj(object_id).name + tail)
+        game.tell("a " + game.name(object_id) + tail)
         return True
     first_desc = game.prop(object_id, "ODESCO")
     long_desc = game.prop(object_id, "ODESC1")
@@ -45,7 +45,7 @@ def long_desc_obj(
         elif long_desc:
             text = long_desc
         else:
-            text = f"There is a {game.obj(object_id).name} here."
+            text = f"There is a {game.name(object_id)} here."
     else:
         text = long_desc if touched or not first_desc else first_desc
     if not text:
@@ -89,7 +89,7 @@ def print_cont(game: Game, object_id: str, indent: str, case: bool = True) -> No
             game.tell("Your collection of treasures consists of:")
     elif listed and not (len(contents) == 1 and contents[0] == PLAYER_OBJECT):
         game.tell(indent, end="")
-        game.tell(f"The {game.obj(object_id).name} {'also contains:' if also else 'contains:'}")
+        game.tell(f"The {game.name(object_id)} {'also contains:' if also else 'contains:'}")
     else:
         return
 
@@ -97,8 +97,8 @@ def print_cont(game: Game, object_id: str, indent: str, case: bool = True) -> No
         for inner in contents:
             if in_vehicle and inner == PLAYER_OBJECT:
                 continue
-            if game.bit(inner, "OVISON") and describable(game, inner) and game.obj(inner).name:
-                game.tell(f"{indent} A {game.obj(inner).name}")
+            if game.bit(inner, "OVISON") and describable(game, inner) and game.name(inner):
+                game.tell(f"{indent} A {game.name(inner)}")
             if game.see_inside(inner):
                 print_cont(game, inner, indent + " ")
 
@@ -111,7 +111,7 @@ def _examine(game: Game, object_id: str, cmd: Command) -> None:
         assert isinstance(text, str)
         game.tell(text)
     else:
-        game.tell(f"I see nothing special about the {game.obj(object_id).name}.")
+        game.tell(f"I see nothing special about the {game.name(object_id)}.")
 
 
 def room_info(game: Game, full: int | None = None, cmd: Command | None = None) -> bool:
@@ -121,8 +121,16 @@ def room_info(game: Game, full: int | None = None, cmd: Command | None = None) -
     vehicle = game.state.vehicle
     fullq = room.id not in game.state.seen_rooms
     describe_room = full is None or bool(full & 2)
+    if game.cmd is not None and game.cmd.direction is not None:
+        game.fromdir = game.cmd.direction
 
     if describe_room:
+        if game.state.location != game.player_room:
+            # an actor walked somewhere the player is not
+            game.tell("Done.")
+            if game.cmd is not None:
+                game.cmd.verb = "GO-IN"
+            return True
         if cmd is not None and cmd.prso is not None:
             _examine(game, cmd.prso, cmd)
             return True
@@ -143,7 +151,7 @@ def room_info(game: Game, full: int | None = None, cmd: Command | None = None) -
             game.tell(room.description)
         game.state.seen_rooms.add(room.id)
         if vehicle is not None:
-            game.tell(f"You are in the {game.obj(vehicle).name}.")
+            game.tell(f"You are in the {game.name(vehicle)}.")
 
     if not game.lit():
         game.tell("I can't see anything.")
@@ -158,8 +166,8 @@ def room_info(game: Game, full: int | None = None, cmd: Command | None = None) -
             if oid != vehicle and long_desc_obj(game, oid, full, fullq, first, tail):
                 first = False
             if game.bit(oid, "ACTORBIT"):
-                raise MissingAction("actors in room descriptions")
-            if game.see_inside(oid):
+                inventory(game, actor=oid)
+            elif game.see_inside(oid):
                 brief = game.flag("SUPER-BRIEF") or game.flag("BRIEF")
                 print_cont(game, oid, INDENT, True if full else not brief)
 
@@ -169,21 +177,26 @@ def room_info(game: Game, full: int | None = None, cmd: Command | None = None) -
     return True
 
 
-def inventory(game: Game) -> bool:
-    """INVENT"""
+def inventory(game: Game, actor: str | None = None) -> bool:
+    """INVENT: what the player, or an actor (by default the one acting), carries."""
+    actor = actor or game.winner
+    holder = PLAYER if actor is None or actor == game.winner else actor_holder(actor)
     listed = False
-    for oid in game.contents_of(PLAYER):
+    for oid in game.contents_of(holder):
         if not game.bit(oid, "OVISON"):
             continue
         if not listed:
-            game.tell("You are carrying:")
+            if actor is None:
+                game.tell("You are carrying:")
+            else:
+                game.tell(f"The {game.name(actor)} is carrying:")
             listed = True
-        game.tell(f"A {game.obj(oid).name}", end="")
+        game.tell(f"A {game.name(oid)}", end="")
         inner = game.contents_of(object_holder(oid))
         if inner and game.see_inside(oid):
             game.tell(" with ", end="")
             game.tell(print_contents(game, inner), end="")
         game.tell("")
-    if not listed:
+    if not listed and actor is None:
         game.tell("You are empty handed.")
     return True

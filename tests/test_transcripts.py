@@ -53,7 +53,8 @@ def test_transcript(path: Path) -> None:
         if command.startswith("@ "):
             scene(game, command)
             continue
-        assert game.execute(command) == expected, f"after '> {command}'"
+        # a description may end in a blank line, which a transcript cannot show
+        assert game.execute(command).rstrip("\n") == expected, f"after '> {command}'"
 
 
 def scene(game: Game, directive: str) -> None:

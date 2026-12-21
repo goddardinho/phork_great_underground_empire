@@ -16,7 +16,7 @@ from phork.model import PLAYER, object_holder, room_holder
 
 
 def _name(game: Game, object_id: str) -> str:
-    return game.obj(object_id).name
+    return game.name(object_id)
 
 
 def _on_ground(game: Game, object_id: str) -> bool:

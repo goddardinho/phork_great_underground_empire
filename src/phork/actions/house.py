@@ -5,7 +5,7 @@ from __future__ import annotations
 from phork.engine.death import score_bless
 from phork.engine.game import Game
 from phork.engine.parser import Command
-from phork.engine.registry import MissingAction, exit_action, object_action, room_action
+from phork.engine.registry import exit_action, object_action, room_action
 from phork.model import PLAYER, object_holder
 
 
@@ -78,7 +78,8 @@ def kitchen(game: Game, verb: str) -> bool:
         game.tell("open." if game.bit("WINDO", "OPENBIT") else "slightly ajar.")
         return True
     if verb == "GO-IN" and game.flag("BRFLAG1") and not game.flag("BRFLAG2"):
-        raise MissingAction("clock interrupt BROIN (kitchen)")
+        game.clock_int("BROIN", 3)
+        return True
     return False
 
 
