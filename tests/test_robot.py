@@ -1,9 +1,6 @@
 from __future__ import annotations
 
-import pytest
-
 from phork.engine import Game
-from phork.engine.registry import MissingAction
 from phork.model import PLAYER
 from tests.helpers import make_game
 
@@ -140,11 +137,3 @@ def test_attacking_the_robot() -> None:
     out = game.execute("throw lamp at robot")
     assert out.startswith(string(game, "ROBOTDIE"))
     assert game.holder_of("ROBOT") is None
-
-
-def test_the_looking_glass_of_the_sphere_is_not_ported() -> None:
-    game = at("CAGER", with_robot=False)
-    game.set_flag("CAGE-SOLVE", True)
-    game.set_bit("SPHER", "TAKEBIT")
-    with pytest.raises(MissingAction, match="PALANTIR"):
-        game.execute("look in sphere")

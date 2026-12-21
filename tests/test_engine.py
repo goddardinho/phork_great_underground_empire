@@ -73,9 +73,9 @@ def test_carried_lit_lamp_lights_a_dark_room() -> None:
 
 def test_unported_behaviour_fails_loudly() -> None:
     game = make_game()
-    game.insert("PKEY", "R:WHOUS")
-    with pytest.raises(MissingAction, match="PKEY-FUNCTION"):
-        game.execute("take rusty key")
+    game.insert("MASTE", "R:WHOUS")
+    with pytest.raises(MissingAction, match="MASTER-FUNCTION"):
+        game.execute("take master")
     with pytest.raises(MissingAction, match="verb INCAN"):
         game.execute("incant")
 

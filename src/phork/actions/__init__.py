@@ -18,6 +18,7 @@ from phork.actions import hades as _hades  # noqa: F401
 from phork.actions import house as _house  # noqa: F401
 from phork.actions import light as _light  # noqa: F401
 from phork.actions import machine as _machine  # noqa: F401
+from phork.actions import palantir as _palantir  # noqa: F401
 from phork.actions import robot as _robot  # noqa: F401
 from phork.actions import thief as _thief  # noqa: F401
 from phork.actions import vehicles as _vehicles  # noqa: F401
