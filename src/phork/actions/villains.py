@@ -4,6 +4,7 @@ them. The thief's and the cyclops' routines are not ported."""
 
 from __future__ import annotations
 
+from phork.actions.mirror import eg_infested
 from phork.engine import melee as _melee  # noqa: F401  (the fight demon runs before the sword's)
 from phork.engine.death import jigs_up
 from phork.engine.game import Game
@@ -106,6 +107,8 @@ def troll(game: Game, cmd: Command) -> bool:
 
 def infested(game: Game, room: str) -> bool:
     """INFESTED?: is a villain in the room? (The thief's own demon is not ported.)"""
+    if game.flag("END-GAME") and eg_infested(game, room):
+        return True
     return any(game.holder_of(v) == room_holder(room) for v in game.world.melee.villains)
 
 

@@ -64,7 +64,7 @@ def acting_as(game: Game, actor: str) -> Iterator[None]:
         yield
     finally:
         game.state.contents[actor_holder(actor)] = game.state.contents.get(PLAYER, [])
-        _put(game, parked)
+        _put(game, game.parked or parked)  # as_player may have moved the player meanwhile
         game.parked, game.winner = None, None
 
 

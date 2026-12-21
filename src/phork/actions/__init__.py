@@ -18,9 +18,11 @@ from phork.actions import forest as _forest  # noqa: F401
 from phork.actions import gnomes as _gnomes  # noqa: F401
 from phork.actions import hades as _hades  # noqa: F401
 from phork.actions import house as _house  # noqa: F401
+from phork.actions import inquisitor as _inquisitor  # noqa: F401
 from phork.actions import light as _light  # noqa: F401
 from phork.actions import machine as _machine  # noqa: F401
 from phork.actions import master as _master  # noqa: F401
+from phork.actions import mirror as _mirror  # noqa: F401
 from phork.actions import palantir as _palantir  # noqa: F401
 from phork.actions import puzzle as _puzzle  # noqa: F401
 from phork.actions import robot as _robot  # noqa: F401

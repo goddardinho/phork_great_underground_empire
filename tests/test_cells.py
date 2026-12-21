@@ -164,6 +164,17 @@ def test_a_cell_carries_you_away_when_the_button_is_pushed() -> None:
     assert game.execute("look").endswith("a bronze door which seems to be\nclosed.")
 
 
+def test_the_master_can_push_the_button_with_you_in_the_cell() -> None:
+    game = at("CELL", "LAMP", follow=True)
+    game.state.lcell, game.state.pnumb = 4, 5
+    game.state.clocks["FOLIN"].tick = 0  # told to stay
+    put_master(game, "PARAP")
+    out = game.execute('tell master "push button"')
+    assert out.startswith("'If you wish,' he replies.\nThe button depresses")
+    assert game.state.location == "NCELL" and game.state.lcell == 5
+    assert game.holder_of("MASTE") == "R:PARAP"
+
+
 def test_the_bronze_door() -> None:
     game = at("SCORR")
     assert game.execute("north") == "You can't go that way."

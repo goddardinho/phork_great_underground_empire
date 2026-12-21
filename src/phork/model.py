@@ -236,6 +236,13 @@ class State:
     btie: str | None = None  # BTIE!-FLAG: the hook the balloon is tied to
     timber_tie: str | None = None  # TIMBER-TIE!-FLAG: what the rope in the dome is tied to
     matobj: str | None = None  # MATOBJ: what lies on the mat in front of the palantir's door
+    mdir: int = 270  # MDIR: which way the mirror box faces, in degrees (0 is north)
+    mloc: str = "MRB"  # MLOC: the hallway the mirror box is over
+    poleup: int = 0  # POLEUP!-FLAG: the short pole: in the hole (0), on the floor (1), raised (2)
+    mr1: bool = True  # MR1!-FLAG: the mirror on one side of the box is whole
+    mr2: bool = True  # MR2!-FLAG: so is the one on the other
+    nqatt: int = 0  # NQATT: wrong answers given to the question being asked
+    questions: list[int] = field(default_factory=list)  # NQVEC: the questions still to ask
     lcell: int = 1  # LCELL: the cell that is in the slot between the corridors
     pnumb: int = 1  # PNUMB: the number the dial points at
     cells: list[list[str]] = field(default_factory=lambda: [[] for _ in range(8)])  # CELLS
@@ -301,6 +308,13 @@ class State:
             "btie": self.btie,
             "timber_tie": self.timber_tie,
             "matobj": self.matobj,
+            "mdir": self.mdir,
+            "mloc": self.mloc,
+            "poleup": self.poleup,
+            "mr1": self.mr1,
+            "mr2": self.mr2,
+            "nqatt": self.nqatt,
+            "questions": self.questions,
             "lcell": self.lcell,
             "pnumb": self.pnumb,
             "cells": self.cells,
@@ -365,6 +379,13 @@ class State:
             btie=data["btie"],
             timber_tie=data["timber_tie"],
             matobj=data["matobj"],
+            mdir=data["mdir"],
+            mloc=data["mloc"],
+            poleup=data["poleup"],
+            mr1=data["mr1"],
+            mr2=data["mr2"],
+            nqatt=data["nqatt"],
+            questions=list(data["questions"]),
             lcell=data["lcell"],
             pnumb=data["pnumb"],
             cells=[list(c) for c in data["cells"]],

@@ -9,6 +9,28 @@ from phork.engine.registry import exit_action, object_action, room_action
 from phork.model import PLAYER, object_holder
 
 
+@object_action("DDOOR-FUNCTION")
+def dungeon_door(game: Game, cmd: Command) -> bool:
+    """DDOOR-FUNCTION: the doors that are only there to look at (the wooden door with the
+    engravings, the stone door, the front door seen from inside)."""
+    if cmd.verb == "OPEN":
+        game.tell("The door cannot be opened.")
+    elif cmd.verb == "BURN":
+        game.tell("You cannot burn this door.")
+    elif cmd.verb == "MUNG":
+        game.tell(game.pick_one("DOORMUNGS"))
+    else:
+        return False
+    return True
+
+
+@room_action("TIME")
+def strange_passage(game: Game, verb: str) -> bool:
+    """TIME: the action the source gives the Strange Passage is the MDL function of that name,
+    which tells the time and does nothing in the game."""
+    return False
+
+
 def _string(game: Game, name: str) -> str:
     value = game.world.strings[name]
     assert isinstance(value, str)
