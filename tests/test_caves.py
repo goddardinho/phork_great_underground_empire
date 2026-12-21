@@ -32,7 +32,11 @@ def test_a_carousel_that_has_stopped_obeys() -> None:
     game.set_flag("CAROUSEL-FLIP", True)
     game.execute("west")
     assert game.state.location == "PASS1"
-    assert game.execute("east") != ""  # no random roll needed on the way back either
+    # no random roll is needed on the way back either
+    assert (
+        game.execute("east")
+        == "Round room\nYou are in a circular room with passages off in eight directions."
+    )
 
 
 def test_looking_around_the_carousel() -> None:

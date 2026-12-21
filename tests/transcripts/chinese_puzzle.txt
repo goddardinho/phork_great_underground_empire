@@ -1,0 +1,330 @@
+# The Chinese puzzle (act3.mud CPENTER, CPEXIT, CP-ROOM, CPWALL-OBJECT, CPLADDER-OBJECT, CPGOTO,
+# CPWHERE): down the hole, to the gold card in the depressed cell, and back to the entrance with the
+# ladder (found by search, 42 moves). Expected text was recorded from the engine and then checked against the MDL source. Every roll is 99 and the thief is kept away.
+#@ goto CPANT
+#@ thief off
+#@ roll 99
+Small Square Room
+This is a small square room, in the middle of which is a recently 
+created hole through which you can barely discern the floor some ten
+feet below.  It doesn't seem likely you could climb back up.  There
+are exits to the west and south.
+There is a piece of paper on the ground here.
+
+> down
+Room in a Puzzle
+You are in a small square room bounded to the north and west with
+marble walls and to the east and south with sandstone walls.
+> look
+Room in a Puzzle
+You are in a small square room bounded to the north and west with
+marble walls and to the east and south with sandstone walls.
+# The diagrams show the eight cells around you: MM marble, SS sandstone, ?? unknown.
+> push south wall
+The wall slides forward and you follow it
+....
+The architecture of this region is getting complex, so that further
+descriptions will be diagrams of the immediate vicinity in a 3x3
+grid. The walls here are rock, but of two different types - sandstone
+and marble. The following notations will be used:
+			..  = current position (middle of grid)
+		        MM  = marble wall
+		        SS  = sandstone wall
+		        ??  = unknown (blocked by walls)
+Room in a Puzzle
+      |MM    SS|
+West  |MM ..   |  East
+      |?? SS   |
+> east
+Room in a Puzzle
+      |   SS ??|
+West  |   .. MM|  East
+      |SS      |
+> se
+Room in a Puzzle
+      |   MM   |
+West  |   ..   |  East
+      |      SS|
+> east
+Room in a Puzzle
+      |MM    SS|
+West  |   .. MM|  East
+      |   SS ??|
+# The diagrams show the eight cells around you: MM marble, SS sandstone, ?? unknown.
+> push south wall
+The wall slides forward and you follow it
+ to this position:
+Room in a Puzzle
+      |      MM|
+West  |   .. SS|  East
+      |SS SS ??|
+The center of the floor here is noticeably depressed.
+Nestled inside the niche is an engraved gold card.
+> take card
+Taken.
+> read card
+
+ ____________________________________________________________
+|							     |
+|              FROBOZZ MAGIC SECURITY SYSTEMS		     |
+|    Door Pass                  Royal Zork Puzzle Museum     |
+|							     |
+|                     #632-988-496-XTHF			     |
+|							     |
+|							     |
+|     USE OF THIS PASS BY UNAUTHORIZED PERSONS OR AFTER	     |
+|   EXPIRATION DATE WILL RESULT IN IMMEDIATE CONFISCATION    |
+|							     |
+|							     |
+|                              (approved)		     |
+|                              Will Weng		     |
+|                               789 G.U.E.		     |
+|							     |
+|                                        Expires 792 G.U.E.  |
+|____________________________________________________________|
+> north
+Room in a Puzzle
+      |MM    SS|
+West  |   .. MM|  East
+      |      SS|
+> north
+Room in a Puzzle
+      |      SS|
+West  |MM .. SS|  East
+      |      MM|
+There is a ladder here, firmly attached to the east wall.
+> north
+Room in a Puzzle
+      |MM MM ??|
+West  |   .. SS|  East
+      |MM    SS|
+> push east wall
+The wall slides forward and you follow it
+ to this position:
+Room in a Puzzle
+      |MM MM ??|
+West  |   .. SS|  East
+      |   SS ??|
+> sw
+Room in a Puzzle
+      |        |
+West  |MM .. SS|  East
+      |      MM|
+There is a ladder here, firmly attached to the east wall.
+> sw
+Room in a Puzzle
+      |   MM   |
+West  |   ..   |  East
+      |        |
+> nw
+Room in a Puzzle
+      |   SS ??|
+West  |   .. MM|  East
+      |SS      |
+> nw
+Room in a Puzzle
+      |?? MM ??|
+West  |MM .. SS|  East
+      |MM      |
+In the ceiling above you is a large circular opening.
+> push east wall
+The wall slides forward and you follow it
+ to this position:
+Room in a Puzzle
+      |MM MM ??|
+West  |   .. SS|  East
+      |      MM|
+> south
+Room in a Puzzle
+      |      SS|
+West  |   .. MM|  East
+      |SS      |
+> se
+Room in a Puzzle
+      |   MM   |
+West  |   ..   |  East
+      |        |
+> se
+Room in a Puzzle
+      |      MM|
+West  |   .. SS|  East
+      |SS SS ??|
+The center of the floor here is noticeably depressed.
+# The diagrams show the eight cells around you: MM marble, SS sandstone, ?? unknown.
+> push south wall
+The wall slides forward and you follow it
+ to this position:
+Room in a Puzzle
+      |      SS|
+West  |SS ..   |  East
+      |?? SS   |
+> east
+Room in a Puzzle
+      |   SS   |
+West  |   ..   |  East
+      |SS    MM|
+> ne
+Room in a Puzzle
+      |MM    MM|
+West  |SS .. MM|  East
+      |      MM|
+> north
+Room in a Puzzle
+      |SS    MM|
+West  |MM .. MM|  East
+      |SS    MM|
+> north
+Room in a Puzzle
+      |?? SS ??|
+West  |SS .. MM|  East
+      |MM    MM|
+> push west wall
+The wall slides forward and you follow it
+ to this position:
+Room in a Puzzle
+      |      SS|
+West  |SS ..   |  East
+      |?? MM   |
+> nw
+Room in a Puzzle
+      |?? MM MM|
+West  |SS ..   |  East
+      |?? SS   |
+# The diagrams show the eight cells around you: MM marble, SS sandstone, ?? unknown.
+> push south wall
+The wall slides forward and you follow it
+ to this position:
+Room in a Puzzle
+      |SS      |
+West  |MM ..   |  East
+      |?? SS MM|
+# The diagrams show the eight cells around you: MM marble, SS sandstone, ?? unknown.
+> push south wall
+The wall slides forward and you follow it
+ to this position:
+Room in a Puzzle
+      |MM      |
+West  |   .. MM|  East
+      |   SS ??|
+# The diagrams show the eight cells around you: MM marble, SS sandstone, ?? unknown.
+> push south wall
+The wall slides forward and you follow it
+ to this position:
+Room in a Puzzle
+      |      MM|
+West  |   .. SS|  East
+      |SS SS ??|
+The center of the floor here is noticeably depressed.
+> push east wall
+The wall slides forward and you follow it
+ to this position:
+Room in a Puzzle
+      |   MM ??|
+West  |   .. SS|  East
+      |SS      |
+> south
+Room in a Puzzle
+      |      SS|
+West  |SS ..   |  East
+      |SS    MM|
+> south
+Room in a Puzzle
+      |SS      |
+West  |SS .. MM|  East
+      |?? MM ??|
+> push west wall
+The wall slides forward and you follow it
+ to this position:
+Room in a Puzzle
+      |?? SS   |
+West  |SS ..   |  East
+      |?? MM MM|
+> push north wall
+The wall slides forward and you follow it
+ to this position:
+Room in a Puzzle
+      |?? SS   |
+West  |SS ..   |  East
+      |SS      |
+> ne
+Room in a Puzzle
+      |?? MM ??|
+West  |SS .. SS|  East
+      |        |
+> push west wall
+The wall slides forward and you follow it
+ to this position:
+Room in a Puzzle
+      |      MM|
+West  |SS ..   |  East
+      |SS      |
+The center of the floor here is noticeably depressed.
+> push west wall
+The wall slides forward and you follow it
+ to this position:
+Room in a Puzzle
+      |        |
+West  |SS ..   |  East
+      |?? SS   |
+> se
+Room in a Puzzle
+      |        |
+West  |SS ..   |  East
+      |SS      |
+> push west wall
+The wall slides forward and you follow it
+ to this position:
+Room in a Puzzle
+      |SS      |
+West  |SS ..   |  East
+      |?? SS   |
+> push west wall
+The wall slides forward and you follow it
+ to this position:
+Room in a Puzzle
+      |?? SS   |
+West  |SS ..   |  East
+      |?? MM SS|
+> push north wall
+The wall slides forward and you follow it
+ to this position:
+Room in a Puzzle
+      |?? SS   |
+West  |SS ..   |  East
+      |SS      |
+There is a ladder here, firmly attached to the west wall.
+> push north wall
+The wall slides forward and you follow it
+ to this position:
+Room in a Puzzle
+      |?? SS MM|
+West  |SS ..   |  East
+      |SS      |
+> push north wall
+The wall slides forward and you follow it
+ to this position:
+Room in a Puzzle
+      |   SS ??|
+West  |   .. MM|  East
+      |SS      |
+> nw
+Room in a Puzzle
+      |?? MM ??|
+West  |MM .. SS|  East
+      |MM      |
+In the ceiling above you is a large circular opening.
+There is a ladder here, firmly attached to the east wall.
+> look
+Room in a Puzzle
+      |?? MM ??|
+West  |MM .. SS|  East
+      |MM      |
+In the ceiling above you is a large circular opening.
+There is a ladder here, firmly attached to the east wall.
+> climb ladder
+Small Square Room
+This is a small square room, in the middle of which is a recently 
+created hole through which you can barely discern the floor some ten
+feet below.  It doesn't seem likely you could climb back up.  There
+are exits to the west and south.
+There is a piece of paper on the ground here.

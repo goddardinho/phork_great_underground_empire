@@ -104,7 +104,7 @@ def test_again_oops_it_and_then() -> None:
     assert game.execute("again") == "It is already open."
     assert game.execute("take lampp") == "I don't know the word 'lampp'."
     assert game.execute("oops leaflet") == "Taken."
-    assert game.execute("examine it") != ""  # it: the leaflet
+    assert game.execute("examine it").startswith("\t\t\tWELCOME TO ZORK")  # it: the leaflet
     assert game.execute("drop it. take it") == "Dropped.\nTaken."
 
 

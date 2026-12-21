@@ -72,7 +72,7 @@ def print_cont(game: Game, object_id: str, indent: str, case: bool = True) -> No
             if (
                 game.bit(inner, "OVISON")
                 and not game.bit(inner, "TOUCHBIT")
-                and (first_desc := game.prop(inner, "ODESCO"))
+                and (first_desc := game.prop(inner, "ODESCO")) is not None  # "" counts, in MDL
             ):
                 also = True
                 assert isinstance(first_desc, str)
