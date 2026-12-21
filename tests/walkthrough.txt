@@ -1,8 +1,9 @@
-# A complete game, from West of House to the end game, with every one of the 616 points
-# and no deaths. One command per line; the Loud Room reads its `echo` from the next line.
-# `#= score N` lines check the score reached so far. Recorded with the default random
-# generator, so a change to what consumes random numbers (the thief, the fights, the round
-# room) means the fights and wanderings have to be played again.
+# A complete game, from West of House to the Treasury of Zork, with every one of the 616 points
+# and no deaths, then the end game for its 100. One command per line; the Loud Room reads its
+# `echo` from the next line. `#=` lines check the state reached so far (`score N`, `deaths N`,
+# `location ROOM`, `endgame-score N`, `finished`). Recorded with the default random generator,
+# so a change to what consumes random numbers (the thief, the fights, the round room) means the
+# fights and wanderings have to be played again.
 
 
 # The house, the cellar and the troll
@@ -996,3 +997,55 @@ wait
 #= score 616
 #= deaths 0
 #= location TSTRS
+
+# The end game: the mirror box, the Master's three questions, and the cells to the treasury.
+# The questions asked depend on the player's name; for the default name they are the ones below.
+down
+north
+put sword in beam
+south
+push button
+north
+north
+enter
+raise short pole
+push red panel
+push red panel
+push short pole
+push mahogany wall
+push mahogany wall
+push mahogany wall
+raise short pole
+push red panel
+push red panel
+push red panel
+push red panel
+push short pole
+push pine wall
+exit
+knock on door
+answer "bones"
+answer "rub"
+answer "flask"
+north
+tell master "follow me"
+north
+west
+north
+north
+turn dial to four
+push button
+turn dial to five
+tell master "stay"
+south
+open door
+south
+tell master "push button"
+open bronze door
+north
+
+#= finished
+#= score 616
+#= deaths 0
+#= endgame-score 100
+#= location NIRVA

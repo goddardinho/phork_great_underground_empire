@@ -1,11 +1,12 @@
-"""The whole game, played from West of House to the end game for all 616 points.
+"""The whole game, played from West of House to the Treasury of Zork: all 616 points, then the
+end game's 100.
 
-`walkthrough.txt` is one command per line. `#= score N` checks the score so far and the last
-lines check where it ends. Nothing is set or moved behind the engine's back: this is the game as
-a player meets it, run on the default random generator, so the troll, the thief, the round room
-and the other dice come out the same way every time. If a change to the engine alters what asks
-for a random number, the walkthrough has to be replayed and the fights and the wanderings
-adjusted.
+`walkthrough.txt` is one command per line. The `#=` lines check the state reached so far (score,
+deaths, location, the end game's score, and that the game is over). Nothing is set or moved
+behind the engine's back: this is the game as a player meets it, run on the default random
+generator, so the troll, the thief, the round room and the other dice come out the same way every
+time. If a change to the engine alters what asks for a random number, the walkthrough has to be
+replayed and the fights and the wanderings adjusted.
 """
 
 from __future__ import annotations
@@ -19,7 +20,7 @@ from tests.helpers import make_game
 WALKTHROUGH = Path(__file__).with_name("walkthrough.txt")
 
 
-def test_the_whole_game_scores_every_point_without_dying() -> None:
+def test_the_whole_game_from_the_house_to_the_treasury() -> None:
     items = [
         line.strip()
         for line in WALKTHROUGH.read_text().splitlines()
@@ -47,9 +48,13 @@ def test_the_whole_game_scores_every_point_without_dying() -> None:
         if what == "score":
             assert game.state.score == int(value), f"score after '{last}'"
         elif what == "deaths":
-            assert game.state.deaths == int(value)
+            assert game.state.deaths == int(value), f"deaths after '{last}'"
         elif what == "location":
-            assert game.state.location == value
+            assert game.state.location == value, f"location after '{last}'"
+        elif what == "endgame-score":
+            assert game.state.eg_score == int(value)
+        elif what == "finished":
+            assert game.finished, f"game not over after '{last}'"
         else:
             raise AssertionError(f"unknown check {item}")
-    assert game.state.score == 616 and not game.finished
+    assert not queue
