@@ -145,6 +145,8 @@ class Game:
     def prop(self, object_id: str, name: str) -> object:
         if name == "ODESC1" and object_id in self.state.odesc1:
             return self.state.odesc1[object_id]
+        if name == "OSIZE" and object_id in self.state.osize:
+            return self.state.osize[object_id]
         props = self.world.objects[object_id].props
         return props[name] if name in props else SLOT_DEFAULTS.get(name)
 

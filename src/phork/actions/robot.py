@@ -7,11 +7,12 @@ around whoever reaches for it.
 
 from __future__ import annotations
 
+from phork.actions.palantir import palantir
 from phork.engine.actors import actor_holder, as_player
 from phork.engine.death import jigs_up
 from phork.engine.game import Game
 from phork.engine.parser import Command
-from phork.engine.registry import MissingAction, object_action, room_action
+from phork.engine.registry import object_action, room_action
 from phork.model import room_holder
 
 # ROBOT-ACTIONS in dung.mud: the verbs the robot will perform
@@ -93,7 +94,7 @@ def sphere_function(game: Game, cmd: Command) -> bool:
         game.mung_room("CAGER", GAS)
         return jigs_up(game, _string(game, "POISON"), True)
     if cmd.verb == "LKIN":
-        raise MissingAction("object action PALANTIR (looking into the sphere)")
+        return palantir(game, cmd)
     return False
 
 
