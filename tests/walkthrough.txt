@@ -1,0 +1,998 @@
+# A complete game, from West of House to the end game, with every one of the 616 points
+# and no deaths. One command per line; the Loud Room reads its `echo` from the next line.
+# `#= score N` lines check the score reached so far. Recorded with the default random
+# generator, so a change to what consumes random numbers (the thief, the fights, the round
+# room) means the fights and wanderings have to be played again.
+
+
+# The house, the cellar and the troll
+open mailbox
+take leaflet
+north
+east
+open window
+west
+take sack
+take bottle
+west
+take lamp
+take sword
+east
+up
+turn on lamp
+take rope
+take brick
+down
+turn off lamp
+west
+move rug
+open trap door
+down
+turn on lamp
+east
+kill troll with sword
+kill troll with sword
+kill troll with sword
+kill troll with sword
+kill troll with sword
+kill troll with sword
+kill troll with sword
+kill troll with sword
+kill troll with sword
+
+# The painting, by way of the studio chimney (two things at most)
+drop sword
+drop rope
+drop brick
+drop sack
+drop bottle
+drop leaflet
+east
+south
+nw
+turn off lamp
+take painting
+south
+turn on lamp
+up
+turn off lamp
+west
+open case
+put painting in case
+#= score 46
+score
+#= score 46
+open trap door
+down
+turn on lamp
+east
+
+# The maze, the cyclops and his hole in the wall, and the first treasures
+take sack
+take bottle
+south
+south
+east
+up
+take coins
+take keys
+sw
+east
+south
+ne
+odysseus
+north
+east
+turn off lamp
+put coins in case
+#= score 71
+drop keys
+
+# The dam: the matchbook, the wrench, the sluice gates and the trunk of jewels
+open trap door
+down
+turn on lamp
+east
+take leaflet
+north
+north
+down
+up
+east
+turn off lamp
+north
+take matchbook
+north
+turn on lamp
+take wrench
+take screwdriver
+push yellow button
+south
+turn off lamp
+south
+turn bolt with wrench
+south
+turn on lamp
+nw
+north
+look
+drop wrench
+take trunk
+south
+south
+south
+west
+west
+up
+turn off lamp
+put trunk in case
+#= score 99
+score
+#= score 99
+
+# The mat, the dome, the torch and the first palantir
+east
+east
+north
+west
+take mat
+south
+east
+west
+west
+open trap door
+down
+turn on lamp
+east
+take rope
+north
+north
+west
+east
+tie rope to railing
+down
+take torch
+turn off lamp
+west
+open lid
+put mat under door
+put screwdriver in keyhole
+take screwdriver
+take mat
+take rusty key
+unlock door with rusty key
+open door
+north
+take sphere
+south
+east
+down
+east
+west
+up
+put sphere in case
+#= score 128
+score
+#= score 128
+
+# The reservoir, Atlantis and the mine: the pump, the trident, the jade, the bracelet,
+# the coal machine and the diamond
+drop mat
+drop rusty key
+wait
+open trap door
+down
+east
+north
+north
+down
+north
+north
+take pump
+north
+take trident
+up
+north
+west
+west
+look
+drop pump
+open sack
+take garlic
+north
+nw
+west
+take jade
+look
+east
+south
+ne
+north
+west
+drop torch
+down
+turn on lamp
+take bracelet
+up
+east
+ne
+north
+ne
+nw
+down
+down
+ne
+drop trident
+take coal
+south
+up
+up
+east
+east
+west
+look
+drop sack
+drop garlic
+take torch
+turn off lamp
+east
+south
+put coal in basket
+put screwdriver in basket
+turn on lamp
+put lamp in basket
+lower basket
+look
+north
+ne
+north
+ne
+nw
+down
+down
+south
+drop all
+look
+sw
+take coal
+take screwdriver
+take lamp
+east
+open machine
+put coal in machine
+close machine
+turn switch with screwdriver
+open machine
+take diamond
+nw
+put lamp in basket
+put screwdriver in basket
+put diamond in basket
+raise basket
+ne
+take torch
+take bottle
+take matchbook
+take leaflet
+take jade
+take bracelet
+north
+up
+up
+east
+east
+south
+take diamond
+take lamp
+turn off lamp
+take screwdriver
+west
+south
+take pump
+down
+open trap door
+up
+put diamond in case
+#= score 168
+put bracelet in case
+#= score 171
+put jade in case
+#= score 176
+score
+#= score 176
+
+# The boat, the buoy, the statue and the pot of gold at the end of the rainbow
+down
+east
+north
+north
+down
+north
+south
+up
+east
+down
+drop plastic
+inflate plastic with pump
+put stick in boat
+board boat
+take stick
+launch
+down
+down
+west
+disembark
+nw
+take shovel
+south
+put stick in boat
+board boat
+take stick
+launch
+down
+take buoy
+open buoy
+take emerald
+west
+disembark
+dig sand with shovel
+dig sand with shovel
+dig sand with shovel
+dig sand with shovel
+take statue
+drop shovel
+drop buoy
+drop pump
+south
+south
+wave stick
+east
+east
+take pot
+se
+up
+up
+south
+west
+north
+east
+west
+west
+put emerald in case
+#= score 211
+put statue in case
+#= score 224
+put pot in case
+#= score 234
+score
+#= score 234
+
+# The timber from the mine, and the red palantir by the rope down the coal chute
+drop stick
+drop screwdriver
+drop leaflet
+drop bottle
+drop matchbook
+down
+east
+north
+north
+west
+east
+east
+west
+down
+north
+north
+north
+up
+north
+west
+west
+north
+ne
+north
+ne
+north
+ne
+nw
+down
+down
+ne
+south
+south
+take timber
+north
+up
+up
+east
+east
+south
+west
+south
+drop timber
+down
+east
+south
+south
+east
+up
+sw
+east
+south
+ne
+west
+west
+ne
+look
+west
+up
+east
+ne
+take sword
+look
+sw
+down
+east
+north
+east
+south
+ne
+north
+east
+drop sword
+put stick in case
+#= score 234
+send for brochure
+take matchbook
+take bottle
+take leaflet
+down
+east
+north
+north
+down
+take rope
+south
+south
+east
+east
+north
+take rope
+down
+north
+north
+north
+up
+north
+west
+west
+tie rope to timber
+drop torch
+drop bottle
+drop leaflet
+drop matchbook
+turn on lamp
+down
+down
+down
+east
+south
+turn off lamp
+take sphere
+look
+north
+turn on lamp
+up
+up
+up
+untie rope
+take rope
+take torch
+turn off lamp
+take bottle
+take leaflet
+take matchbook
+take timber
+down
+up
+put sphere in case
+#= score 244
+score
+#= score 244
+put red sphere in case
+#= score 249
+score
+#= score 249
+
+# The Bank of Zork: the portrait and the bills, thrown out through the curtain
+drop rope
+drop leaflet
+down
+south
+south
+west
+look
+nw
+look
+west
+look
+read cube
+examine cube
+south
+look
+take portrait
+north
+enter curtain
+look
+enter south wall
+look
+enter curtain
+take bills
+enter north wall
+look
+drop bills
+drop portrait
+west
+east
+west
+take bills
+take portrait
+throw bills at curtain
+throw portrait at curtain
+west
+north
+take bills
+take portrait
+look
+drop bills
+south
+nw
+west
+take portrait
+throw portrait at curtain
+west
+north
+take portrait
+take bills
+south
+look
+south
+north
+west
+up
+put bills in case
+#= score 284
+put portrait in case
+#= score 289
+score
+#= score 289
+
+# The Loud Room, the riddle, the well, the tea room, the robot and the box
+down
+east
+north
+east
+east
+ne
+echo
+take bar
+west
+south
+east
+se
+answer "well"
+east
+take pearl
+east
+board bucket
+open bottle
+pour water in bucket
+disembark
+east
+take red cake
+take blue cake
+eat eat-me cake
+east
+east
+throw red cake at pool
+take spices
+west
+eat blue cake
+look
+nw
+turn on lamp
+give lamp to robot
+tell robot "east"
+east
+look
+tell robot "push triangular button"
+tell robot "south"
+south
+take sphere
+tell robot "raise cage"
+take sphere
+look
+tell robot "drop lamp"
+take lamp
+turn off lamp
+north
+west
+look
+se
+west
+se
+west
+board bucket
+drink water
+look
+take water
+disembark
+look
+west
+west
+down
+north
+look
+open box
+look in box
+take violin
+west
+west
+west
+up
+put sphere in case
+#= score 331
+put spices in case
+#= score 336
+put pearl in case
+#= score 341
+put bar in case
+#= score 351
+put violin in case
+#= score 351
+score
+#= score 351
+put white sphere in case
+#= score 357
+score
+#= score 357
+
+# The temple, the exorcism of Hades and the Land of the Living Dead
+drop lamp
+drop bottle
+down
+east
+north
+east
+take violin
+east
+take grail
+up
+take bell
+east
+take book
+take candles
+look
+west
+west
+east
+south
+down
+ring bell
+take candles
+light match
+light candles with match
+read book
+look
+east
+west
+up
+west
+rub mirror
+west
+west
+down
+up
+put grail in case
+#= score 404
+put violin in case
+#= score 414
+score
+#= score 414
+
+# The glacier, the ruby, the balloon, the narrow ledge and the blown safe
+drop book
+drop candles
+take lamp
+take leaflet
+down
+take brick
+east
+north
+north
+west
+nw
+up
+look
+throw torch at glacier
+turn on lamp
+north
+take wire
+take torch
+south
+west
+take ruby
+look
+north
+west
+take ruby
+west
+south
+look
+put wire in brick
+board balloon
+open receptacle
+put leaflet in receptacle
+light match
+burn leaflet with match
+look
+put fuse in brick
+look at brick
+wait
+look
+land
+disembark
+tie braided wire to hook
+look
+take coin
+south
+look
+open purple book
+take stamp
+north
+untie braided wire
+board balloon
+wait
+look
+wait
+wait
+look
+land
+disembark
+tie braided wire to hook
+look
+south
+turn off lamp
+put brick in hole
+light match
+burn fuse with match
+north
+south
+take crown
+take card
+north
+look
+turn on lamp
+untie braided wire
+board balloon
+close receptacle
+wait
+wait
+wait
+wait
+wait
+wait
+wait
+look
+north
+west
+south
+east
+east
+west
+south
+west
+west
+up
+turn off lamp
+put card in case
+#= score 458
+put crown in case
+#= score 468
+put stamp in case
+#= score 478
+put coin in case
+#= score 490
+put ruby in case
+#= score 498
+put torch in case
+#= score 504
+score
+#= score 504
+
+# The brochure, the egg and the thief
+east
+east
+north
+west
+look
+open mailbox
+look in mailbox
+take stamp
+north
+north
+up
+look
+take egg
+look
+down
+west
+west
+take stamp from brochure
+look
+take brochure
+take stamp
+look
+south
+east
+west
+west
+put stamp in case
+#= score 509
+drop brochure
+put woods stamp in case
+#= score 510
+score
+#= score 510
+take sword
+west
+turn on lamp
+south
+up
+give egg to thief
+down
+up
+kill thief with sword
+kill thief with sword
+kill thief with sword
+kill thief with sword
+kill thief with sword
+take sword
+kill thief with sword
+kill thief with sword
+kill thief with sword
+kill thief with sword
+drop sword
+take chalice
+take trident
+take egg
+take canary
+down
+north
+east
+turn off lamp
+put chalice in case
+#= score 561
+put trident in case
+#= score 572
+put egg in case
+#= score 577
+put canary in case
+#= score 579
+west
+turn on lamp
+south
+up
+take coffin
+down
+north
+east
+turn off lamp
+put coffin in case
+#= score 589
+
+# The canary sings for the bauble
+take canary
+east
+east
+north
+north
+wind canary
+take bauble
+west
+east
+west
+west
+put canary in case
+#= score 590
+put bauble in case
+#= score 591
+
+# The Chinese puzzle and the gold card
+west
+turn on lamp
+south
+up
+east
+turn off lamp
+down
+push south wall
+east
+se
+east
+push south wall
+take card
+read card
+north
+north
+north
+push east wall
+sw
+sw
+nw
+nw
+push east wall
+south
+se
+se
+push south wall
+east
+ne
+north
+north
+push west wall
+nw
+push south wall
+push south wall
+push south wall
+push east wall
+south
+south
+push west wall
+push north wall
+ne
+push west wall
+push west wall
+se
+push west wall
+push west wall
+push north wall
+push north wall
+push north wall
+nw
+climb ladder
+west
+turn on lamp
+down
+north
+east
+turn off lamp
+put gold card in case
+#= score 616
+score
+#= score 616
+
+# The way to the crypt and into the end game
+down
+turn on lamp
+east
+north
+east
+east
+east
+south
+down
+turn off lamp
+east
+east
+turn on lamp
+open tomb
+north
+close tomb
+turn off lamp
+wait
+
+#= score 616
+#= deaths 0
+#= location TSTRS

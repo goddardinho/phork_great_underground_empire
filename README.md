@@ -30,6 +30,7 @@ Anything that is not ported yet fails loudly (`[not ported yet: ...]`) rather th
 | `src/phork/ingest/` | Build-time MDL → JSON: `mdl.py` reader, `rooms.py`, `objects.py`, `clocks.py`, `vocabulary.py`, `world.py` (assembler) |
 | `src/phork/data/world.json` | Generated and committed; regenerate with `python -m phork.ingest.world` |
 | `tests/transcripts/` | Golden transcripts: the oracle for behaviour |
+| `tests/walkthrough.txt` | The whole game from West of House to the end game, all 616 points, replayed by `tests/test_full_game.py` |
 | `docs/` | Architecture, ADRs, lessons learned |
 
 ## Principles
