@@ -15,7 +15,7 @@ from phork.engine.describe import room_info
 from phork.engine.game import Game
 from phork.engine.parser import Command
 from phork.engine.registry import verb
-from phork.engine.services import SCRIPT_FILE
+from phork.engine.services import SCRIPT_FILE, printable
 from phork.model import State
 
 SAVE_VERSION = 1  # SAVE-VERSION: a save file of another version is refused
@@ -120,12 +120,23 @@ def restore(game: Game, cmd: Command) -> bool:
     return True
 
 
+def _clean(value: object) -> object:
+    """The strings of a save file, with the control characters taken out (see `printable`)."""
+    if isinstance(value, str):
+        return printable(value)
+    if isinstance(value, list):
+        return [_clean(item) for item in value]
+    if isinstance(value, dict):
+        return {_clean(key): _clean(item) for key, item in value.items()}
+    return value
+
+
 def _load(game: Game, text: str) -> State | None:
     try:
         data = json.loads(text)
         if data["version"] != SAVE_VERSION:
             game.tell("ERROR--Save file is incompatible with this version of Dungeon.")
             return None
-        return State.from_dict(data["state"])
-    except (ValueError, KeyError, TypeError):
+        return State.from_dict(_clean(data["state"]))  # type: ignore[arg-type]
+    except (ValueError, KeyError, TypeError, AttributeError, IndexError, RecursionError):
         return None

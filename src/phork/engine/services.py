@@ -15,6 +15,12 @@ from typing import Protocol
 SCRIPT_FILE = "ZORK.SCRIPT"
 
 
+def printable(text: str) -> str:
+    """Text that came from a file, safe to print: the control characters other than the new line
+    and the tab are dropped, so a file cannot send escape sequences to the player's terminal."""
+    return "".join(c for c in text if c in "\n\t" or not (c < " " or "\x7f" <= c <= "\x9f"))
+
+
 class EndOfInput(Exception):
     """The player's input has run out (the end of a file, a closed terminal)."""
 
@@ -56,7 +62,10 @@ class DirectoryStore:
         self.directory = directory
 
     def _path(self, name: str) -> Path | None:
-        path = (self.directory / name).resolve()
+        try:
+            path = (self.directory / name).resolve()
+        except (OSError, ValueError):  # a name with a NUL in it, a loop of links
+            return None
         return path if path.parent == self.directory.resolve() else None
 
     def write(self, name: str, text: str) -> bool:
@@ -81,5 +90,5 @@ class DirectoryStore:
         path = self._path(name)
         try:
             return path.read_text(encoding="utf-8") if path is not None else None
-        except OSError:
+        except (OSError, ValueError):  # unreadable, or not UTF-8
             return None

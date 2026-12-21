@@ -1,0 +1,32 @@
+Phork
+=====
+
+Phork's own code, tests and documentation are licensed under the MIT License (see LICENSE).
+
+The original game
+-----------------
+
+Phork is an engine for the mainframe Zork (also called Dungeon), written at the MIT Laboratory
+for Computer Science in the late 1970s by Tim Anderson, Marc Blank, Bruce Daniels and
+Dave Lebling. The source carries the notice
+
+    (c) Copyright 1978,1979 Massachusetts Institute of Technology. All rights reserved.
+
+and is kept in this repository as the submodule `zork_mtl_source/`, from the
+`historicalsource/zork` repository, which states no licence.
+
+What the MIT License does not cover
+-----------------------------------
+
+The MIT License in LICENSE applies only to what Phork's contributors wrote. It does not grant any
+rights in the game itself. That includes the text, names, puzzles and data of the original game,
+wherever they appear in this repository:
+
+- `zork_mtl_source/`, the original source;
+- `src/phork/data/world.json`, which is generated from that source;
+- the expected output in `tests/transcripts/`, and the message literals in `src/phork/`, which
+  are taken from the source and checked against it.
+
+These are included for the preservation and study of the game. They remain the property of their
+rights holders, and no licence over them is granted or implied by this repository. If you are a
+rights holder and want something changed or removed, please open an issue.

@@ -41,6 +41,8 @@ Anything that is not ported yet fails loudly (`[not ported yet: ...]`) rather th
 4. Message text in ported code must occur in the source (`tests/test_provenance.py`).
 5. Mutable state lives only in `State`, so save/load is trivial.
 
-## Licence
+## Licence and credits
 
-MIT for the code in this repo (see `LICENSE`). The original Zork source in `zork_mtl_source/` is reference material and is **not** under an open licence.
+MIT for the code, tests and documentation written for this repo (see `LICENSE`). That licence does **not** cover the game itself.
+
+Zork was written at the MIT Laboratory for Computer Science by Tim Anderson, Marc Blank, Bruce Daniels and Dave Lebling, and its source is marked "(c) Copyright 1978,1979 Massachusetts Institute of Technology. All rights reserved." The original source in `zork_mtl_source/` (the `historicalsource/zork` repository, which states no licence), and everything in this repo that is taken from it (`src/phork/data/world.json`, the text in `tests/transcripts/`, the message literals in the ported code), remains the property of its rights holders and is included for preservation and study. See [NOTICE](NOTICE). If you are a rights holder and want something changed or removed, please open an issue.

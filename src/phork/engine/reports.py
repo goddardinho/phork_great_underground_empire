@@ -13,7 +13,7 @@ from phork.engine.commands import played_for
 from phork.engine.game import Game
 from phork.engine.parser import Command
 from phork.engine.registry import verb
-from phork.engine.services import EndOfInput
+from phork.engine.services import EndOfInput, printable
 
 BUG_FILE = "ZORK.BUG"
 BUFFER = 3000  # <ISTRING 3000>
@@ -51,7 +51,7 @@ def file_to_tty(game: Game, name: str) -> None:
     for end in ("\x03", "\x00"):
         text = text.split(end, 1)[0]
     game.tell("")
-    game.tell(text)
+    game.tell(printable(text))
 
 
 @verb("INFO")

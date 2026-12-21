@@ -11,6 +11,8 @@ Phork 2.0.0 is a rewrite, not an upgrade of 1.x. The engine is data-driven: room
 - `tests/walkthrough.txt`, replayed by `tests/test_full_game.py`: a complete game with all 616 points and no deaths, then the end game, played through the front door with nothing set behind the engine's back.
 - Golden transcripts, provenance checks (message text in ported code must occur in the source) and a check that the committed `world.json` equals a fresh ingest.
 
+- Files the game reads from its directory (help files, saves) are printed without control characters, a damaged save or an unreadable file fails with "Restore failed." or "File not found." instead of crashing, and the CI workflow has read-only permissions.
+
 ### Known gaps
 
 - `help`, `info` and `doc` print the host files `MADADV HELP`, `MADADV INFO` and `MADADV DOC`, as the source does, and say "File not found." when they are missing. Those files were never part of the source, so put your own copies in the game's working directory. Shipped help text is tracked in #53.
