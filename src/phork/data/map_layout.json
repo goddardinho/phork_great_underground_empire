@@ -1,0 +1,73 @@
+{
+  "panels": [
+    {
+      "id": "white-house",
+      "title": "The White House and the Forest",
+      "subtitle": "Above ground",
+      "decor": [
+        {"x0": 0.3, "y0": 1.5, "x1": 2.95, "y1": 2.5, "label": "House"}
+      ],
+      "rooms": {
+        "TREE": [1.3, -1.9],
+        "FORE3": [1.3, -0.8],
+        "NHOUS": [1.3, 0.6],
+        "ATTIC": [2.4, 1.0],
+        "FORE1": [-2.2, 2],
+        "WHOUS": [-0.6, 2],
+        "LROOM": [1.0, 2],
+        "KITCH": [2.4, 2],
+        "EHOUS": [3.8, 2],
+        "CLEAR": [5.4, 2],
+        "SHOUS": [1.3, 3.4],
+        "FORE2": [1.3, 4.6],
+        "FORE4": [1.3, 5.9],
+        "FORE5": [3.4, 5.9]
+      },
+      "labels": {
+        "EHOUS>KITCH": "window"
+      },
+      "stub_labels": {
+        "LROOM>CELLA": "the Cellar, by the trap door",
+        "LROOM>BLROO": "the Strange Passage",
+        "CLEAR>MGRAT": "the Grating Room, by the grating"
+      },
+      "stub_dirs": {
+        "LROOM>CELLA": [0.4, 1, 36],
+        "LROOM>BLROO": [-0.4, 1, 70]
+      },
+      "wraps": {
+        "FORE3>FORE2": "to the Forest south of the house"
+      },
+      "via": {
+        "FORE1>FORE3": [[-2.2, -0.8]],
+        "CLEAR>FORE3": [[5.4, -0.8]],
+        "FORE5>FORE2": [[3.4, 4.6]]
+      }
+    },
+    {
+      "id": "cellar",
+      "title": "The Cellar and the Troll Room",
+      "subtitle": "Beneath the house",
+      "decor": [],
+      "rooms": {
+        "CELLA": [0, 1],
+        "MTROL": [2, 1],
+        "CHAS2": [0, 2.6],
+        "CRAW4": [2, 2.6],
+        "GALLE": [0, 4.2],
+        "STUDI": [2, 4.2]
+      },
+      "labels": {},
+      "stub_labels": {
+        "CELLA>LROOM": "the Living Room, by the trap door",
+        "STUDI>KITCH": "the Kitchen, up the chimney",
+        "MTROL>PASS1": "the East-West Passage",
+        "MTROL>MAZE1": "the Maze",
+        "GALLE>BKENT": "the Bank of Zork"
+      },
+      "stub_dirs": {
+        "MTROL>MAZE1": [1, 0.35]
+      }
+    }
+  ]
+}

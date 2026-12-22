@@ -69,6 +69,12 @@ Facts about the extraction: 196 rooms, 253 objects (214 local, 39 global; `WINDO
 - **Registration**: routines register under their source name (`registry.py`); registering a name twice raises, because the later one would silently replace the earlier by import order.
 - **MissingAction**: anything whose routine is not ported (an object action, an exit action, a verb, a clock action) raises it instead of approximating. It carries what the command had printed before it stopped (`output`), which the command line shows first.
 
+## Maps
+
+`python -m phork.mapgen` (`src/phork/mapgen/render.py`) draws the maps, one SVG per region panel, into `docs/maps/`. The rooms, their names, light and exits come from `world.json`; `src/phork/data/map_layout.json` says which panel each room is on and its cell (`x`, `y`), and may add the outline of a place (`decor`), a word on a line (`labels`), the name and direction of an arrow that leaves the panel (`stub_labels`, `stub_dirs`) and points a line passes through (`via`) and ways that wrap round (`wraps`). The layout is placed by hand because the game's geography is not a flat grid.
+
+The style follows the boxed maps: rooms are small rectangles, passages run straight and turn at right angles, with the corners cut at 45 degrees; dotted lines are ways that need something, an arrow is a way you cannot go back, a small loop is a passage that comes back to the room it left, or (`wraps`) wraps round to another room of the panel, with a caption saying where, and `U` and `D` mark up and down. Where the way there and the way back do not lead back the way you came (north, then north again) the line has an arrow at each end and the directions at its ends. Every line is an exit of the game. `tests/test_mapgen.py` checks that every exit between two rooms of a panel is drawn, that every hint in the layout is for a line that is drawn, that the SVG is well formed, and that the committed files equal what the data makes. The drawing is original; see #58.
+
 ## Tests
 
 - `tests/transcripts/*.txt`: `> command` followed by the exact expected output; the text before the first command is what the game prints on start. The older transcripts' expected text was derived from the MDL source by reading the routines; the tea room, palantir, Chinese puzzle and end game transcripts were recorded from the engine and then checked against the routines, and say so in their headers.
@@ -87,6 +93,7 @@ Facts about the extraction: 196 rooms, 253 objects (214 local, 39 global; `WINDO
 - `tests/test_tea_room.py` and `tests/transcripts/tea_room.txt`: the cakes of the tea room.
 - `tests/test_puzzle.py`, `tests/transcripts/chinese_puzzle.txt` and `chinese_puzzle_door.txt`: the Chinese puzzle (a full solution, the ladders, the slit and door, objects kept in their cells, the lamp when you die).
 - `tests/test_palantir.py` and `tests/transcripts/palantir.txt`: the oak door, keyhole, lid, mat and key, the window and the crystal spheres.
+- `tests/test_mapgen.py`: the map layout (every room on one panel, one room to a cell), the lines drawn against the exits, and the committed SVG files.
 - `tests/test_reports.py`: the help files, the version, `name`, and bug and feature reports.
 - `tests/test_boats.py`, `tests/test_balloon.py` and `tests/test_caves.py`: the barrel, boats and bucket, the balloon's flight, the carousel, the magnet room and the slide.
 - `tests/test_forest.py`, `tests/test_villains.py`, `tests/test_thief.py` and `tests/test_cyclops.py`: the outdoors, the egg and canary, the troll, the sword, the thief and the cyclops.

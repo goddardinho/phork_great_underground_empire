@@ -33,6 +33,10 @@ Anything that is not ported yet fails loudly (`[not ported yet: ...]`) rather th
 | `tests/walkthrough.txt` | The whole game from West of House to the Treasury of Zork (616 points, then the end game), replayed by `tests/test_full_game.py` |
 | `docs/` | Architecture, ADRs, lessons learned |
 
+## Maps
+
+Maps of the dungeon are drawn from the game's own data: [the White House and the Forest](docs/maps/white-house.svg) and [the Cellar and the Troll Room](docs/maps/cellar.svg), with more to come (see [#58](https://github.com/goddardinho/phork_great_underground_empire/issues/58)). Regenerate them with `python -m phork.mapgen`.
+
 ## Principles
 
 1. Content comes from the source data, never hand-coded in the engine.
