@@ -52,21 +52,23 @@
       "rooms": {
         "CELLA": [0, 1],
         "MTROL": [2, 1],
-        "CHAS2": [0, 2.6],
+        "CHAS2": [1, 2.6],
         "CRAW4": [2, 2.6],
-        "GALLE": [0, 4.2],
-        "STUDI": [2, 4.2]
+        "GALLE": [1, 4.2],
+        "STUDI": [2, 5.2]
       },
-      "labels": {},
+      "labels": {
+        "MTROL>CRAW4": "once the troll is gone"
+      },
       "stub_labels": {
         "CELLA>LROOM": "the Living Room, by the trap door",
-        "STUDI>KITCH": "the Kitchen, up the chimney",
+        "STUDI>KITCH": "the Kitchen, up the chimney, with a light load",
         "MTROL>PASS1": "the East-West Passage",
         "MTROL>MAZE1": "the Maze",
         "GALLE>BKENT": "the Bank of Zork"
       },
       "stub_dirs": {
-        "MTROL>MAZE1": [1, 0.35]
+        "MTROL>MAZE1": [-1, 0.9, 30]
       }
     }
   ]

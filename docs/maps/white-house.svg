@@ -6,42 +6,29 @@
 <rect x="12" y="12" width="1520.6" height="1234.8" fill="none" stroke="#2b2118" stroke-width="3"/>
 <text x="772.3" y="74.0" font-family="Georgia, 'Times New Roman', serif" font-size="40.0" font-style="normal" font-weight="bold" text-anchor="middle" fill="#2b2118">THE WHITE HOUSE AND THE FOREST</text>
 <text x="772.3" y="106.0" font-family="Georgia, 'Times New Roman', serif" font-size="17.0" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">Above ground</text>
-<circle cx="100.0" cy="92.0" r="19.0" fill="none" stroke="#2b2118"/>
-<polygon points="100.0,54.0 106.0,83.0 94.0,83.0" fill="#2b2118"/>
-<polygon points="138.0,92.0 109.0,98.0 109.0,86.0" fill="#2b2118"/>
-<polygon points="100.0,130.0 94.0,101.0 106.0,101.0" fill="#2b2118"/>
-<polygon points="62.0,92.0 91.0,86.0 91.0,98.0" fill="#2b2118"/>
-<text x="100.0" y="48.0" font-family="Georgia, 'Times New Roman', serif" font-size="14.0" font-style="normal" font-weight="bold" text-anchor="middle" fill="#2b2118">N</text>
+<circle cx="1333.5" cy="1078.8" r="19.0" fill="none" stroke="#2b2118"/>
+<polygon points="1333.5,1040.8 1339.5,1069.8 1327.5,1069.8" fill="#2b2118"/>
+<polygon points="1371.5,1078.8 1342.5,1084.8 1342.5,1072.8" fill="#2b2118"/>
+<polygon points="1333.5,1116.8 1327.5,1087.8 1339.5,1087.8" fill="#2b2118"/>
+<polygon points="1295.5,1078.8 1324.5,1072.8 1324.5,1084.8" fill="#2b2118"/>
+<text x="1333.5" y="1034.8" font-family="Georgia, 'Times New Roman', serif" font-size="14.0" font-style="normal" font-weight="bold" text-anchor="middle" fill="#2b2118">N</text>
 <g transform="translate(460.0,324.0)">
 <rect x="45.0" y="135.0" width="397.5" height="90.0" fill="none" stroke="#2b2118" stroke-width="1.1" stroke-dasharray="5 4"/>
 <text x="53.0" y="150.0" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" font-style="italic" font-weight="normal" text-anchor="start" fill="#2b2118">House</text>
 <path d="M195.0,-93.0 L195.0,-150.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
 <text x="186.0" y="-102.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">U</text>
 <text x="186.0" y="-133.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">D</text>
-<path d="M810.0,159.0 L810.0,-58.0 L796.0,-72.0 L253.0,-72.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="801.0" y="150.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">W</text>
-<text x="266.0" y="-59.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">E</text>
-<text x="266.0" y="-48.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">S</text>
-<path d="M195.0,-51.0 L195.0,33.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="186.0" y="-34.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">W</text>
-<text x="186.0" y="24.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">N</text>
-<path d="M137.0,54.0 L-76.0,54.0 L-90.0,68.0 L-90.0,159.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="124.0" y="67.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">W</text>
-<text x="-99.0" y="150.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">N</text>
-<path d="M570.0,159.0 L570.0,68.0 L556.0,54.0 L253.0,54.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="561.0" y="150.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">N</text>
-<text x="266.0" y="67.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">E</text>
+<path d="M752.0,180.0 L740.0,180.0 L740.0,180.0 L796.0,180.0 L810.0,166.0 L810.0,-58.0 L796.0,-72.0 L253.0,-72.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+<text x="266.0" y="-59.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">S</text>
+<path d="M137.0,-72.0 L125.0,-72.0 L125.0,-72.0 L181.0,-72.0 L195.0,-58.0 L195.0,33.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+<path d="M137.0,54.0 L-76.0,54.0 L-90.0,68.0 L-90.0,159.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+<path d="M570.0,159.0 L570.0,68.0 L556.0,54.0 L253.0,54.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
 <path d="M360.0,111.0 L360.0,159.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
 <text x="351.0" y="128.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">D</text>
 <text x="351.0" y="150.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">U</text>
-<path d="M-330.0,159.0 L-330.0,-58.0 L-316.0,-72.0 L137.0,-72.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" marker-end="url(#arrow)"/>
-<text x="-339.0" y="150.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">E</text>
-<path d="M-330.0,201.0 L-330.0,400.0 L-316.0,414.0 L137.0,414.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="-339.0" y="218.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">S</text>
-<text x="124.0" y="427.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">W</text>
-<path d="M137.0,306.0 L-76.0,306.0 L-90.0,292.0 L-90.0,201.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="124.0" y="319.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">W</text>
-<text x="-99.0" y="218.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">S</text>
+<path d="M-272.0,180.0 L-260.0,180.0 L-260.0,180.0 L-316.0,180.0 L-330.0,166.0 L-330.0,-58.0 L-316.0,-72.0 L137.0,-72.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M-330.0,201.0 L-330.0,400.0 L-316.0,414.0 L137.0,414.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+<path d="M137.0,306.0 L-76.0,306.0 L-90.0,292.0 L-90.0,201.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
 <path d="M-272.0,180.0 L-148.0,180.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" marker-start="url(#arrow)"/>
 <path d="M302.0,180.0 L208.0,180.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
 <path d="M512.0,180.0 L418.0,180.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.5 6" stroke-width="3.4"/>
@@ -49,26 +36,16 @@
 <text x="431.0" y="193.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">out</text>
 <rect x="442.4" y="171.0" width="45.2" height="16" fill="#ddd6c4"/>
 <text x="465.0" y="183.5" font-family="Georgia, 'Times New Roman', serif" font-size="11.0" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">window</text>
-<path d="M570.0,201.0 L570.0,292.0 L556.0,306.0 L253.0,306.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="561.0" y="218.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">S</text>
-<text x="266.0" y="319.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">E</text>
+<path d="M570.0,201.0 L570.0,292.0 L556.0,306.0 L253.0,306.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
 <path d="M752.0,180.0 L628.0,180.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
 <text x="739.0" y="193.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">SW</text>
-<text x="641.0" y="193.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">E</text>
 <path d="M789.0,201.0 L519.6,470.4 L510.0,493.6 L510.0,510.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" marker-end="url(#arrow)"/>
 <text x="773.4" y="207.8" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">SE</text>
-<path d="M810.0,201.0 L810.0,400.0 L796.0,414.0 L253.0,414.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="801.0" y="218.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">S</text>
-<text x="266.0" y="427.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">E</text>
+<path d="M810.0,201.0 L810.0,400.0 L796.0,414.0 L253.0,414.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
 <path d="M195.0,393.0 L195.0,327.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
-<path d="M195.0,435.0 L195.0,510.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="186.0" y="452.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">S</text>
-<text x="186.0" y="501.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">W</text>
-<path d="M253.0,531.0 L452.0,531.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
-<text x="266.0" y="544.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">N</text>
-<text x="439.0" y="544.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">S</text>
-<path d="M253.0,414.0 L496.0,414.0 L510.0,428.0 L510.0,510.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" marker-start="url(#arrow)"/>
-<text x="501.0" y="501.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">W</text>
+<path d="M195.0,435.0 L195.0,517.0 L181.0,531.0 L125.0,531.0 L125.0,531.0 L137.0,531.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+<path d="M195.0,510.0 L195.0,498.0 L195.0,498.0 L195.0,560.0 L209.0,574.0 L500.0,574.0 L510.0,564.0 L510.0,552.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+<path d="M253.0,414.0 L496.0,414.0 L510.0,428.0 L510.0,517.0 L496.0,531.0 L440.0,531.0 L440.0,531.0 L452.0,531.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" marker-start="url(#arrow)"/>
 <path d="M161.0,-93.0 L161.0,-99.0 A7.0,7.0 0 1 1 161.0,-113.0 A7.0,7.0 0 1 1 161.0,-99.0" fill="none" stroke="#2b2118" stroke-width="1.8" stroke-linecap="round"/>
 <text x="146.0" y="-102.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="end" fill="#2b2118">to the Forest south of the house</text>
 <path d="M-364.0,159.0 L-364.0,153.0 A7.0,7.0 0 1 1 -364.0,139.0 A7.0,7.0 0 1 1 -364.0,153.0" fill="none" stroke="#2b2118" stroke-width="1.8" stroke-linecap="round"/>

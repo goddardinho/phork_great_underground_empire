@@ -30,6 +30,7 @@ CELL_H = 90.0
 BOX_W = 116.0
 BOX_H = 42.0
 STUB_LEN = 28.0
+PIN_GAP = 22.0
 CHAMFER = 14.0
 LOOP_R = 7.0
 PAD = 60.0
@@ -297,22 +298,40 @@ def _unit(p: Point, q: Point) -> Point:
     return (q[0] - p[0]) / length, (q[1] - p[1]) / length
 
 
-def _end_labels(exits: list[tuple[str, Exit]], leaving: Point, always: bool) -> list[str]:
+def _leaves_by_exit(exits: list[tuple[str, Exit]], leaving: Point) -> bool:
+    """Does the line leave the room the way some exit points? (Ends with no exit always do.)"""
+    vectors = [COMPASS[d] for d, _ in exits if d in COMPASS]
+    return not exits or any(v[0] * leaving[0] + v[1] * leaving[1] > 0.8 for v in vectors)
+
+
+def _end_labels(exits: list[tuple[str, Exit]], leaving: Point) -> list[str]:
     """What to write where a line leaves a room: up and down, and any direction that the line
     does not itself show."""
     shown: list[str] = []
     for direction, _ in exits:
         vector = COMPASS.get(direction)
-        if (
-            not always
-            and vector is not None
-            and vector[0] * leaving[0] + vector[1] * leaving[1] > 0.8
-        ):
+        if vector is not None and vector[0] * leaving[0] + vector[1] * leaving[1] > 0.8:
             continue
         label = SHORT.get(direction, direction.lower())
         if label not in shown:
             shown.append(label)
     return shown
+
+
+def _pin(
+    center: Point, exits: list[tuple[str, Exit]], leaving: Point
+) -> tuple[Point, Point, Point] | None:
+    """When no exit at this end leaves by the side the straight line would, the line leaves by
+    the exit's own side instead: the point on that side, the point just outside it, and the
+    way out. None if the straight line already agrees with the exits."""
+    vectors = [COMPASS[d] for d, _ in exits if d in COMPASS]
+    if any(v[0] * leaving[0] + v[1] * leaving[1] > 0.8 for v in vectors):
+        return None
+    for vx, vy in vectors:
+        if vx == 0 or vy == 0:
+            edge = (center[0] + vx * BOX_W / 2, center[1] + vy * BOX_H / 2)
+            return edge, (edge[0] + vx * PIN_GAP, edge[1] + vy * PIN_GAP), (vx, vy)
+    return None
 
 
 def _draw_link(
@@ -324,14 +343,32 @@ def _draw_link(
         route = list(reversed(_route([b, *reversed(via), a], first)))
     else:
         route = _route([a, *via, b], first)
-    route[0] = _leave(a, route[1])
-    route[-1] = _leave(b, route[-2])
+    pin_a = _pin(a, link.forward, _unit(route[0], route[1]))
+    pin_b = _pin(b, link.backward, _unit(route[-1], route[-2]))
+    if pin_a or pin_b:
+        if pin_a:
+            first = "v" if pin_a[2][0] == 0 else "h"
+        inner = _route([pin_a[1] if pin_a else a, *via, pin_b[1] if pin_b else b], first)
+        route = ([pin_a[0]] if pin_a else []) + inner + ([pin_b[0]] if pin_b else [])
+    if not pin_a:
+        route[0] = _leave(a, route[1])
+    if not pin_b:
+        route[-1] = _leave(b, route[-2])
     both = bool(link.forward and link.backward)
     differ = both and not _agree(link)
     dotted = _special(link.forward) or _special(link.backward)
     style = ' stroke-dasharray="1.5 6" stroke-width="3.4"' if dotted else ' stroke-width="1.8"'
-    arrow_end = bool(link.forward) and (not link.backward or differ)
-    arrow_start = bool(link.backward) and (not link.forward or differ)
+    # when the line leaves each room by the side of its exit, the picture already says the ways
+    # there and back differ, so they need no arrows
+    honest = all(
+        _leaves_by_exit(exits, _unit(here, nxt))
+        for exits, here, nxt in (
+            (link.forward, route[0], route[1]),
+            (link.backward, route[-1], route[-2]),
+        )
+    )
+    arrow_end = bool(link.forward) and (not link.backward or (differ and not honest))
+    arrow_start = bool(link.backward) and (not link.forward or (differ and not honest))
     markers = (' marker-start="url(#arrow)"' if arrow_start else "") + (
         ' marker-end="url(#arrow)"' if arrow_end else ""
     )
@@ -346,7 +383,7 @@ def _draw_link(
         (link.backward, route[-1], route[-2]),
     ):
         ux, uy = _unit(here, nxt)
-        for index, text in enumerate(_end_labels(exits, (ux, uy), differ)):
+        for index, text in enumerate(_end_labels(exits, (ux, uy))):
             x = here[0] + ux * 13 - uy * 9 * (1 if ux + uy >= 0 else -1)
             y = here[1] + uy * 13 + ux * 9 * (1 if ux + uy >= 0 else -1)
             canvas.add(_text(x, y + 4 + 11 * index, text, 10.5, style="italic"))
@@ -631,7 +668,9 @@ def _page(canvas: Canvas, panel: Panel) -> str:
     height = title_h + content_h + PAD + legend_h + PAD
     dx = (width - content_w) / 2 - canvas.x0
     dy = title_h - canvas.y0
-    legend = _legend((width - LEGEND_W) / 2, title_h + content_h + PAD * 0.7)
+    legend_x, legend_y = (width - LEGEND_W) / 2, title_h + content_h + PAD * 0.7
+    legend = _legend(legend_x, legend_y)
+    rose_x = (legend_x + LEGEND_W + width) / 2  # in the margin to the right of the legend
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {_n(width)} {_n(height)}" '
         f'width="{_n(width)}" height="{_n(height)}" role="img" '
@@ -644,7 +683,7 @@ def _page(canvas: Canvas, panel: Panel) -> str:
         f'stroke="{INK}" stroke-width="3"/>',
         _text(width / 2, 74, panel.title.upper(), 40, weight="bold"),
         _text(width / 2, 106, panel.subtitle, 17, style="italic"),
-        _compass_rose(100, 92),
+        _compass_rose(rose_x, legend_y + legend_h / 2 + 6),
         f'<g transform="translate({_n(dx)},{_n(dy)})">',
         *canvas.parts,
         "</g>",
