@@ -35,7 +35,7 @@ Anything that is not ported yet fails loudly (`[not ported yet: ...]`) rather th
 
 ## Maps
 
-Maps of the dungeon are drawn from the game's own data: [the White House and the Forest](docs/maps/white-house.svg), [the Cellar and the Troll Room](docs/maps/cellar.svg), [the Round Room and the Chasm](docs/maps/round-room.svg) and [the Mirror Rooms and the Cold Passage](docs/maps/mirror-rooms.svg), with more to come (see [#58](https://github.com/goddardinho/phork_great_underground_empire/issues/58)). Regenerate them with `python -m phork.mapgen`.
+Maps of the dungeon are drawn from the game's own data: [the White House and the Forest](docs/maps/white-house.svg), [the Cellar and the Troll Room](docs/maps/cellar.svg), [the Round Room and the Chasm](docs/maps/round-room.svg), [the Mirror Rooms and the Cold Passage](docs/maps/mirror-rooms.svg), [the Reservoir](docs/maps/reservoir.svg), [the Dam and the Loud Room](docs/maps/dam.svg), [the Frigid River and the Rainbow](docs/maps/river.svg) and [the Maze](docs/maps/maze.svg), with more to come (see [#58](https://github.com/goddardinho/phork_great_underground_empire/issues/58)). Regenerate them with `python -m phork.mapgen`.
 
 ## Principles
 

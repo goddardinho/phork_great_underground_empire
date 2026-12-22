@@ -50,6 +50,11 @@ def test_every_hint_in_the_layout_is_for_a_line_that_is_drawn() -> None:
                 assert _pair(a, b) in drawn, f"{panel.id}: {key} is not a line on the map"
 
 
+def test_a_name_in_the_layout_is_for_a_room_on_that_panel() -> None:
+    for panel in LAYOUT.panels:
+        assert set(panel.names) <= set(panel.rooms), panel.id
+
+
 def test_an_arrow_off_the_map_points_the_way_its_exit_does() -> None:
     for panel in LAYOUT.panels:
         for key, (ux, uy, _) in panel.stub_dirs.items():
@@ -66,7 +71,7 @@ def test_the_svg_is_well_formed_and_names_its_rooms() -> None:
         ET.fromstring(svg)
         panel = next(p for p in LAYOUT.panels if f"{p.id}.svg" == name)
         for room in panel.rooms:
-            assert WORLD.rooms[room].name.split()[0] in svg
+            assert panel.names.get(room, WORLD.rooms[room].name).split()[0] in svg
 
 
 def test_the_committed_maps_are_the_ones_the_data_makes() -> None:

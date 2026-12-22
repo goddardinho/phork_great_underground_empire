@@ -138,6 +138,172 @@
       },
       "stub_dirs": {},
       "via": {}
+    },
+    {
+      "id": "reservoir",
+      "title": "The Reservoir",
+      "subtitle": "You can walk across only once the dam has drained it",
+      "decor": [],
+      "rooms": {
+        "ATLAN": [1.5, 0],
+        "RESEN": [1.5, 1.4],
+        "RESER": [1.5, 2.8],
+        "RESES": [1.5, 4.2],
+        "INSTR": [3, 2.8],
+        "STREA": [0, 4.2]
+      },
+      "labels": {},
+      "stub_labels": {
+        "ATLAN>CAVE1": "the Cave, up the stairs",
+        "RESES>RAVI1": "Deep Ravine",
+        "RESES>CANY1": "Deep Canyon",
+        "STREA>ICY": "the Glacier Room"
+      },
+      "stub_dirs": {
+        "RESES>CANY1": [1, -0.35, 30]
+      },
+      "via": {
+        "INSTR>STREA": [[3, 5.5], [0, 5.5]]
+      }
+    },
+    {
+      "id": "dam",
+      "title": "The Dam and the Loud Room",
+      "subtitle": "The Dam, the Loud Room and the Ancient Chasm",
+      "decor": [],
+      "rooms": {
+        "MAINT": [0, 0],
+        "LOBBY": [0, 1.3],
+        "DAM": [0, 2.6],
+        "DOCK": [-1.5, 3.9],
+        "CAVE3": [1.5, 2.6],
+        "ECHO": [1.5, 3.9],
+        "DEAD6": [3, 2.6],
+        "CHAS3": [4.5, 2.6],
+        "DEAD5": [4.5, 1.3],
+        "TCAVE": [6, 2.6],
+        "RCAVE": [6, 3.9]
+      },
+      "labels": {},
+      "stub_labels": {
+        "DAM>CANY1": "Deep Canyon",
+        "DOCK>RIVR1": "the Frigid River",
+        "ECHO>PASS5": "the North-South Passage",
+        "RCAVE>RIVR3": "the Frigid River"
+      },
+      "stub_dirs": {},
+      "via": {},
+      "straight": ["CAVE3>DAM"]
+    },
+    {
+      "id": "river",
+      "title": "The Frigid River and the Rainbow",
+      "subtitle": "The river runs down the page, and takes a boat",
+      "decor": [],
+      "rooms": {
+        "RIVR1": [3, 0],
+        "RIVR2": [3, 1.3],
+        "RIVR3": [3, 2.6],
+        "RIVR4": [3, 3.9],
+        "RIVR5": [3, 5.2],
+        "WCLF1": [4.7, 2.6],
+        "WCLF2": [4.7, 3.9],
+        "BEACH": [1.2, 3.9],
+        "FANTE": [1.2, 5.2],
+        "FALLS": [1.2, 6.5],
+        "RAINB": [3, 6.5],
+        "POG": [4.7, 6.5],
+        "CLBOT": [5.48, 7.8],
+        "CLMID": [7, 7.8],
+        "CLTOP": [7, 9.1]
+      },
+      "labels": {},
+      "names": {
+        "RIVR1": "Frigid River 1",
+        "RIVR2": "Frigid River 2",
+        "RIVR3": "Frigid River 3",
+        "RIVR4": "Frigid River 4",
+        "RIVR5": "Frigid River 5",
+        "WCLF1": "White Cliffs Beach, north",
+        "WCLF2": "White Cliffs Beach, south"
+      },
+      "stub_labels": {
+        "RIVR1>DOCK": "Dam Base",
+        "RIVR3>RCAVE": "Rocky Shore",
+        "RIVR5>FCHMP": "over the falls",
+        "CLTOP>FORE4": "the Forest, to the south",
+        "CLTOP>FORE5": "the Forest, to the west"
+      },
+      "stub_dirs": {
+        "RIVR5>FCHMP": [1, 0.3, 30]
+      },
+      "via": {},
+      "straight": []
+    },
+    {
+      "id": "maze",
+      "title": "The Maze",
+      "subtitle": "Twisty passages, all alike: read the words on the lines",
+      "decor": [],
+      "cell": [200, 110],
+      "router": "grid",
+      "rooms": {
+        "MAZE1": [0, 0],
+        "MAZE2": [0, 1],
+        "MAZE3": [2, 1],
+        "MAZE4": [3, 1],
+        "MAZE5": [2, 2],
+        "MAZE6": [2, 3],
+        "MAZE7": [5, 3],
+        "MAZE8": [6, 3],
+        "MAZE9": [2, 4],
+        "MAZ10": [2, 5],
+        "MAZ11": [2, 6],
+        "MAZ12": [0, 4],
+        "MAZ13": [1, 4],
+        "MAZ14": [3, 2],
+        "MAZ15": [5, 2],
+        "DEAD1": [5, 1],
+        "DEAD2": [4, 2],
+        "DEAD3": [6, 4],
+        "DEAD4": [0, 3],
+        "CYCLO": [6, 2],
+        "MGRAT": [3, 4],
+        "BLROO": [6, 1]
+      },
+      "names": {
+        "MAZE1": "Maze 1",
+        "MAZE2": "Maze 2",
+        "MAZE3": "Maze 3",
+        "MAZE4": "Maze 4",
+        "MAZE5": "Maze 5",
+        "MAZE6": "Maze 6",
+        "MAZE7": "Maze 7",
+        "MAZE8": "Maze 8",
+        "MAZE9": "Maze 9",
+        "MAZ10": "Maze 10",
+        "MAZ11": "Maze 11",
+        "MAZ12": "Maze 12",
+        "MAZ13": "Maze 13",
+        "MAZ14": "Maze 14",
+        "MAZ15": "Maze 15",
+        "DEAD1": "Dead End 1",
+        "DEAD2": "Dead End 2",
+        "DEAD3": "Dead End 3",
+        "DEAD4": "Dead End 4"
+      },
+      "labels": {},
+      "stub_labels": {
+        "MAZE1>MTROL": "the Troll Room",
+        "MGRAT>CLEAR": "the Clearing, up the grating",
+        "BLROO>LROOM": "the Living Room",
+        "CYCLO>TREAS": "the Treasure Room"
+      },
+      "stub_dirs": {
+        "BLROO>LROOM": [1, -0.6, 26],
+        "CYCLO>TREAS": [-1, -0.5, 28]
+      },
+      "via": {}
     }
   ]
 }

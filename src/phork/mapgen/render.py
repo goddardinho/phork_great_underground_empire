@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 from xml.sax.saxutils import escape, quoteattr
 
+from phork.mapgen.routing import Side, Wire, route_wires
 from phork.model import Exit, World
 
 LAYOUT_PATH = Path(__file__).parent.parent / "data" / "map_layout.json"
@@ -108,6 +109,9 @@ class Panel:
     via: dict[str, list[Point]]  # points a line passes through, for "A>B"
     wraps: dict[str, str]  # "A>B": a way that wraps round to B, drawn as a looped arrow at A
     straight: list[str]  # "A>B": a line drawn straight, with arrows and labels, not by sides
+    names: dict[str, str]  # a name to write for a room whose own name it shares with others
+    cell: tuple[float, float]  # the width and height of a cell of the grid, in points
+    router: str  # "grid": lines are routed at right angles round the rooms, as in the maze
 
 
 @dataclass
@@ -139,6 +143,9 @@ def load_layout(path: Path = LAYOUT_PATH) -> Layout:
             via={k: [(float(x), float(y)) for x, y in v] for k, v in p.get("via", {}).items()},
             wraps=p.get("wraps", {}),
             straight=p.get("straight", []),
+            names=p.get("names", {}),
+            cell=(float(p["cell"][0]), float(p["cell"][1])) if "cell" in p else (CELL_W, CELL_H),
+            router=p.get("router", ""),
         )
         for p in data["panels"]
     ]
@@ -301,9 +308,10 @@ def _unit(p: Point, q: Point) -> Point:
 
 
 def _leaves_by_exit(exits: list[tuple[str, Exit]], leaving: Point) -> bool:
-    """Does the line leave the room the way some exit points? (Ends with no exit always do.)"""
+    """Does the line leave the room the way some exit points? (Ends with no compass exit, such as
+    up and down, always do.)"""
     vectors = [COMPASS[d] for d, _ in exits if d in COMPASS]
-    return not exits or any(v[0] * leaving[0] + v[1] * leaving[1] > 0.8 for v in vectors)
+    return not vectors or any(v[0] * leaving[0] + v[1] * leaving[1] > 0.8 for v in vectors)
 
 
 def _end_labels(exits: list[tuple[str, Exit]], leaving: Point, every: bool = False) -> list[str]:
@@ -348,24 +356,30 @@ def _draw_link(
     via: list[Point],
     label: str | None,
     by_sides: bool = True,
+    fixed: list[Point] | None = None,
 ) -> None:
-    first = _first_leg(link.forward or link.backward, a, b)
-    if not link.forward:  # only the way back is an exit: it decides how the line leaves b
-        first = _first_leg(link.backward, b, a)
-        route = list(reversed(_route([b, *reversed(via), a], first)))
+    if fixed is not None:  # a route worked out for the whole panel
+        route = list(fixed)
     else:
-        route = _route([a, *via, b], first)
-    pin_a = _pin(a, link.forward, _unit(route[0], route[1])) if by_sides else None
-    pin_b = _pin(b, link.backward, _unit(route[-1], route[-2])) if by_sides else None
-    if pin_a or pin_b:
-        if pin_a:
-            first = "v" if pin_a[2][0] == 0 else "h"
-        inner = _route([pin_a[1] if pin_a else a, *via, pin_b[1] if pin_b else b], first)
-        route = ([pin_a[0]] if pin_a else []) + inner + ([pin_b[0]] if pin_b else [])
-    if not pin_a:
-        route[0] = _leave(a, route[1])
-    if not pin_b:
-        route[-1] = _leave(b, route[-2])
+        first = _first_leg(link.forward or link.backward, a, b)
+        if not by_sides:  # straight from room to room, through any points it is given
+            route = [a, *via, b]
+        elif not link.forward:  # only the way back is an exit: it decides how the line leaves b
+            first = _first_leg(link.backward, b, a)
+            route = list(reversed(_route([b, *reversed(via), a], first)))
+        else:
+            route = _route([a, *via, b], first)
+        pin_a = _pin(a, link.forward, _unit(route[0], route[1])) if by_sides else None
+        pin_b = _pin(b, link.backward, _unit(route[-1], route[-2])) if by_sides else None
+        if pin_a or pin_b:
+            if pin_a:
+                first = "v" if pin_a[2][0] == 0 else "h"
+            inner = _route([pin_a[1] if pin_a else a, *via, pin_b[1] if pin_b else b], first)
+            route = ([pin_a[0]] if pin_a else []) + inner + ([pin_b[0]] if pin_b else [])
+        if not pin_a:
+            route[0] = _leave(a, route[1])
+        if not pin_b:
+            route[-1] = _leave(b, route[-2])
     both = bool(link.forward and link.backward)
     differ = both and not _agree(link)
     dotted = _special(link.forward) or _special(link.backward)
@@ -395,16 +409,26 @@ def _draw_link(
         (link.backward, route[-1], route[-2]),
     ):
         ux, uy = _unit(here, nxt)
-        texts = _end_labels(exits, (ux, uy), not by_sides)
-        if not by_sides:  # every way, on one line, beside the line
-            texts = [" or ".join(texts)] if texts else []
-        for index, text in enumerate(texts):
-            side = 1 if ux + uy >= 0 else -1
-            along = 13 if by_sides else 52  # further out, clear of other lines at the box
-            x = here[0] + ux * along - uy * 9 * side
-            y = here[1] + uy * along + ux * 9 * side
-            anchor = "middle" if by_sides else ("end" if x < here[0] else "start")
-            canvas.add(_text(x, y + 4 + 11 * index, text, 10.5, anchor=anchor, style="italic"))
+        words = _end_labels(exits, (ux, uy), not by_sides)
+        if not words:
+            continue
+        text = (" or " if not by_sides else ", ").join(words)
+        side = 1 if ux + uy >= 0 else -1
+        reach = math.hypot(nxt[0] - here[0], nxt[1] - here[1])
+        # a line drawn straight has its words further out, clear of other lines at the box
+        along = 13 if by_sides else min(52.0, max(13.0, reach / 2 - 20))
+        x = here[0] + ux * along - uy * 9 * side
+        y = here[1] + uy * along + ux * 9 * side
+        anchor = "middle"
+        if not by_sides:
+            anchor = "end" if x < here[0] else "start"
+        elif len(text) > 1:  # more than a letter is set beside the line, not across it
+            if abs(ux) >= abs(uy):
+                anchor, x = ("start" if ux > 0 else "end"), here[0] + ux * 6
+            else:
+                anchor = "end" if x < here[0] else "start"
+                x = here[0] - uy * 6 * side
+        canvas.add(_text(x, y + 4, text, 10.5, anchor=anchor, style="italic"))
     if label:
         mid = (
             route[len(route) // 2]
@@ -438,8 +462,9 @@ def _loop_arrow(canvas: Canvas, center: Point, direction: str, caption: str | No
     length = math.hypot(ux, uy)
     ux, uy = ux / length, uy / length
     sx, sy = _leave(center, (center[0] + ux * 1000, center[1] + uy * 1000))
-    # off to one side, so it does not sit on a line that leaves by the same side
-    sx, sy = sx - 34 * abs(uy), sy - 14 * abs(ux)
+    if ux == 0 or uy == 0:
+        # off to one side, so it does not sit on a line that leaves by the same side
+        sx, sy = sx - 34 * abs(uy), sy - 14 * abs(ux)
     canvas.add(
         f'<path d="{loop_path(sx, sy, ux, uy)}" fill="none" stroke="{INK}" stroke-width="1.8" '
         'stroke-linecap="round"/>'
@@ -525,16 +550,34 @@ def _draw_stubs(
         canvas.extend(ex - 2, ey - 2, ex + 2, ey + 2)
 
 
+def _side_of(exits: list[tuple[str, Exit]], me: Point, other: Point) -> Side:
+    """The side of a room a line leaves by: the side its exit points to, or for a diagonal or
+    up and down, whichever of the two (or four) sides faces the room it goes to."""
+    toward = (other[0] - me[0], other[1] - me[1])
+    sides: list[Side] = []
+    for direction, _ in exits:
+        vector = COMPASS.get(direction)
+        if vector is None:
+            continue
+        if vector[0] == 0 or vector[1] == 0:
+            return (int(vector[0]), int(vector[1]))
+        sides = [(1 if vector[0] > 0 else -1, 0), (0, 1 if vector[1] > 0 else -1)]
+        break
+    sides = sides or [(1, 0), (-1, 0), (0, 1), (0, -1)]
+    return max(sides, key=lambda side: side[0] * toward[0] + side[1] * toward[1])
+
+
 def render_panel(world: World, layout: Layout, panel: Panel) -> str:
     canvas = Canvas()
-    centers = {room: (x * CELL_W, y * CELL_H) for room, (x, y) in panel.rooms.items()}
+    cw, ch = panel.cell
+    centers = {room: (x * cw, y * ch) for room, (x, y) in panel.rooms.items()}
     for cx, cy in centers.values():
         canvas.extend(cx - BOX_W / 2, cy - BOX_H / 2, cx + BOX_W / 2, cy + BOX_H / 2)
 
     # the outline of a place the rooms stand in, such as the house
     for item in panel.decor:
-        x0, y0 = item["x0"] * CELL_W, item["y0"] * CELL_H
-        x1, y1 = item["x1"] * CELL_W, item["y1"] * CELL_H
+        x0, y0 = item["x0"] * cw, item["y0"] * ch
+        x1, y1 = item["x1"] * cw, item["y1"] * ch
         canvas.extend(x0, y0, x1, y1)
         canvas.add(
             f'<rect x="{_n(x0)}" y="{_n(y0)}" width="{_n(x1 - x0)}" height="{_n(y1 - y0)}" '
@@ -543,14 +586,30 @@ def render_panel(world: World, layout: Layout, panel: Panel) -> str:
         if item.get("label"):
             canvas.add(_text(x0 + 8, y0 + 15, item["label"], 12.5, anchor="start", style="italic"))
 
-    for link in panel_links(world, panel):
+    links = panel_links(world, panel)
+    routes: dict[tuple[str, str], list[Point]] = {}
+    if panel.router == "grid":
+        wires = [
+            Wire(
+                (link.a, link.b),
+                link.a,
+                link.b,
+                _side_of(link.forward, centers[link.a], centers[link.b]),
+                _side_of(link.backward, centers[link.b], centers[link.a]),
+            )
+            for link in links
+        ]
+        routes = route_wires(centers, wires, (BOX_W, BOX_H), PIN_GAP, (cw, ch))
+    for link in links:
         key, back = f"{link.a}>{link.b}", f"{link.b}>{link.a}"
-        via = [(x * CELL_W, y * CELL_H) for x, y in panel.via.get(key, [])] or [
-            (x * CELL_W, y * CELL_H) for x, y in reversed(panel.via.get(back, []))
+        via = [(x * cw, y * ch) for x, y in panel.via.get(key, [])] or [
+            (x * cw, y * ch) for x, y in reversed(panel.via.get(back, []))
         ]
         label = panel.labels.get(key) or panel.labels.get(back)
-        by_sides = key not in panel.straight and back not in panel.straight
-        _draw_link(canvas, link, centers[link.a], centers[link.b], via, label, by_sides)
+        straight = key in panel.straight or back in panel.straight
+        by_sides = not straight
+        fixed = routes.get((link.a, link.b))
+        _draw_link(canvas, link, centers[link.a], centers[link.b], via, label, by_sides, fixed)
 
     for room_id, center in centers.items():
         _draw_loops(canvas, world, panel, room_id, center)
@@ -565,7 +624,7 @@ def render_panel(world: World, layout: Layout, panel: Panel) -> str:
         canvas.add(f'<rect {shape} fill="{BOX_FILL}" stroke="{INK}" stroke-width="1.8"/>')
         if "RLIGHTBIT" not in room.flags:
             canvas.add(f'<rect {shape} fill="url(#dark)" stroke="none"/>')
-        lines = _wrap(room.name)
+        lines = _wrap(panel.names.get(room_id, room.name))
         for i, line in enumerate(lines):
             y = cy + 4 + (i - (len(lines) - 1) / 2) * 13.5
             canvas.add(_text(cx, y, line, 12, weight="bold"))
