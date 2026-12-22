@@ -111,6 +111,33 @@
         "CANY1>CAROU": [[2, 2.733]]
       },
       "straight": ["CAROU>CAVE4"]
+    },
+    {
+      "id": "mirror-rooms",
+      "title": "The Mirror Rooms and the Cold Passage",
+      "subtitle": "Rub either mirror and you are carried to the other Mirror Room",
+      "decor": [],
+      "rooms": {
+        "CRAW2": [2, 0.83],
+        "SLIDE": [0, 2.5],
+        "PASS3": [1, 2.5],
+        "MIRR1": [2, 2.5],
+        "CAVE1": [3, 3.6],
+        "CRAW3": [1, 4.83],
+        "MIRR2": [0, 6.5],
+        "CAVE2": [1, 6.5]
+      },
+      "labels": {},
+      "stub_labels": {
+        "SLIDE>ENTRA": "the Mine Entrance",
+        "SLIDE>CAVE4": "the Engravings Cave, down the slide",
+        "CAVE1>ATLAN": "the Atlantis Room",
+        "CRAW3>MGRAI": "the Grail Room",
+        "MIRR2>PASS4": "the Winding Passage",
+        "CAVE2>LLD1": "the Entrance to Hades"
+      },
+      "stub_dirs": {},
+      "via": {}
     }
   ]
 }

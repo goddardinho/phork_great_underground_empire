@@ -681,7 +681,7 @@ def _compass_rose(x: float, y: float) -> str:
 def _page(canvas: Canvas, panel: Panel) -> str:
     content_w = canvas.x1 - canvas.x0
     content_h = canvas.y1 - canvas.y0
-    width = max(content_w + 2 * PAD, LEGEND_W + 2 * PAD, 1000.0)
+    width = max(content_w + 2 * PAD, LEGEND_W + 2 * PAD, 1000.0, len(panel.title) * 27 + 2 * PAD)
     title_h = 132.0
     legend_h = _legend_height()
     height = title_h + content_h + PAD + legend_h + PAD
