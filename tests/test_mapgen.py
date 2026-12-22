@@ -1,9 +1,10 @@
 from __future__ import annotations
 
+import math
 import xml.etree.ElementTree as ET
 
 from phork.mapgen.__main__ import DEFAULT_OUT
-from phork.mapgen.render import load_layout, panel_links, render_all
+from phork.mapgen.render import COMPASS, load_layout, panel_links, render_all
 from phork.model import load_world
 from tests.helpers import WORLD_PATH
 
@@ -43,10 +44,21 @@ def test_every_exit_between_rooms_of_a_panel_is_drawn() -> None:
 def test_every_hint_in_the_layout_is_for_a_line_that_is_drawn() -> None:
     for panel in LAYOUT.panels:
         drawn = {_pair(link.a, link.b) for link in panel_links(WORLD, panel)}
-        for hints in (panel.via, panel.labels):
+        for hints in (panel.via, panel.labels, dict.fromkeys(panel.straight)):
             for key in hints:
                 a, b = key.split(">")
                 assert _pair(a, b) in drawn, f"{panel.id}: {key} is not a line on the map"
+
+
+def test_an_arrow_off_the_map_points_the_way_its_exit_does() -> None:
+    for panel in LAYOUT.panels:
+        for key, (ux, uy, _) in panel.stub_dirs.items():
+            room, target = key.split(">")
+            for direction, exit_ in WORLD.rooms[room].exits.items():
+                if exit_.to == target and direction in COMPASS:
+                    cx, cy = COMPASS[direction]
+                    angle = math.degrees(math.atan2(uy, ux) - math.atan2(cy, cx))
+                    assert abs((angle + 180) % 360 - 180) <= 45, f"{panel.id}: {key} ({direction})"
 
 
 def test_the_svg_is_well_formed_and_names_its_rooms() -> None:

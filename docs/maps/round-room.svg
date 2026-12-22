@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1194.0 1325.6" width="1194.0" height="1325.6" role="img" aria-label="The Round Room and the Chasm">
+<title>The Round Room and the Chasm</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b2118"/></marker><pattern id="dark" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#2b2118" opacity="0.22"/><line x1="0" y1="0" x2="0" y2="5" stroke="#2b2118" stroke-width="1.6" opacity="0.5"/></pattern><pattern id="stones" width="120" height="64" patternUnits="userSpaceOnUse"><g fill="none" stroke="#c6bda6" stroke-width="3"><rect x="2" y="2" width="56" height="28" rx="8"/><rect x="62" y="2" width="56" height="28" rx="8"/><rect x="-28" y="34" width="56" height="28" rx="8"/><rect x="32" y="34" width="56" height="28" rx="8"/><rect x="92" y="34" width="56" height="28" rx="8"/></g></pattern></defs>
+<rect width="1194.0" height="1325.6" fill="#ddd6c4"/>
+<rect width="1194.0" height="1325.6" fill="url(#stones)"/>
+<rect x="12" y="12" width="1170.0" height="1301.6" fill="none" stroke="#2b2118" stroke-width="3"/>
+<text x="597.0" y="74.0" font-family="Georgia, 'Times New Roman', serif" font-size="40.0" font-style="normal" font-weight="bold" text-anchor="middle" fill="#2b2118">THE ROUND ROOM AND THE CHASM</text>
+<text x="597.0" y="106.0" font-family="Georgia, 'Times New Roman', serif" font-size="17.0" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">The Round Room's compass spins until the carousel is stopped</text>
+<circle cx="1070.5" cy="1145.6" r="19.0" fill="none" stroke="#2b2118"/>
+<polygon points="1070.5,1107.6 1076.5,1136.6 1064.5,1136.6" fill="#2b2118"/>
+<polygon points="1108.5,1145.6 1079.5,1151.6 1079.5,1139.6" fill="#2b2118"/>
+<polygon points="1070.5,1183.6 1064.5,1154.6 1076.5,1154.6" fill="#2b2118"/>
+<polygon points="1032.5,1145.6 1061.5,1139.6 1061.5,1151.6" fill="#2b2118"/>
+<text x="1070.5" y="1101.6" font-family="Georgia, 'Times New Roman', serif" font-size="14.0" font-style="normal" font-weight="bold" text-anchor="middle" fill="#2b2118">N</text>
+<g transform="translate(181.8,273.8)">
+<path d="M92.0,-81.0 L80.0,-81.0 L70.0,-71.0 L70.0,53.0 L80.0,63.0 L92.0,63.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+<path d="M450.0,12.0 L450.0,49.0 L436.0,63.0 L208.0,63.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+<path d="M508.0,-9.0 L586.0,-9.0 L600.0,5.0 L600.0,159.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+<path d="M150.0,375.0 L150.0,84.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+<text x="141.0" y="366.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">D</text>
+<path d="M300.0,201.0 L300.0,232.0 L309.9,255.9 L429.0,375.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.5 6" stroke-width="3.4"/>
+<path d="M471.0,375.0 L590.1,255.9 L600.0,232.0 L600.0,201.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.5 6" stroke-width="3.4"/>
+<path d="M392.0,396.0 L208.0,396.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.5 6" stroke-width="3.4"/>
+<path d="M450.0,417.0 L450.0,627.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.5 6" stroke-width="3.4"/>
+<text x="441.0" y="473.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="end" fill="#2b2118">N or S</text>
+<text x="441.0" y="579.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="end" fill="#2b2118">N</text>
+<path d="M508.0,396.0 L692.0,396.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.5 6" stroke-width="3.4"/>
+<path d="M471.0,417.0 L579.0,525.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.5 6" stroke-width="3.4" marker-end="url(#arrow)"/>
+<line x1="208.0" y1="-81.0" x2="236.0" y2="-81.0" stroke="#2b2118" stroke-linecap="round" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="242.0" y="-80.0" font-family="Georgia, 'Times New Roman', serif" font-size="11.0" font-style="normal" font-weight="normal" text-anchor="start" fill="#2b2118">the Dome Room</text>
+<line x1="129.0" y1="-102.0" x2="109.2" y2="-121.8" stroke="#2b2118" stroke-linecap="round" stroke-dasharray="1.5 6" stroke-width="3.4" marker-end="url(#arrow)"/>
+<text x="103.2" y="-129.8" font-family="Georgia, 'Times New Roman', serif" font-size="11.0" font-style="normal" font-weight="normal" text-anchor="end" fill="#2b2118">the Egyptian Room</text>
+<line x1="133.2" y1="84.0" x2="114.5" y2="107.4" stroke="#2b2118" stroke-linecap="round" stroke-dasharray="1.5 6" stroke-width="3.4" marker-end="url(#arrow)"/>
+<text x="108.5" y="121.4" font-family="Georgia, 'Times New Roman', serif" font-size="11.0" font-style="normal" font-weight="normal" text-anchor="end" fill="#2b2118">the Reservoir, down the stairs</text>
+<line x1="279.0" y1="159.0" x2="259.2" y2="139.2" stroke="#2b2118" stroke-linecap="round" stroke-dasharray="1.5 6" stroke-width="3.4" marker-end="url(#arrow)"/>
+<text x="253.2" y="131.2" font-family="Georgia, 'Times New Roman', serif" font-size="11.0" font-style="normal" font-weight="normal" text-anchor="end" fill="#2b2118">the Reservoir</text>
+<line x1="358.0" y1="180.0" x2="386.0" y2="180.0" stroke="#2b2118" stroke-linecap="round" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="392.0" y="181.0" font-family="Georgia, 'Times New Roman', serif" font-size="11.0" font-style="normal" font-weight="normal" text-anchor="start" fill="#2b2118">the Dam</text>
+<line x1="621.0" y1="159.0" x2="640.8" y2="139.2" stroke="#2b2118" stroke-linecap="round" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="646.8" y="131.2" font-family="Georgia, 'Times New Roman', serif" font-size="11.0" font-style="normal" font-weight="normal" text-anchor="start" fill="#2b2118">the Loud Room</text>
+<line x1="92.0" y1="396.0" x2="64.0" y2="396.0" stroke="#2b2118" stroke-linecap="round" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="58.0" y="390.5" font-family="Georgia, 'Times New Roman', serif" font-size="11.0" font-style="normal" font-weight="normal" text-anchor="end" fill="#2b2118">the Troll Room</text>
+<text x="58.0" y="403.5" font-family="Georgia, 'Times New Roman', serif" font-size="10.0" font-style="italic" font-weight="normal" text-anchor="end" fill="#2b2118">(The Cellar and the Troll Room)</text>
+<line x1="429.0" y1="417.0" x2="409.2" y2="436.8" stroke="#2b2118" stroke-linecap="round" stroke-dasharray="1.5 6" stroke-width="3.4" marker-end="url(#arrow)"/>
+<text x="403.2" y="450.8" font-family="Georgia, 'Times New Roman', serif" font-size="11.0" font-style="normal" font-weight="normal" text-anchor="end" fill="#2b2118">the Maze</text>
+<line x1="450.0" y1="375.0" x2="450.0" y2="345.0" stroke="#2b2118" stroke-linecap="round" stroke-dasharray="1.5 6" stroke-width="3.4" marker-end="url(#arrow)"/>
+<text x="450.0" y="337.0" font-family="Georgia, 'Times New Roman', serif" font-size="11.0" font-style="normal" font-weight="normal" text-anchor="middle" fill="#2b2118">the Cold Passage</text>
+<line x1="808.0" y1="396.0" x2="836.0" y2="396.0" stroke="#2b2118" stroke-linecap="round" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="842.0" y="397.0" font-family="Georgia, 'Times New Roman', serif" font-size="11.0" font-style="normal" font-weight="normal" text-anchor="start" fill="#2b2118">the Narrow Crawlway</text>
+<line x1="760.5" y1="375.0" x2="773.0" y2="350.0" stroke="#2b2118" stroke-linecap="round" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="779.0" y="342.0" font-family="Georgia, 'Times New Roman', serif" font-size="11.0" font-style="normal" font-weight="normal" text-anchor="start" fill="#2b2118">the Temple, up the steps</text>
+<line x1="658.0" y1="546.0" x2="686.0" y2="546.0" stroke="#2b2118" stroke-linecap="round" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="692.0" y="547.0" font-family="Georgia, 'Times New Roman', serif" font-size="11.0" font-style="normal" font-weight="normal" text-anchor="start" fill="#2b2118">the Mirror Room</text>
+<line x1="471.0" y1="669.0" x2="490.8" y2="688.8" stroke="#2b2118" stroke-linecap="round" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="496.8" y="702.8" font-family="Georgia, 'Times New Roman', serif" font-size="11.0" font-style="normal" font-weight="normal" text-anchor="start" fill="#2b2118">the Riddle Room</text>
+<rect x="92.0" y="-102.0" width="116.0" height="42.0" rx="2" fill="#f4efe0" stroke="#2b2118" stroke-width="1.8"/>
+<rect x="92.0" y="-102.0" width="116.0" height="42.0" rx="2" fill="url(#dark)" stroke="none"/>
+<text x="150.0" y="-77.0" font-family="Georgia, 'Times New Roman', serif" font-size="12.0" font-style="normal" font-weight="bold" text-anchor="middle" fill="#2b2118">Rocky Crawl</text>
+<rect x="392.0" y="-30.0" width="116.0" height="42.0" rx="2" fill="#f4efe0" stroke="#2b2118" stroke-width="1.8"/>
+<rect x="392.0" y="-30.0" width="116.0" height="42.0" rx="2" fill="url(#dark)" stroke="none"/>
+<text x="450.0" y="-5.0" font-family="Georgia, 'Times New Roman', serif" font-size="12.0" font-style="normal" font-weight="bold" text-anchor="middle" fill="#2b2118">Chasm</text>
+<rect x="92.0" y="42.0" width="116.0" height="42.0" rx="2" fill="#f4efe0" stroke="#2b2118" stroke-width="1.8"/>
+<rect x="92.0" y="42.0" width="116.0" height="42.0" rx="2" fill="url(#dark)" stroke="none"/>
+<text x="150.0" y="67.0" font-family="Georgia, 'Times New Roman', serif" font-size="12.0" font-style="normal" font-weight="bold" text-anchor="middle" fill="#2b2118">Deep Ravine</text>
+<rect x="242.0" y="159.0" width="116.0" height="42.0" rx="2" fill="#f4efe0" stroke="#2b2118" stroke-width="1.8"/>
+<rect x="242.0" y="159.0" width="116.0" height="42.0" rx="2" fill="url(#dark)" stroke="none"/>
+<text x="300.0" y="184.0" font-family="Georgia, 'Times New Roman', serif" font-size="12.0" font-style="normal" font-weight="bold" text-anchor="middle" fill="#2b2118">Deep Canyon</text>
+<rect x="542.0" y="159.0" width="116.0" height="42.0" rx="2" fill="#f4efe0" stroke="#2b2118" stroke-width="1.8"/>
+<rect x="542.0" y="159.0" width="116.0" height="42.0" rx="2" fill="url(#dark)" stroke="none"/>
+<text x="600.0" y="177.2" font-family="Georgia, 'Times New Roman', serif" font-size="12.0" font-style="normal" font-weight="bold" text-anchor="middle" fill="#2b2118">North-South</text>
+<text x="600.0" y="190.8" font-family="Georgia, 'Times New Roman', serif" font-size="12.0" font-style="normal" font-weight="bold" text-anchor="middle" fill="#2b2118">Passage</text>
+<rect x="92.0" y="375.0" width="116.0" height="42.0" rx="2" fill="#f4efe0" stroke="#2b2118" stroke-width="1.8"/>
+<rect x="92.0" y="375.0" width="116.0" height="42.0" rx="2" fill="url(#dark)" stroke="none"/>
+<text x="150.0" y="393.3" font-family="Georgia, 'Times New Roman', serif" font-size="12.0" font-style="normal" font-weight="bold" text-anchor="middle" fill="#2b2118">East-West</text>
+<text x="150.0" y="406.8" font-family="Georgia, 'Times New Roman', serif" font-size="12.0" font-style="normal" font-weight="bold" text-anchor="middle" fill="#2b2118">Passage</text>
+<rect x="392.0" y="375.0" width="116.0" height="42.0" rx="2" fill="#f4efe0" stroke="#2b2118" stroke-width="1.8"/>
+<rect x="392.0" y="375.0" width="116.0" height="42.0" rx="2" fill="url(#dark)" stroke="none"/>
+<text x="450.0" y="400.0" font-family="Georgia, 'Times New Roman', serif" font-size="12.0" font-style="normal" font-weight="bold" text-anchor="middle" fill="#2b2118">Round room</text>
+<rect x="692.0" y="375.0" width="116.0" height="42.0" rx="2" fill="#f4efe0" stroke="#2b2118" stroke-width="1.8"/>
+<rect x="692.0" y="375.0" width="116.0" height="42.0" rx="2" fill="url(#dark)" stroke="none"/>
+<text x="750.0" y="400.0" font-family="Georgia, 'Times New Roman', serif" font-size="12.0" font-style="normal" font-weight="bold" text-anchor="middle" fill="#2b2118">Grail Room</text>
+<rect x="542.0" y="525.0" width="116.0" height="42.0" rx="2" fill="#f4efe0" stroke="#2b2118" stroke-width="1.8"/>
+<rect x="542.0" y="525.0" width="116.0" height="42.0" rx="2" fill="url(#dark)" stroke="none"/>
+<text x="600.0" y="550.0" font-family="Georgia, 'Times New Roman', serif" font-size="12.0" font-style="normal" font-weight="bold" text-anchor="middle" fill="#2b2118">Winding Passage</text>
+<rect x="392.0" y="627.0" width="116.0" height="42.0" rx="2" fill="#f4efe0" stroke="#2b2118" stroke-width="1.8"/>
+<rect x="392.0" y="627.0" width="116.0" height="42.0" rx="2" fill="url(#dark)" stroke="none"/>
+<text x="450.0" y="652.0" font-family="Georgia, 'Times New Roman', serif" font-size="12.0" font-style="normal" font-weight="bold" text-anchor="middle" fill="#2b2118">Engravings Cave</text>
+</g>
+<rect x="247.0" y="1031.6" width="700.0" height="216.0" rx="14" fill="#ddd6c4" stroke="#2b2118" stroke-width="2.2"/>
+<rect x="255.0" y="1039.6" width="684.0" height="200.0" rx="10" fill="none" stroke="#2b2118" stroke-width="0.8"/>
+<text x="597.0" y="1069.6" font-family="Georgia, 'Times New Roman', serif" font-size="24.0" font-style="normal" font-weight="bold" text-anchor="middle" fill="#2b2118">Legend</text>
+<line x1="271.0" y1="1102.6" x2="311.0" y2="1102.6" stroke="#2b2118" stroke-linecap="round" stroke-width="1.8"/>
+<text x="325.0" y="1107.6" font-family="Georgia, 'Times New Roman', serif" font-size="12.0" font-style="normal" font-weight="normal" text-anchor="start" fill="#2b2118">A passage, both ways</text>
+<line x1="271.0" y1="1132.6" x2="311.0" y2="1132.6" stroke="#2b2118" stroke-linecap="round" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="325.0" y="1137.6" font-family="Georgia, 'Times New Roman', serif" font-size="12.0" font-style="normal" font-weight="normal" text-anchor="start" fill="#2b2118">A way you cannot go back</text>
+<line x1="271.0" y1="1162.6" x2="311.0" y2="1162.6" stroke="#2b2118" stroke-linecap="round" stroke-dasharray="1.5 6" stroke-width="3.4"/>
+<text x="325.0" y="1167.6" font-family="Georgia, 'Times New Roman', serif" font-size="12.0" font-style="normal" font-weight="normal" text-anchor="start" fill="#2b2118">A way that needs something: a door, a key, an action</text>
+<line x1="277.0" y1="1192.6" x2="305.0" y2="1192.6" stroke="#2b2118" stroke-linecap="round" stroke-width="1.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="325.0" y="1197.6" font-family="Georgia, 'Times New Roman', serif" font-size="12.0" font-style="normal" font-weight="normal" text-anchor="start" fill="#2b2118">Two arrows: the way there and the way back differ</text>
+<path d="M271.0,1222.6 L277.0,1222.6 A7.0,7.0 0 1 1 291.0,1222.6 A7.0,7.0 0 1 1 277.0,1222.6" fill="none" stroke="#2b2118" stroke-width="1.8" stroke-linecap="round"/>
+<text x="325.0" y="1227.6" font-family="Georgia, 'Times New Roman', serif" font-size="12.0" font-style="normal" font-weight="normal" text-anchor="start" fill="#2b2118">A loop: the passage comes back, or wraps round</text>
+<line x1="611.0" y1="1102.6" x2="651.0" y2="1102.6" stroke="#2b2118" stroke-linecap="round" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="665.0" y="1107.6" font-family="Georgia, 'Times New Roman', serif" font-size="12.0" font-style="normal" font-weight="normal" text-anchor="start" fill="#2b2118">Leads off this map: where it goes</text>
+<text x="631.0" y="1137.6" font-family="Georgia, 'Times New Roman', serif" font-size="12.0" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">U  D</text>
+<text x="665.0" y="1137.6" font-family="Georgia, 'Times New Roman', serif" font-size="12.0" font-style="normal" font-weight="normal" text-anchor="start" fill="#2b2118">U and D: up and down, not a compass point</text>
+<rect x="611.0" y="1152.6" width="40" height="20" rx="2" fill="#f4efe0" stroke="#2b2118" stroke-width="1.6"/>
+<text x="665.0" y="1167.6" font-family="Georgia, 'Times New Roman', serif" font-size="12.0" font-style="normal" font-weight="normal" text-anchor="start" fill="#2b2118">A room with its own light</text>
+<rect x="611.0" y="1182.6" width="40" height="20" rx="2" fill="#f4efe0" stroke="#2b2118" stroke-width="1.6"/>
+<rect x="611.0" y="1182.6" width="40" height="20" rx="2" fill="url(#dark)"/>
+<text x="665.0" y="1197.6" font-family="Georgia, 'Times New Roman', serif" font-size="12.0" font-style="normal" font-weight="normal" text-anchor="start" fill="#2b2118">A dark room: bring a light</text>
+<text x="60.0" y="1297.6" font-family="Georgia, 'Times New Roman', serif" font-size="12.0" font-style="italic" font-weight="normal" text-anchor="start" fill="#2b2118">Phork: the Great Underground Empire</text>
+</svg>

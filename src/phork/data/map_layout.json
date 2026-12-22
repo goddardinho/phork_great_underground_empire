@@ -12,8 +12,8 @@
         "FORE3": [1.3, -0.8],
         "NHOUS": [1.3, 0.6],
         "ATTIC": [2.4, 1.0],
-        "FORE1": [-2.2, 2],
-        "WHOUS": [-0.6, 2],
+        "FORE1": [-2.7, 2],
+        "WHOUS": [-1.3, 2],
         "LROOM": [1.0, 2],
         "KITCH": [2.4, 2],
         "EHOUS": [3.8, 2],
@@ -33,13 +33,13 @@
       },
       "stub_dirs": {
         "LROOM>CELLA": [0.4, 1, 36],
-        "LROOM>BLROO": [-0.4, 1, 70]
+        "LROOM>BLROO": [-1, 0, 30]
       },
       "wraps": {
         "FORE3>FORE2": "to the Forest south of the house"
       },
       "via": {
-        "FORE1>FORE3": [[-2.2, -0.8]],
+        "FORE1>FORE3": [[-2.7, -0.8]],
         "CLEAR>FORE3": [[5.4, -0.8]],
         "FORE5>FORE2": [[3.4, 4.6]]
       }
@@ -67,9 +67,50 @@
         "MTROL>MAZE1": "the Maze",
         "GALLE>BKENT": "the Bank of Zork"
       },
+      "stub_dirs": {}
+    },
+    {
+      "id": "round-room",
+      "title": "The Round Room and the Chasm",
+      "subtitle": "The Round Room's compass spins until the carousel is stopped",
+      "decor": [],
+      "rooms": {
+        "CRAW1": [1, -0.9],
+        "CHAS1": [3, -0.1],
+        "RAVI1": [1, 0.7],
+        "CANY1": [2, 2.0],
+        "PASS5": [4, 2.0],
+        "PASS1": [1, 4.4],
+        "CAROU": [3, 4.4],
+        "MGRAI": [5, 4.4],
+        "PASS4": [4, 6.067],
+        "CAVE4": [3, 7.2]
+      },
+      "labels": {},
+      "stub_labels": {
+        "PASS1>MTROL": "the Troll Room",
+        "CAROU>PASS3": "the Cold Passage",
+        "CAROU>MAZE1": "the Maze",
+        "PASS4>MIRR2": "the Mirror Room",
+        "RAVI1>RESES": "the Reservoir, down the stairs",
+        "CANY1>RESES": "the Reservoir",
+        "CRAW1>EGYPT": "the Egyptian Room",
+        "CRAW1>DOME": "the Dome Room",
+        "PASS5>ECHO": "the Loud Room",
+        "MGRAI>CRAW3": "the Narrow Crawlway",
+        "MGRAI>TEMP1": "the Temple, up the steps",
+        "CAVE4>RIDDL": "the Riddle Room",
+        "CANY1>DAM": "the Dam"
+      },
       "stub_dirs": {
-        "MTROL>MAZE1": [-1, 0.9, 30]
-      }
+        "RAVI1>RESES": [-0.8, 1, 30],
+        "CAROU>PASS3": [0, -1, 30]
+      },
+      "via": {
+        "CAROU>PASS5": [[4, 2.733]],
+        "CANY1>CAROU": [[2, 2.733]]
+      },
+      "straight": ["CAROU>CAVE4"]
     }
   ]
 }
