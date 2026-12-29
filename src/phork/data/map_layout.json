@@ -537,6 +537,60 @@
       "stub_dirs": {},
       "via": {},
       "straight": ["SLEDG>SLID2"]
+    },
+    {
+      "id": "mirror-hall",
+      "title": "The Hall of Mirrors",
+      "subtitle": "A small loop marked 'into the mirror' is a way into the mirror, once it is open",
+      "decor": [],
+      "cell": [200, 100],
+      "router": "grid",
+      "rooms": {
+        "MRDW": [-1.3, 0.0],
+        "MRD": [0, 0.0],
+        "MRDE": [1.3, 0.0],
+        "MRGW": [-1.3, 1.2],
+        "MRG": [0, 1.2],
+        "MRGE": [1.3, 1.2],
+        "MRCW": [-1.3, 2.4],
+        "MRC": [0, 2.4],
+        "MRCE": [1.3, 2.4],
+        "MRBW": [-1.3, 3.5999999999999996],
+        "MRB": [0, 3.5999999999999996],
+        "MRBE": [1.3, 3.5999999999999996],
+        "MRAW": [-1.3, 4.8],
+        "MRA": [0, 4.8],
+        "MRAE": [1.3, 4.8],
+        "MREYE": [0, 6],
+        "MRANT": [0, 7.2],
+        "TSTRS": [0, 8.4],
+        "INMIR": [2.6, 4.8]
+      },
+      "names": {
+        "MRD": "Hallway D",
+        "MRDW": "Narrow Room D West",
+        "MRDE": "Narrow Room D East",
+        "MRG": "Hallway G",
+        "MRGW": "Narrow Room G West",
+        "MRGE": "Narrow Room G East",
+        "MRC": "Hallway C",
+        "MRCW": "Narrow Room C West",
+        "MRCE": "Narrow Room C East",
+        "MRB": "Hallway B",
+        "MRBW": "Narrow Room B West",
+        "MRBE": "Narrow Room B East",
+        "MRA": "Hallway A",
+        "MRAW": "Narrow Room A West",
+        "MRAE": "Narrow Room A East"
+      },
+      "labels": {},
+      "stub_labels": {
+        "MRD>FDOOR": "the Dungeon Entrance"
+      },
+      "stub_dirs": {},
+      "via": {},
+      "wraps": {"MRB>INMIR": "into the mirror", "MRC>INMIR": "into the mirror", "MRCW>INMIR": "into the mirror", "MRCE>INMIR": "into the mirror", "MRBW>INMIR": "into the mirror", "MRBE>INMIR": "into the mirror", "MRAW>INMIR": "into the mirror", "MRAE>INMIR": "into the mirror"},
+      "straight": ["MRCW>MRG", "MRCW>MRB", "MRCE>MRG", "MRCE>MRB", "MRBW>MRC", "MRBW>MRA", "MRBE>MRC", "MRBE>MRA", "MRAW>MRB", "MRAW>MREYE", "MRAE>MRB", "MRAE>MREYE"]
     }
   ]
 }
