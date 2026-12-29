@@ -482,6 +482,32 @@
       },
       "via": {},
       "straight": ["MAGNE>ALICE", "MAGNE>CMACH"]
+    },
+    {
+      "id": "treasure-room",
+      "title": "The Treasure Room and the Chinese Puzzle",
+      "subtitle": "Reached only after the cyclops is gone",
+      "decor": [],
+      "cell": [250, 110],
+      "router": "grid",
+      "rooms": {
+        "TREAS": [0, 0],
+        "CPANT": [1, 0],
+        "CPOUT": [1, 1],
+        "CP": [3, 2],
+        "FCHMP": [3, 0]
+      },
+      "names": {
+        "FCHMP": "Moby lossage",
+        "CP": "Room in a Puzzle"
+      },
+      "labels": {},
+      "stub_labels": {
+        "TREAS>CYCLO": "the Cyclops Room, down the stairs"
+      },
+      "stub_dirs": {},
+      "via": {},
+      "straight": ["CP>FCHMP"]
     }
   ]
 }

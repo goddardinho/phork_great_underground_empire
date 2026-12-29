@@ -73,7 +73,8 @@
 <path d="M379.0,419.0 L374.8,414.8 A7.0,7.0 0 1 1 364.9,404.9 A7.0,7.0 0 1 1 374.8,414.8" fill="none" stroke="#2b2118" stroke-width="1.8" stroke-linecap="round"/>
 <path d="M579.0,199.0 L574.8,194.8 A7.0,7.0 0 1 1 564.9,184.9 A7.0,7.0 0 1 1 574.8,194.8" fill="none" stroke="#2b2118" stroke-width="1.8" stroke-linecap="round"/>
 <line x1="1158.0" y1="199.0" x2="1133.0" y2="186.5" stroke="#2b2118" stroke-linecap="round" stroke-dasharray="1.5 6" stroke-width="3.4" marker-end="url(#arrow)"/>
-<text x="1127.0" y="187.5" font-family="Georgia, 'Times New Roman', serif" font-size="11.0" font-style="normal" font-weight="normal" text-anchor="end" fill="#2b2118">the Treasure Room</text>
+<text x="1127.0" y="181.0" font-family="Georgia, 'Times New Roman', serif" font-size="11.0" font-style="normal" font-weight="normal" text-anchor="end" fill="#2b2118">the Treasure Room</text>
+<text x="1127.0" y="194.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.0" font-style="italic" font-weight="normal" text-anchor="end" fill="#2b2118">(The Treasure Room and the Chinese Puzzle)</text>
 <line x1="610.5" y1="419.0" x2="623.0" y2="394.0" stroke="#2b2118" stroke-linecap="round" stroke-dasharray="1.5 6" stroke-width="3.4" marker-end="url(#arrow)"/>
 <text x="629.0" y="373.0" font-family="Georgia, 'Times New Roman', serif" font-size="11.0" font-style="normal" font-weight="normal" text-anchor="start" fill="#2b2118">the Clearing, up the grating</text>
 <text x="629.0" y="386.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.0" font-style="italic" font-weight="normal" text-anchor="start" fill="#2b2118">(The White House and the Forest)</text>
