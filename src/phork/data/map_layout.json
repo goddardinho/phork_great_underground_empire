@@ -304,6 +304,68 @@
         "CYCLO>TREAS": [-1, -0.5, 28]
       },
       "via": {}
+    },
+    {
+      "id": "mine-entrance",
+      "title": "The Mine Entrance and the Gas Room",
+      "subtitle": "Take no open flame into the Gas Room",
+      "decor": [],
+      "cell": [200, 110],
+      "router": "grid",
+      "rooms": {
+        "ENTRA": [1, 2],
+        "SQUEE": [1, 0],
+        "BATS": [0, 0],
+        "TSHAF": [2, 2],
+        "TUNNE": [2, 1],
+        "SMELL": [1, 1],
+        "BOOM": [0, 1]
+      },
+      "labels": {},
+      "stub_labels": {
+        "ENTRA>SLIDE": "the Slide Room",
+        "TUNNE>MINE1": "the Coal Mine"
+      },
+      "stub_dirs": {},
+      "via": {}
+    },
+    {
+      "id": "coal-mine",
+      "title": "The Coal Mine and the Lower Shaft",
+      "subtitle": "Only the empty-handed fit through the narrow way to the Lower Shaft",
+      "decor": [],
+      "cell": [200, 110],
+      "router": "grid",
+      "rooms": {
+        "MINE1": [2, 4],
+        "MINE2": [0, 3],
+        "MINE3": [1, 3],
+        "MINE4": [2, 3],
+        "MINE5": [1, 2],
+        "MINE6": [2, 2],
+        "MINE7": [2, 1],
+        "TLADD": [4, 1],
+        "BLADD": [5, 1],
+        "DEAD7": [5, 0],
+        "TIMBE": [5, 2],
+        "BSHAF": [4, 4],
+        "MACHI": [5, 4]
+      },
+      "names": {
+        "MINE1": "Coal Mine 1",
+        "MINE2": "Coal Mine 2",
+        "MINE3": "Coal Mine 3",
+        "MINE4": "Coal Mine 4",
+        "MINE5": "Coal Mine 5",
+        "MINE6": "Coal Mine 6",
+        "MINE7": "Coal Mine 7"
+      },
+      "labels": {},
+      "stub_labels": {
+        "MINE1>TUNNE": "the Wooden Tunnel"
+      },
+      "stub_dirs": {},
+      "via": {}
     }
   ]
 }
