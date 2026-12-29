@@ -591,6 +591,38 @@
       "via": {},
       "wraps": {"MRB>INMIR": "into the mirror", "MRC>INMIR": "into the mirror", "MRCW>INMIR": "into the mirror", "MRCE>INMIR": "into the mirror", "MRBW>INMIR": "into the mirror", "MRBE>INMIR": "into the mirror", "MRAW>INMIR": "into the mirror", "MRAE>INMIR": "into the mirror"},
       "straight": ["MRCW>MRG", "MRCW>MRB", "MRCE>MRG", "MRCE>MRB", "MRBW>MRC", "MRBW>MRA", "MRBE>MRC", "MRBE>MRA", "MRAW>MRB", "MRAW>MREYE", "MRAE>MRB", "MRAE>MREYE"]
+    },
+    {
+      "id": "end-game",
+      "title": "The End Game",
+      "subtitle": "Entered from the Hall of Mirrors",
+      "decor": [{"x0": 3.55, "y0": -0.6, "x1": 5.85, "y1": 1.9, "label": "No exit from the rest of the dungeon leads here"}],
+      "cell": [220, 110],
+      "router": "grid",
+      "rooms": {
+        "PARAP": [1, -1],
+        "NCORR": [1, 0],
+        "WCORR": [0, 1],
+        "CELL": [1, 1],
+        "ECORR": [2, 1],
+        "SCORR": [1, 2],
+        "BDOOR": [1, 3],
+        "FDOOR": [1, 4],
+        "NIRVA": [4.2, 0],
+        "NCELL": [4.2, 1.2],
+        "PCELL": [5.2, 1.2]
+      },
+      "names": {
+        "CELL": "Prison Cell (Cell 1)",
+        "NCELL": "Prison Cell (Cell 2)",
+        "PCELL": "Prison Cell (Cell 3)"
+      },
+      "labels": {},
+      "stub_labels": {
+        "FDOOR>MRD": "the Hall of Mirrors"
+      },
+      "stub_dirs": {},
+      "via": {}
     }
   ]
 }
