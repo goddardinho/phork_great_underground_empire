@@ -366,6 +366,37 @@
       },
       "stub_dirs": {},
       "via": {}
+    },
+    {
+      "id": "volcano",
+      "title": "The Volcano and the Glacier",
+      "subtitle": "The ledges of the volcano and the balloon's way up inside it",
+      "decor": [],
+      "cell": [200, 110],
+      "router": "grid",
+      "rooms": {
+        "RUBYR": [0, 0],
+        "LAVA": [1, 0],
+        "VLBOT": [1, 1],
+        "ICY": [0, 2],
+        "EGYPT": [1, 2],
+        "LEDG3": [1, 3],
+        "VAIR4": [2, -1],
+        "LEDG4": [3, -1],
+        "VAIR3": [2, 0],
+        "SAFE": [3, 0],
+        "LEDG2": [3, 1],
+        "VAIR2": [4, 1],
+        "LIBRA": [3, 2],
+        "VAIR1": [3, 3]
+      },
+      "labels": {},
+      "stub_labels": {
+        "ICY>STREA": "Stream View",
+        "EGYPT>CRAW1": "the Rocky Crawl"
+      },
+      "stub_dirs": {},
+      "via": {}
     }
   ]
 }

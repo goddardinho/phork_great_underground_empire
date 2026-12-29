@@ -12,7 +12,7 @@
 <polygon points="925.0,900.0 919.0,871.0 931.0,871.0" fill="#2b2118"/>
 <polygon points="887.0,862.0 916.0,856.0 916.0,868.0" fill="#2b2118"/>
 <text x="925.0" y="818.0" font-family="Georgia, 'Times New Roman', serif" font-size="14.0" font-style="normal" font-weight="bold" text-anchor="middle" fill="#2b2118">N</text>
-<g transform="translate(275.0,211.0)">
+<g transform="translate(288.0,211.0)">
 <path d="M225.0,21.0 L225.0,105.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
 <text x="219.0" y="38.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" font-weight="normal" text-anchor="end" fill="#2b2118">SE</text>
 <path d="M225.0,147.0 L225.0,231.0" fill="none" stroke="#2b2118" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
@@ -36,7 +36,8 @@
 <text x="317.3" y="342.3" font-family="Georgia, 'Times New Roman', serif" font-size="11.0" font-style="normal" font-weight="normal" text-anchor="start" fill="#2b2118">Deep Canyon</text>
 <text x="317.3" y="355.3" font-family="Georgia, 'Times New Roman', serif" font-size="10.0" font-style="italic" font-weight="normal" text-anchor="start" fill="#2b2118">(The Round Room and the Chasm)</text>
 <line x1="0.0" y1="357.0" x2="0.0" y2="329.0" stroke="#2b2118" stroke-linecap="round" stroke-width="1.8" marker-end="url(#arrow)"/>
-<text x="0.0" y="321.0" font-family="Georgia, 'Times New Roman', serif" font-size="11.0" font-style="normal" font-weight="normal" text-anchor="middle" fill="#2b2118">the Glacier Room</text>
+<text x="0.0" y="308.0" font-family="Georgia, 'Times New Roman', serif" font-size="11.0" font-style="normal" font-weight="normal" text-anchor="middle" fill="#2b2118">the Glacier Room</text>
+<text x="0.0" y="321.0" font-family="Georgia, 'Times New Roman', serif" font-size="10.0" font-style="italic" font-weight="normal" text-anchor="middle" fill="#2b2118">(The Volcano and the Glacier)</text>
 <rect x="167.0" y="-21.0" width="116.0" height="42.0" rx="2" fill="#f4efe0" stroke="#2b2118" stroke-width="1.8"/>
 <rect x="167.0" y="-21.0" width="116.0" height="42.0" rx="2" fill="url(#dark)" stroke="none"/>
 <text x="225.0" y="4.0" font-family="Georgia, 'Times New Roman', serif" font-size="12.0" font-style="normal" font-weight="bold" text-anchor="middle" fill="#2b2118">Atlantis Room</text>
