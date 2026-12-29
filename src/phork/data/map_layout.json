@@ -452,6 +452,36 @@
       "stub_dirs": {},
       "via": {},
       "straight": ["BKBOX>BKTW", "BKBOX>BKTE"]
+    },
+    {
+      "id": "tea-room",
+      "title": "The Tea Room, the Well and the Riddle Room",
+      "subtitle": "The Tea Room, the Low Room, the Machine Room and the well",
+      "decor": [{"x0": 3.35, "y0": 0.35, "x1": 5.65, "y1": 2.65, "label": "No exits lead here: reached only by magic"}],
+      "cell": [300, 110],
+      "router": "grid",
+      "rooms": {
+        "RIDDL": [0, 0],
+        "MPEAR": [1, 0],
+        "BWELL": [2, 0],
+        "MAGNE": [1, 1],
+        "CMACH": [2, 1],
+        "TWELL": [0, 2],
+        "ALICE": [1, 2],
+        "CAGER": [2, 2],
+        "ALISM": [4, 1],
+        "ALITR": [5, 1],
+        "CAGED": [4, 2]
+      },
+      "labels": {},
+      "stub_labels": {
+        "RIDDL>CAVE4": "the Engravings Cave"
+      },
+      "stub_dirs": {
+        "RIDDL>CAVE4": [-1, 0, 28]
+      },
+      "via": {},
+      "straight": ["MAGNE>ALICE", "MAGNE>CMACH"]
     }
   ]
 }

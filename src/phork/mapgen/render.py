@@ -418,6 +418,8 @@ def _draw_link(
         reach = math.hypot(nxt[0] - here[0], nxt[1] - here[1])
         # a line drawn straight has its words further out, clear of other lines at the box
         along = 13 if by_sides else min(52.0, max(13.0, reach / 2 - 20))
+        if not by_sides and len(text) > 3:
+            along = 8.0  # long words start at the room, where they cannot meet the other end's
         x = here[0] + ux * along - uy * 9 * side
         y = here[1] + uy * along + ux * 9 * side
         anchor = "middle"
