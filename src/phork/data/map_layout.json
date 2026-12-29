@@ -508,6 +508,35 @@
       "stub_dirs": {},
       "via": {},
       "straight": ["CP>FCHMP"]
+    },
+    {
+      "id": "slide",
+      "title": "The Slide",
+      "subtitle": "A coal chute from the Slide Room down to the Cellar, with a ledge and a sooty room",
+      "decor": [],
+      "cell": [220, 110],
+      "router": "grid",
+      "rooms": {
+        "SLID1": [0, 0],
+        "SLID2": [0, 1],
+        "SLID3": [0, 2],
+        "SLEDG": [1, 2],
+        "SPAL": [1, 3]
+      },
+      "names": {
+        "SLID1": "Slide 1",
+        "SLID2": "Slide 2",
+        "SLID3": "Slide 3"
+      },
+      "labels": {},
+      "stub_labels": {
+        "SLID1>SLIDE": "the Slide Room",
+        "SLID3>CELLA": "the Cellar, down the chute",
+        "SLEDG>CELLA": "the Cellar, down the chute"
+      },
+      "stub_dirs": {},
+      "via": {},
+      "straight": ["SLEDG>SLID2"]
     }
   ]
 }
