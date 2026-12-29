@@ -397,6 +397,35 @@
       },
       "stub_dirs": {},
       "via": {}
+    },
+    {
+      "id": "dome-temple-hades",
+      "title": "The Dome, the Temple and Hades",
+      "subtitle": "Three places, each reached from elsewhere on the map",
+      "decor": [{"x0": -0.65, "y0": -0.6, "x1": 1.65, "y1": 2.05, "label": "The Dome"}, {"x0": -1.4, "y0": 2.4, "x1": 1.65, "y1": 3.6, "label": "The Temple"}, {"x0": 2.4, "y0": 1.4, "x1": 5.65, "y1": 3.6, "label": "Hades"}],
+      "cell": [200, 110],
+      "router": "grid",
+      "rooms": {
+        "PALAN": [0, 0],
+        "DOME": [1, 0],
+        "PRM": [0, 1],
+        "MTORC": [1, 1],
+        "TEMP1": [0, 3],
+        "TEMP2": [1, 3],
+        "LLD1": [3, 3],
+        "LLD2": [4, 3],
+        "TOMB": [5, 3],
+        "CRYPT": [5, 2]
+      },
+      "labels": {},
+      "stub_labels": {
+        "DOME>CRAW1": "the Rocky Crawl",
+        "MTORC>CRAW4": "the North-South Crawlway",
+        "TEMP1>MGRAI": "the Grail Room",
+        "LLD1>CAVE2": "the Cave, up the stairs"
+      },
+      "stub_dirs": {},
+      "via": {}
     }
   ]
 }

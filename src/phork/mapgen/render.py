@@ -77,6 +77,7 @@ SHORT = {
     "EXIT": "out",
     "LAUNC": "launch",
     "LAND": "land",
+    "#!#!#": "window",
 }
 OPPOSITE = {
     "NORTH": "SOUTH",
@@ -625,9 +626,10 @@ def render_panel(world: World, layout: Layout, panel: Panel) -> str:
         if "RLIGHTBIT" not in room.flags:
             canvas.add(f'<rect {shape} fill="url(#dark)" stroke="none"/>')
         lines = _wrap(panel.names.get(room_id, room.name))
+        size = min(12.0, 12.0 * 15 / max(len(line) for line in lines))  # a long word is set smaller
         for i, line in enumerate(lines):
             y = cy + 4 + (i - (len(lines) - 1) / 2) * 13.5
-            canvas.add(_text(cx, y, line, 12, weight="bold"))
+            canvas.add(_text(cx, y, line, size, weight="bold"))
 
     return _page(canvas, panel)
 
