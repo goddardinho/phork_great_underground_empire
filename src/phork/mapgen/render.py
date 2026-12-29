@@ -599,6 +599,8 @@ def render_panel(world: World, layout: Layout, panel: Panel) -> str:
                 _side_of(link.backward, centers[link.b], centers[link.a]),
             )
             for link in links
+            if f"{link.a}>{link.b}" not in panel.straight
+            and f"{link.b}>{link.a}" not in panel.straight
         ]
         routes = route_wires(centers, wires, (BOX_W, BOX_H), PIN_GAP, (cw, ch))
     for link in links:

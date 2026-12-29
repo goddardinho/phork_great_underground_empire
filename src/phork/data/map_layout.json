@@ -426,6 +426,32 @@
       },
       "stub_dirs": {},
       "via": {}
+    },
+    {
+      "id": "bank",
+      "title": "The Bank of Zork",
+      "subtitle": "Entered from the Gallery",
+      "decor": [{"x0": 3.35, "y0": 0.4, "x1": 4.65, "y1": 2.6, "label": "No exits: reached only through the walls"}],
+      "cell": [200, 110],
+      "router": "grid",
+      "rooms": {
+        "BKVW": [0, 1],
+        "BKVE": [2, 1],
+        "BKBOX": [1, 1],
+        "BKTW": [0, 2],
+        "BKEXE": [1, 2],
+        "BKTE": [2, 2],
+        "BKENT": [1, 3],
+        "BKTWI": [4, 1],
+        "BKVAU": [4, 2]
+      },
+      "labels": {},
+      "stub_labels": {
+        "BKENT>GALLE": "the Gallery"
+      },
+      "stub_dirs": {},
+      "via": {},
+      "straight": ["BKBOX>BKTW", "BKBOX>BKTE"]
     }
   ]
 }
